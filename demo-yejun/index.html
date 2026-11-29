@@ -3137,7 +3137,7 @@ function renderWords() {
           '<div class="flash-word">' + esc(w.en) + '</div>' +
           (S.settings.showIpa ? '<div class="flash-ipa">' + esc(w.ipa) + '</div>' : '') +
           '<div class="flash-ko ' + (revealed ? '' : 'hidden') + '">' + esc(w.ko) + '</div>' +
-          (revealed && w.ex ? '<div class="flash-ex">' + esc(w.ex) + '<span>' + esc(w.exKo) + '</span></div>' : '') +
+          (w.ex ? '<div class="flash-ex' + (revealed ? '' : ' hidden') + '">' + esc(w.ex) + '<span>' + esc(w.exKo) + '</span></div>' : '') +
           '<div class="tap-hint">' + (revealed ? '카드를 눌러 접기' : '카드를 누르면 뜻이 보여요') + '</div>' +
         '</div>' +
         '<div class="flash-tools">' +
@@ -8046,6 +8046,8 @@ function onWordsClick(e) {
     flash.classList.toggle('revealed', wState.reveal);
     const ko = flash.querySelector('.flash-ko');
     if (ko) ko.classList.toggle('hidden', !wState.reveal);
+    const exEl = flash.querySelector('.flash-ex');
+    if (exEl) exEl.classList.toggle('hidden', !wState.reveal);
     const hint = flash.querySelector('.tap-hint');
     if (hint) hint.textContent = wState.reveal ? '카드를 눌러 접기' : '카드를 누르면 뜻이 보여요';
     return;
