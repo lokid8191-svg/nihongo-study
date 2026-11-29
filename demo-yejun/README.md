@@ -7,9 +7,10 @@
 - 저장 키는 `demo-yejun-*`로 완전히 분리했습니다: `demo-yejun-english-v1`(상태), `demo-yejun-bag-v1`(예준 대사 셔플백), `demo-yejun-wo-bag-v1`(운동 셔플백), `demo-yejun-fridge_seed_version`, `demo-yejun-diet_seed_version`, `demo-yejun-weight_seed_version`, `demo-yejun-sync_bundle_imported_at`. 개인 학습 기록은 0건에서 시작합니다.
 - 데이터: 이 폴더의 `english-curriculum.json`(단어 360 · 스피킹 패턴 48 · 실전 문제 96) · `seed-weight.json` · `demo-diet.json` · `demo-fridge.json`을 읽습니다(루트의 개인 기록 파일은 참조하지 않습니다).
   - 로드맵은 **IM1~2 → IM3 → IH** 3단계(단계마다 8일 · 하루 단어 15개 · 패턴 2개 · 실전 문제 10개)입니다.
-  - 체중: `seed-weight.json` (153cm · 시작 61kg · 목표 52kg, version 3)
-  - 식단 **하루 기록**은 `demo-diet.json`에서 받고, **섭취 목표**는 앱 기본값(1,250 kcal)을 씁니다.
-  - 냉장고: `demo-fridge.json` 기본 목록 + 기기에서 추가·수정·소진한 기록.
+  - 체중: `seed-weight.json`은 빈 템플릿(version 4 · 기록 0건)입니다. 키·시작 체중·목표 체중은 앱의 **목표 수정** 시트에서 직접 정하고, 정하기 전에는 '—'로 표시됩니다.
+  - 식단: `demo-diet.json`은 빈 템플릿(version 2 · 기록 0건)이고 **섭취 목표**는 앱 기본값(1,250 kcal)을 씁니다.
+  - 냉장고: `demo-fridge.json`은 빈 목록(version 2 · 0개)이고, 재료는 냉장고 탭에서 직접 넣습니다.
+  - 세 파일 모두 `seedDisabled: true` 빈 템플릿이라, 새로 여는 기기는 샘플 기록 없이 0건에서 시작합니다.
 - 기능: 홈·루틴·공부·복습·냉장고 5탭, 상단 날짜 이동 바, 운동 추천 32개 셔플백, 당류(g) 표기, 체중·섭취 목표 직접 수정, 식단 탭 맨 아래 `지금 냉장고로 뭐 먹지?` 맞춤 메뉴.
 - 공부 탭: 오늘의 학습 · 발음(연음·강세 규칙 + Part 1~5 템플릿 + 연음 퀴즈) · 단어 · 표현(패턴 / 실전 표현 / 실전 퀴즈).
 - 스터디 메이트: **예준**(PLAVE) · 상황별 대사 13개 풀 **117문장**(짧은 영어 문장 + 한국어 뜻). 셔플백이라 한 바퀴를 다 보기 전에는 같은 대사가 다시 나오지 않습니다.
