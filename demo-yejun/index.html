@@ -3137,7 +3137,7 @@ function renderWords() {
           '<div class="flash-word">' + esc(w.en) + '</div>' +
           (S.settings.showIpa ? '<div class="flash-ipa">' + esc(w.ipa) + '</div>' : '') +
           '<div class="flash-ko ' + (revealed ? '' : 'hidden') + '">' + esc(w.ko) + '</div>' +
-          (w.ex ? '<div class="flash-ex">' + esc(w.ex) + '<span>' + esc(w.exKo) + '</span></div>' : '') +
+          (revealed && w.ex ? '<div class="flash-ex">' + esc(w.ex) + '<span>' + esc(w.exKo) + '</span></div>' : '') +
           '<div class="tap-hint">' + (revealed ? '카드를 눌러 접기' : '카드를 누르면 뜻이 보여요') + '</div>' +
         '</div>' +
         '<div class="flash-tools">' +
@@ -7419,7 +7419,7 @@ const N3_STAGES = [
 const N3_WEEKEND_TASKS = [
   { key: 'review', t: '평일 틀린 단어·오답 복습', s: '복습 탭 오답노트·플래시카드로 한 바퀴' },
   { key: 'week', t: '한 주 정리 · 진도 점검', s: '이번 주 체크를 돌아보고 다음 주 분량 정하기' },
-  { key: 'makeup', t: '밀린 단원·단어 따라잡기', s: '평일에 못 한 분량이 있을 때만', opt: true }
+  { key: 'makeup', t: '밀린 단어·패턴 따라잡기', s: '평일에 못 한 분량이 있을 때만', opt: true }
 ];
 const N3_WD = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 const N3_WD_S = ['일', '월', '화', '수', '목', '금', '토'];
