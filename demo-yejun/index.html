@@ -5460,7 +5460,7 @@ function renderFridge() {
         '</div>' +
         '<p style="font-size:11px;color:var(--ink-3);margin-top:9px;line-height:1.6">∞ <b>상시 구비 품목</b>(냉동 닭가슴살·닭안심살 등)은 수량을 세지 않고 늘 있는 것으로 봐요.</p>' +
         '<p style="font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.6">' +
-          (synced ? '마지막 동기화 · ' + (synced.getMonth() + 1) + '월 ' + synced.getDate() + '일 ' + pad2(synced.getHours()) + ':' + pad2(synced.getMinutes()) + ' (v' + (fs2.seedVersion || 0) + ')' : '채팅에서 넘겨준 목록을 아직 받지 않았어요') +
+          (synced ? '마지막 동기화 · ' + (synced.getMonth() + 1) + '월 ' + synced.getDate() + '일 ' + pad2(synced.getHours()) + ':' + pad2(synced.getMinutes()) + ' (v' + (fs2.seedVersion || 0) + ')' : '직접 등록한 재료는 이 기기에 저장돼요') +
         '</p>' +
       '</div>' +
 
@@ -5471,7 +5471,7 @@ function renderFridge() {
           '<div class="empty">' +
             (all.length
               ? (fridgeFilter === 'all' ? '냉장고가 비었어요. 잘하셨어요! 🎉' : '이 위치에는 재료가 없어요.')
-              : '채팅으로 냉장고 재료를 알려주면<br><b>피클이 여기에 채워줘요!</b><br>직접 추가도 가능해요.') +
+              : '아래 <b>＋ 재료 직접 추가</b> 버튼으로<br><b>냉장고 재료를 등록해 보세요!</b>') +
           '</div>') +
         (!rows && !all.length ? '<button class="btn btn-primary btn-block" style="margin-top:4px" data-fadd="1">＋ 재료 직접 추가</button>' : '') +
       '</div>' +
