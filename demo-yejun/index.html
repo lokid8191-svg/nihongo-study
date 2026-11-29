@@ -2570,7 +2570,7 @@ function dailyQuestions(c, sid, n) {
   list.forEach(function (q) {
     const isW = q.target && q.target.t === 'w';
     const label = isW
-      ? (wmap[q.target.id] ? wmap[q.target.id].jp : '')
+      ? (wmap[q.target.id] ? wmap[q.target.id].en : '')
       : (gmap[q.target.id] ? gmap[q.target.id].key : '');
     q.srcLabel = (q.review ? '복습 · ' : '') + (q.day ? q.day + '일차 ' : '') + (isW ? '단어 ' : '패턴 ') + label;
   });
@@ -4141,7 +4141,7 @@ function buddyDrawIndex(g, list) {
     /* 새 바퀴의 마지막 한 줄 — 직전 바퀴에서 마지막으로 본 대사 */
     const i = e.defer;
     e.defer = null;
-    e.lastEn = list[i].jp;
+    e.lastEn = list[i].en;
     buddyBagSave();
     return i;
   }
@@ -4158,7 +4158,7 @@ function buddyDrawIndex(g, list) {
   }
   const at = rand(e.left.length);
   const i = e.left.splice(at, 1)[0];
-  e.lastEn = list[i].jp;
+  e.lastEn = list[i].en;
   buddyBagSave();
   return i;
 }
