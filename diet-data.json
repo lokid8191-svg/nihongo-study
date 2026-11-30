@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "updatedAt": "2026-11-30",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -47,7 +47,17 @@
             "sugar": 1.3
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "새우 브로콜리 버터볶음 (브로콜리 100g·팽이버섯 90g·냉동새우 100g·버터 10g, 추정)",
+            "kcal": 214,
+            "carb": 14.1,
+            "protein": 21.8,
+            "fat": 9.6,
+            "sugar": 1.9
+          }
+        ],
         "snack": []
       }
     }
