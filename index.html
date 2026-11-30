@@ -3049,22 +3049,7 @@ function dailyStudyHTML() {
     '</div>';
   }).join('');
 
-  const diaryEntry = diaryFor(dayK);
-  const diaryHTML = '<div class="card">' +
-    '<div class="card-head"><h3>✏️ ' + dayWord + ' 한 줄 일기</h3>' +
-      '<button class="mini-btn" data-diary-list="1">지난 일기 ' + Object.keys(S.diary || {}).length + '편 ›</button></div>' +
-    (diaryEntry
-      ? '<div class="diary-text">' + esc(diaryEntry.text || '') + '</div>' +
-        (diaryEntry.ko ? '<div class="diary-ko">' + esc(diaryEntry.ko) + '</div>' : '') +
-        '<div class="ex-actions" style="margin-top:10px">' +
-          '<button class="mini-btn" data-diary-speak="' + dayK + '">🔊 듣기</button>' +
-          '<button class="mini-btn" data-diary="' + dayK + '">✎ 수정</button>' +
-          '<button class="mini-btn" data-dcopykey="' + dayK + '">📋 첨삭용 복사</button>' +
-        '</div>'
-      : '<p class="diary-empty">' + (dayIsToday ? '오늘' : '그날') + ' 하루를 일본어 한 줄로 남겨보세요. 저장하면 로드맵의 한 줄 일기 체크도 자동으로 채워져요.<br>' +
-          '<span class="diary-ex"><b>今日は日本語を勉強しました。</b> 오늘은 일본어를 공부했어요.</span></p>' +
-        '<button class="btn btn-primary btn-block" style="margin-top:11px" data-diary="' + dayK + '">✏️ ' + (dayIsToday ? '오늘' : '이 날') + ' 일기 쓰기</button>') +
-  '</div>';
+  /* 한 줄 일기 카드는 루틴 탭(자세한 일기 위)으로 옮겼습니다 — diaryCardInner() */
 
   return '<div class="card ds-daynav">' +
       '<div class="rdaynav" style="margin-top:0">' +
@@ -3086,7 +3071,7 @@ function dailyStudyHTML() {
         '<span class="ds-goal' + (g.gramAll ? ' on' : '') + '">문법 <b>' + g.gram + '</b>/' + set.grammar.length + '</span>' +
         '<span class="ds-goal' + (g.quizAll ? ' on' : '') + '">문제 <b>' + g.quiz + '</b>/' + g.quizTotal + '</span>' +
       '</div>' +
-      '<p class="ds-note">여기서 목표를 채우면 <b>🎯 JLPT 로드맵</b>의 ' + (dayIsToday ? '오늘' : '그날') + ' 체크가 자동으로 채워져요. 한 줄 일기도 저장하면 로드맵 체크가 함께 채워져요.' +
+      '<p class="ds-note">여기서 목표를 채우면 <b>🎯 JLPT 로드맵</b>의 ' + (dayIsToday ? '오늘' : '그날') + ' 체크가 자동으로 채워져요. 한 줄 일기는 <b>루틴</b> 탭에서 쓰면 로드맵 체크가 함께 채워져요.' +
         (routineStudyItems().length ? ' 오늘의 학습을 목표까지 끝내면 <b>루틴의 일본어 공부</b> 항목도 함께 체크돼요.' : '') + '</p>' +
     '</div>' +
 
@@ -3115,7 +3100,6 @@ function dailyStudyHTML() {
         : '<p class="ds-score">풀면 바로 채점하고 해설을 보여줘요. 틀린 문제는 복습 탭 오답노트에 자동 저장됩니다.</p>') +
     '</div>' +
 
-    diaryHTML +
     '<p class="foot-note">학습 기록과 진도는 이 기기의 브라우저에만 저장돼요.<br>복습 탭에서 JSON 백업을 내려받을 수 있어요.</p>';
 }
 function renderStudyToday() {
@@ -4046,6 +4030,31 @@ function applySyncFromSheet() {
 let diaryDraft = null;
 function diaryFor(key) { return (S.diary && S.diary[key]) ? S.diary[key] : null; }
 function diarySorted() { return Object.keys(S.diary || {}).sort().reverse(); }
+
+/* ---------- 한 줄 일기 카드 ----------
+   루틴 탭의 '자세한 일기' 바로 위에 놓입니다. 받은 날짜 키 하나로 카드 전체를 그립니다. */
+function diaryCardInner(k, isToday) {
+  const e = diaryFor(k);
+  const W = ['일', '월', '화', '수', '목', '금', '토'];
+  const d = parseDkey(k);
+  const lbl = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + W[d.getDay()] + '요일' + (isToday ? ' · 오늘' : '');
+  const meta = e ? String((e.mood || '') + ' ' + (e.weather || '')).trim() : '';
+  return '<div class="card">' +
+    (e
+      ? '<div class="diary-meta"><span class="badge">' + esc(lbl) + '</span>' +
+          (meta ? '<span class="badge">' + esc(meta) + '</span>' : '') + '</div>' +
+        '<div class="diary-text">' + esc(e.text || '') + '</div>' +
+        (e.ko ? '<div class="diary-ko">' + esc(e.ko) + '</div>' : '') +
+        '<div class="ex-actions" style="margin-top:10px">' +
+          '<button class="mini-btn" data-diary-speak="' + k + '">🔊 듣기</button>' +
+          '<button class="mini-btn" data-diary="' + k + '">✎ 수정</button>' +
+          '<button class="mini-btn" data-dcopykey="' + k + '">📋 첨삭용 복사</button>' +
+        '</div>'
+      : '<p class="diary-empty">' + (isToday ? '오늘' : '그날') + ' 하루를 일본어 한 줄로 남겨보세요. 저장하면 로드맵의 한 줄 일기 체크도 자동으로 채워져요.<br>' +
+          '<span class="diary-ex"><b>今日は日本語を勉強しました。</b> 오늘은 일본어를 공부했어요.</span></p>' +
+        '<button class="btn btn-primary btn-block" style="margin-top:11px" data-diary="' + k + '">✏️ ' + (isToday ? '오늘' : '이 날') + ' 일기 쓰기</button>') +
+  '</div>';
+}
 
 /* ---------- 첨삭용 복사 ----------
    일기를 채팅창에 붙여넣어 첨삭을 받을 수 있는 형식으로 만든다. */
@@ -5350,6 +5359,11 @@ function renderRoutine() {
 
       workoutHTML(routineDate) +
 
+      '<div class="section-title"><h2>한 줄 일기</h2>' +
+        '<button class="mini-btn" data-diary-list="1">지난 일기 ' + Object.keys(S.diary || {}).length + '편 ›</button>' +
+      '</div>' +
+      diaryCardInner(routineDate, isToday) +
+
       '<div class="section-title"><h2>자세한 일기</h2></div>' +
       '<div class="diary-card">' +
         (memoVal.trim()
@@ -5502,6 +5516,19 @@ function onRoutineClick(e) {
   if (ed) { flushMemo(true); rItemDelConfirm = null; renderRoutineItemSheet(); return; }
   const dy = t.closest('[data-rdiary]');
   if (dy) { flushMemo(true); openDiary(dy.dataset.rdiary); return; }
+  /* 자세한 일기 위의 한 줄 일기 카드 */
+  const dlist = t.closest('[data-diary-list]');
+  if (dlist) { flushMemo(true); openDiaryList(); return; }
+  const dnew = t.closest('[data-diary]');
+  if (dnew) { flushMemo(true); openDiary(dnew.dataset.diary); return; }
+  const dsp = t.closest('[data-diary-speak]');
+  if (dsp) {
+    const de = diaryFor(dsp.dataset.diarySpeak);
+    speak(de && de.text ? de.text : '');
+    return;
+  }
+  const dcp = t.closest('[data-dcopykey]');
+  if (dcp) { copyDiaryEntry(dcp.dataset.dcopykey, dcp); return; }
   const rm = t.closest('[data-rmemo]');
   if (rm) { flushMemo(true); openRoutineMemo(rm.dataset.rmemo); return; }
   const wt = t.closest('[data-wtheme]');
@@ -7762,7 +7789,7 @@ function onMenuClick(e) {
 
 
 /* ---------------- 🎯 2027.07 JLPT N3 로드맵 ----------------
-   두 카드로 나눠 보여줍니다.
+   두 카드로 나눠 보여줍니다(화면에는 ② 매일 공부량 체크가 위, ① 타임라인이 아래).
    ① 전체 일정 타임라인 — 단계별 기간·교재·하루 권장량을 한눈에.
       큰 단계는 하루 체크가 아니라 날짜 경과(%)와 [단계 완료] 표시로 관리합니다.
    ② 매일 공부량 체크 — 날짜별 체크리스트(평일 3개 · 주말 3개).
@@ -8059,7 +8086,7 @@ function n3RoadInner() {
       '<div><b>' + ddayTxt + '</b><span>시험까지</span></div>' +
     '</div>' +
     '<div class="n3-tl">' + rows + '</div>' +
-    '<p class="menu-eff">큰 단계는 <b>날짜 경과·완료 표시</b>로 보고, 매일의 분량은 아래 <b>매일 공부량 체크</b>에서 체크해요. 시험일은 7월 첫째 일요일 기준(예정)이라 <b>접수 전에 공식 일정</b>을 꼭 확인하세요.</p>';
+    '<p class="menu-eff">큰 단계는 <b>날짜 경과·완료 표시</b>로 보고, 매일의 분량은 위 <b>매일 공부량 체크</b>에서 체크해요. 시험일은 7월 첫째 일요일 기준(예정)이라 <b>접수 전에 공식 일정</b>을 꼭 확인하세요.</p>';
 }
 
 /* ---------- ② 매일 공부량 체크 ---------- */
@@ -8115,10 +8142,11 @@ function n3DailyInner() {
     '<p class="menu-eff">📖 오늘의 학습에서 단어·문법·문제를 채우면 <b>① 단어</b>·<b>② 문법/문제</b>가, 한 줄 일기를 저장하면 <b>③ 일기</b>가 자동으로 체크돼요. 체크는 이 기기에 저장되고 복습 탭의 JSON 백업에도 함께 담깁니다.</p>';
 }
 function n3BlockHTML() {
+  /* 매일 공부량 체크를 먼저 — 좁은 화면(1열)에서는 맨 위에, 넓은 화면(2열)에서는 왼쪽 칸에 옵니다. */
   return '<div class="vcols"><div class="vcol">' +
-      '<div class="card" id="n3Road">' + n3RoadInner() + '</div>' +
-    '</div><div class="vcol">' +
       '<div class="card" id="n3Daily">' + n3DailyInner() + '</div>' +
+    '</div><div class="vcol">' +
+      '<div class="card" id="n3Road">' + n3RoadInner() + '</div>' +
     '</div></div>';
 }
 
