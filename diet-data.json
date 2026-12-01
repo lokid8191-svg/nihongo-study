@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "updatedAt": "2026-12-01",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -18,7 +18,26 @@
             "sugar": 1.7
           }
         ],
-        "lunch": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "다신샵 오늘은 현미밥 소불고기 (200g)",
+            "kcal": 380,
+            "carb": 62.0,
+            "protein": 15.0,
+            "fat": 8.0,
+            "sugar": 6.0
+          },
+          {
+            "id": "l2",
+            "name": "닭안심살 청양바베큐 1팩 (100g)",
+            "kcal": 100,
+            "carb": 3.0,
+            "protein": 21.0,
+            "fat": 0.7,
+            "sugar": 3.0
+          }
+        ],
         "dinner": [],
         "snack": []
       }
