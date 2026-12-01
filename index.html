@@ -8424,7 +8424,7 @@ function onKanaClick(e) {
         return { type: 'kana', id: ch, main: ch, mainHTML: esc(ch), sub: '이 가나의 발음은?', speak: ch,
           options: options, answer: options.indexOf(info.r), explain: '<b>' + esc(ch) + '</b> = ' + esc(info.r) };
       });
-      startQuiz({ title: '가나 46음 훑기', items: items, onDone: function () { markStudy('kana'); } });
+      startQuiz({ title: '가나 46음 훑기', items: shuffle(items), onDone: function () { markStudy('kana'); } });
       return;
     }
     startQuiz({ title: '헷갈리는 가나 ' + n + '문제', items: buildKanaQuestions(n), onDone: function () { markStudy('kana'); } });
