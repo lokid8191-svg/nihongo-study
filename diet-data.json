@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "updatedAt": "2026-12-01",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -39,7 +39,26 @@
           }
         ],
         "dinner": [],
-        "snack": []
+        "snack": [
+          {
+            "id": "s1",
+            "name": "다신샵 단백한끼 14곡물 1개 (25g)",
+            "kcal": 94,
+            "carb": 5.0,
+            "protein": 17.0,
+            "fat": 1.1,
+            "sugar": 0.0
+          },
+          {
+            "id": "s2",
+            "name": "매일두유 고단백 검은콩 1팩 (190mL)",
+            "kcal": 110,
+            "carb": 6.0,
+            "protein": 12.0,
+            "fat": 5.0,
+            "sugar": 1.7
+          }
+        ]
       }
     },
     "2026-11-30": {
