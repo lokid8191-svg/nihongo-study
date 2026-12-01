@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "updatedAt": "2026-12-01",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -38,7 +38,17 @@
             "sugar": 3.0
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "연어회 200g (추정)",
+            "kcal": 400,
+            "carb": 0.0,
+            "protein": 40.0,
+            "fat": 26.0,
+            "sugar": 0.0
+          }
+        ],
         "snack": [
           {
             "id": "s1",
