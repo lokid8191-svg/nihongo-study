@@ -1,9 +1,28 @@
 {
-  "version": 9,
-  "updatedAt": "2026-12-01",
+  "version": 10,
+  "updatedAt": "2026-12-02",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
   "days": {
+    "2026-12-02": {
+      "water": 0,
+      "meals": {
+        "breakfast": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "교촌치킨 레드순살 185g (탄수·지방 추정)",
+            "kcal": 703,
+            "carb": 36.3,
+            "protein": 53.7,
+            "fat": 38.1,
+            "sugar": 14.8
+          }
+        ],
+        "dinner": [],
+        "snack": []
+      }
+    },
     "2026-12-01": {
       "water": 0,
       "meals": {
