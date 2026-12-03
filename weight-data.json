@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-02",
+  "version": 5,
+  "updatedAt": "2026-12-03",
   "seedDisabled": false,
   "note": "채팅으로 체중·인바디·마운자로 기록을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
   "entries": [
@@ -27,6 +27,14 @@
       "fatMass": 39.65,
       "muscle": 23.72,
       "visceral": 18
+    },
+    {
+      "date": "2026-12-03",
+      "kg": 83.48,
+      "bodyFat": 52.1,
+      "fatMass": 43.49,
+      "muscle": 21.62,
+      "visceral": 20
     }
   ]
 }
