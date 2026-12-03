@@ -705,7 +705,7 @@ input[type="text"].field:focus{outline:2px solid #FECACA;outline-offset:1px;bord
   .hm-chip{font-size:10px;padding:0 6px}
   .hm-chip .dot{width:13px;height:13px}
 }
-/* ---------- ⚖️ 체중·마운자로 ---------- */
+/* ---------- ⚖️ 체중·투약 기록 ---------- */
 .wt-top{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}
 .wt-kg{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1}
 .wt-kg small{font-size:13px;font-weight:600;color:var(--ink-3);margin-left:2px}
@@ -1348,7 +1348,7 @@ const SENT_ROWS = [
   ['s1','おはようございます。','おはようございます','ohayou gozaimasu','좋은 아침입니다. (아침 인사)','인사','g7'],
   ['s2','こんにちは。','こんにちは','konnichiwa','안녕하세요. (낮 인사)','인사','g7'],
   ['s3','こんばんは。','こんばんは','konbanwa','안녕하세요. (저녁 인사)','인사','g7'],
-  ['s4','はじめまして。私はチョン・セオンです。','はじめまして。わたしは チョン・セオンです','hajimemashite. watashi wa chon seon desu','처음 뵙겠습니다. 저는 정세온입니다.','인사','g1'],
+  ['s4','はじめまして。私は田中です。','はじめまして。わたしは たなかです','hajimemashite. watashi wa tanaka desu','처음 뵙겠습니다. 저는 다나카입니다.','인사','g1'],
   ['s5','よろしくお願いします。','よろしく おねがいします','yoroshiku onegaishimasu','잘 부탁드립니다.','인사','g7'],
   ['s6','また明日会いましょう。','また あした あいましょう','mata ashita aimashou','내일 또 만납시다.','인사','g8'],
   ['s7','お久しぶりです。','おひさしぶりです','ohisashiburi desu','오랜만입니다.','인사','g7'],
@@ -3919,7 +3919,7 @@ function importSyncBundle(text) {
       touched++;
       lines.push({ k: '⚖️ 체중', t: '기록 +' + res.added + '일' +
         (res.updated ? ' · 수치 갱신 ' + res.updated + '일' : '') +
-        (res.doses ? ' · 주사 +' + res.doses + '회' : '') +
+        (res.doses ? ' · 투약 +' + res.doses + '회' : '') +
         (res.profile ? ' · 프로필 갱신' : '') });
     }
   }
@@ -4848,8 +4848,8 @@ function buddyHTML(done, total, opts) {
 
 /* 🏃 5~12분 운동 추천 (유튜브 실제 영상 · 제목·채널·길이는 유튜브 oEmbed·검색으로 확인)
    임베드 차단이 있어 링크는 새 창으로 엽니다.
-   어깨를 옆으로 60~120도 들어 올릴 때 통증, 허리·발목 통증이 있는 세온 님 기준으로
-   점프·버피·고강도 어깨 거상은 넣지 않고 저충격 유산소·누워서 하는 코어·부드러운 스트레칭만 담았습니다. */
+   누구나 무리 없이 따라 할 수 있는 가벼운 홈트 기준으로
+   점프·버피·고강도 동작은 넣지 않고 저충격 유산소·누워서 하는 코어·부드러운 스트레칭만 담았습니다. */
 const WORKOUTS = [
   /* 전신 */
   { id:'w-am',     theme:'body',   len:'6:00',  title:'아침 눈뜨자마자 5분 스트레칭', ch:'Stretch with Jessie', yt:'S_XjbPjWL3o', note:'가볍게 몸을 깨우는 전신 스트레칭' },
@@ -5708,7 +5708,7 @@ function fridgeMarkDeleted(it) {
   if (list.indexOf(id) < 0) list.push(id);
   if (list.length > 200) list.splice(0, list.length - 200);
 }
-/* 0이 된 품목은 그냥 지웁니다(세온 님 지시, 2026-11-19). */
+/* 0이 된 품목은 그냥 지웁니다(사용자 요청, 2026-11-19). */
 function fridgePrune() {
   const fs2 = fridgeState();
   const before = fs2.items.length;
@@ -6753,9 +6753,9 @@ function dietMiniHTML() {
 }
 
 
-/* ---------------- 체중 · 인바디 · 마운자로 (weight-data.json 시드 동기화) ----------------
+/* ---------------- 체중 · 인바디 · 투약 기록 (weight-data.json 시드 동기화) ----------------
    채팅에서 넘겨준 체중·인바디 기록(weight-data.json)을 받아 주간 추세로 보여주고,
-   앱에서 직접 넣은 체중·허리둘레·주사 기록은 이 기기에 남깁니다.
+   앱에서 직접 넣은 체중·허리둘레·투약 기록은 이 기기에 남깁니다.
    하루 수치가 아니라 주간 평균으로 판단하는 기준을 그대로 따릅니다. */
 const WEIGHT_SEED_KEY = 'weight_seed_version';
 const WEIGHT_DEFAULT_PROFILE = {
@@ -7057,12 +7057,12 @@ function weightViewHTML() {
       '<p class="menu-eff">하루 수분 오차에 흔들리지 않게 주간 평균으로 봅니다. 점을 누르면 그 주 평균이 보여요. 기록이 없는 기간은 선으로 이어 그렸어요.</p>' +
     '</div>' +
 
-    '<div class="section-title"><h2>💉 마운자로</h2><span class="hint">' + (lastDose ? '최근 ' + lastDose.date.slice(5).replace('-', '/') + ' · ' + lastDose.mg + 'mg' : '기록 없음') + '</span></div>' +
+    '<div class="section-title"><h2>💉 투약 기록</h2><span class="hint">' + (lastDose ? '최근 ' + lastDose.date.slice(5).replace('-', '/') + ' · ' + lastDose.mg + 'mg' : '기록 없음') + '</span></div>' +
     '<div class="card">' +
       (doses.length
         ? '<div class="wt-dose">' + doseChips + '</div>' +
-          '<p class="menu-eff">2.5mg 3회(7/21·7/28·8/10) 뒤 8/19부터 5mg. 용량·주사일은 <b>＋ 기록 추가</b>에서 남길 수 있어요.</p>'
-        : '<div class="empty">주사 기록이 아직 없어요.<br><b>＋ 기록 추가</b>에 오늘 용량을 넣어 주세요.</div>') +
+          '<p class="menu-eff">용량·투약일은 <b>＋ 기록 추가</b>에서 남길 수 있어요. 기록은 이 기기에 저장됩니다.</p>'
+        : '<div class="empty">투약 기록이 아직 없어요.<br><b>＋ 기록 추가</b>에 오늘 용량을 넣어 주세요.</div>') +
     '</div>' +
     '</div></div>' +
 
@@ -7075,12 +7075,12 @@ function weightViewHTML() {
         ' · 허리둘레는 매주 월요일 측정' + (p.waistNote ? ' (' + esc(p.waistNote) + ')' : '') + '</p>' +
     '</div>' +
 
-    '<p class="foot-note">체중·마운자로 기록은 이 기기와 <b>weight-data.json</b>을 함께 씁니다.<br>복습 탭의 JSON 백업에도 담깁니다.<br>GitHub 파일이 주간 초기화로 비어도 이 기기 기록은 지워지지 않아요.</p>' +
+    '<p class="foot-note">체중·투약 기록은 이 기기와 <b>weight-data.json</b>을 함께 씁니다.<br>복습 탭의 JSON 백업에도 담깁니다.<br>GitHub 파일이 주간 초기화로 비어도 이 기기 기록은 지워지지 않아요.</p>' +
   '</div>';
 }
 
 /* 채팅으로 넘겨받은 최신 기록(weight-data.json) 반영.
-   날짜 단위로 병합합니다. 앱에서 직접 넣은 날짜 기록·주사 기록은 그대로 두고,
+   날짜 단위로 병합합니다. 앱에서 직접 넣은 날짜 기록·투약 기록은 그대로 두고,
    GitHub에서 빠진 지난주 기록도 이 기기에서는 지우지 않습니다. */
 function mergeWeightProfile(raw) {
   const cur = weightProfile();
@@ -7111,7 +7111,7 @@ function applyWeightSeed(data) {
     else if (cur.kg !== e.kg || cur.bodyFat !== e.bodyFat || cur.muscle !== e.muscle || cur.waist !== e.waist) res.updated++;
     ws.entries[e.date] = e;
   });
-  /* 주사 기록도 날짜 단위로 합칩니다(앱에서 넣은 기록 우선, 기존 기록은 지우지 않음). */
+  /* 투약 기록도 날짜 단위로 합칩니다(앱에서 넣은 기록 우선, 기존 기록은 지우지 않음). */
   const byDate = {};
   (ws.doses || []).forEach(function (d) { if (d && d.date) byDate[d.date] = d; });
   (Array.isArray(data.doses) ? data.doses : []).forEach(function (raw) {
@@ -7216,14 +7216,14 @@ function renderWeightSheet() {
     '<label class="field-label" for="wDate">날짜</label>' +
     '<input class="field" type="date" id="wDate" value="' + esc(weightDraft.date) + '">' +
     '<label class="field-label" for="wKg">체중<span>kg · 필수</span></label>' +
-    '<input class="field" type="number" id="wKg" inputmode="decimal" min="20" max="300" step="0.01" value="' + esc(weightDraft.kg) + '" placeholder="예: 84.51">' +
+    '<input class="field" type="number" id="wKg" inputmode="decimal" min="20" max="300" step="0.01" value="' + esc(weightDraft.kg) + '" placeholder="예: 65.5">' +
     '<label class="field-label">인바디 · 허리둘레<span>모르면 비워두세요</span></label>' +
     '<div class="dmac">' +
       '<input class="field" type="number" id="wFat" inputmode="decimal" min="0" step="0.1" value="' + esc(weightDraft.bodyFat) + '" placeholder="체지방 %" aria-label="체지방률 %">' +
       '<input class="field" type="number" id="wMuscle" inputmode="decimal" min="0" step="0.01" value="' + esc(weightDraft.muscle) + '" placeholder="골격근 kg" aria-label="골격근량 kg">' +
       '<input class="field" type="number" id="wWaist" inputmode="decimal" min="0" step="0.1" value="' + esc(weightDraft.waist) + '" placeholder="허리 cm" aria-label="허리둘레 cm">' +
     '</div>' +
-    '<label class="field-label" for="wMg">오늘 마운자로 주사<span>mg · 주사한 날만</span></label>' +
+    '<label class="field-label" for="wMg">오늘 투약 기록<span>mg · 투약한 날만</span></label>' +
     '<input class="field" type="number" id="wMg" inputmode="decimal" min="0" max="15" step="0.5" value="' + esc(weightDraft.mg) + '" placeholder="예: 5">' +
     '<label class="field-label" for="wMemo">메모<span>선택</span></label>' +
     '<input class="field" type="text" id="wMemo" value="' + esc(weightDraft.memo) + '" placeholder="예: 제주 여행 이후" maxlength="30">' +
@@ -7315,7 +7315,7 @@ function homeWeightLineHTML() {
   return '<div class="hm-weight">⚖️ <b>' + s.kg.toFixed(2) + 'kg</b>' +
     '<span class="d' + (s.loss > 0 ? ' up' : '') + '">' + wtSigned(s.loss, 'kg') + '</span>' +
     '<span>· 목표까지 ' + (s.remain > 0 ? s.remain.toFixed(2) + 'kg' : '달성') + '</span>' +
-    '<span class="sp"></span><button class="link" data-goto-weight="1">체중·마운자로 ›</button></div>';
+    '<span class="sp"></span><button class="link" data-goto-weight="1">체중·투약 ›</button></div>';
 }
 
 
