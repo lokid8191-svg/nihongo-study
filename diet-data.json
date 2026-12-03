@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "updatedAt": "2026-12-03",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -19,7 +19,17 @@
             "sugar": 11.0
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "파파존스 하와이안 피자 1조각 (L 오리지널 기준, 탄·지 추정)",
+            "kcal": 212,
+            "carb": 25.0,
+            "protein": 9.0,
+            "fat": 8.3,
+            "sugar": 5.5
+          }
+        ],
         "snack": []
       }
     },
