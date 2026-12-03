@@ -1,9 +1,28 @@
 {
-  "version": 12,
-  "updatedAt": "2026-12-02",
+  "version": 13,
+  "updatedAt": "2026-12-03",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
   "days": {
+    "2026-12-03": {
+      "water": 0,
+      "meals": {
+        "breakfast": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "파파존스 하와이안 피자 2조각 (L 오리지널 기준, 탄·지 추정)",
+            "kcal": 424,
+            "carb": 50.0,
+            "protein": 18.0,
+            "fat": 16.5,
+            "sugar": 11.0
+          }
+        ],
+        "dinner": [],
+        "snack": []
+      }
+    },
     "2026-12-02": {
       "water": 0,
       "meals": {
