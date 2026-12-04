@@ -1,8 +1,15 @@
 {
-  "version": 6,
+  "version": 7,
   "updatedAt": "2026-12-04",
   "seedDisabled": false,
   "note": "채팅으로 체중·인바디·마운자로 기록을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
+  "doses": [
+    {
+      "date": "2026-12-02",
+      "mg": 5,
+      "memo": "5mg"
+    }
+  ],
   "entries": [
     {
       "date": "2026-11-30",
