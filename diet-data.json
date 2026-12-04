@@ -1,5 +1,5 @@
 {
-  "version": 16,
+  "version": 17,
   "updatedAt": "2026-12-04",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -19,7 +19,26 @@
             "sugar": 0.0
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "다신샵 오늘은 현미밥 곤드레 (1팩 200g)",
+            "kcal": 373,
+            "carb": 65.0,
+            "protein": 8.0,
+            "fat": 9.0,
+            "sugar": 2.0
+          },
+          {
+            "id": "d2",
+            "name": "오븐구이 닭안심살 오리지널 1팩 (100g)",
+            "kcal": 90,
+            "carb": 1.0,
+            "protein": 21.0,
+            "fat": 0.5,
+            "sugar": 0.9
+          }
+        ],
         "snack": []
       }
     },
