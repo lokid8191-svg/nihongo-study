@@ -1,8 +1,12 @@
 {
-  "version": 9,
+  "version": 10,
   "updatedAt": "2026-12-05",
   "seedDisabled": false,
   "note": "채팅으로 체중·인바디·마운자로 기록을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
+  "profile": {
+    "latestWaist": 90,
+    "waistNote": "시작 100cm → 최근 90cm · 2026-12-05"
+  },
   "doses": [
     {
       "date": "2026-12-02",
