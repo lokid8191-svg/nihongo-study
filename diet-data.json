@@ -1,9 +1,46 @@
 {
-  "version": 18,
-  "updatedAt": "2026-12-04",
+  "version": 19,
+  "updatedAt": "2026-12-05",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
   "days": {
+    "2026-12-05": {
+      "water": 0,
+      "meals": {
+        "breakfast": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "우리할매떡볶이 밀떡볶이 (약 1/2인분, 어묵 포함·국물 제외, 영양 추정)",
+            "kcal": 215,
+            "carb": 40.0,
+            "protein": 5.0,
+            "fat": 4.0,
+            "sugar": 8.0
+          },
+          {
+            "id": "l2",
+            "name": "삶은 계란 2개",
+            "kcal": 150,
+            "carb": 1.0,
+            "protein": 12.0,
+            "fat": 10.0,
+            "sugar": 0.5
+          },
+          {
+            "id": "l3",
+            "name": "우리할매떡볶이 순대·내장 (약 60%, 염통·오소리감투 위주, 영양 추정)",
+            "kcal": 180,
+            "carb": 10.0,
+            "protein": 22.0,
+            "fat": 6.0,
+            "sugar": 0.5
+          }
+        ],
+        "dinner": [],
+        "snack": []
+      }
+    },
     "2026-12-04": {
       "water": 0,
       "meals": {
