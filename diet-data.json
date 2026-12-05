@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "updatedAt": "2026-12-05",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -37,7 +37,17 @@
             "sugar": 0.5
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "돼지목살 (생 215g→구이 148g, 에어프라이어, 영양 추정)",
+            "kcal": 375,
+            "carb": 0.0,
+            "protein": 38.0,
+            "fat": 23.5,
+            "sugar": 0.0
+          }
+        ],
         "snack": []
       }
     },
