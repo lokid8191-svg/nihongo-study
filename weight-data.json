@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "updatedAt": "2026-12-05",
   "seedDisabled": false,
   "note": "채팅으로 체중·인바디·마운자로 기록을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -57,7 +57,8 @@
       "bodyFat": 49.5,
       "fatMass": 40.75,
       "muscle": 22.64,
-      "visceral": 18
+      "visceral": 18,
+      "waist": 90
     }
   ]
 }
