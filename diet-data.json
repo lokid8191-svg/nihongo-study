@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-07",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -20,7 +20,18 @@
             "est": true
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "코스트코 후라이드치킨 (다리 1·날개+봉 2·가슴살 2)",
+            "kcal": 890,
+            "carb": 41,
+            "protein": 71,
+            "fat": 49,
+            "sugar": 2,
+            "est": true
+          }
+        ],
         "snack": []
       }
     }
