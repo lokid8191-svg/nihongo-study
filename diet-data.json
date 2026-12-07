@@ -1,6 +1,28 @@
 {
-  "version": 0,
-  "updatedAt": "2026-12-06",
-  "seedDisabled": true,
-  "note": "주간 초기화"
+  "version": 1,
+  "updatedAt": "2026-12-07",
+  "seedDisabled": false,
+  "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
+  "days": {
+    "2026-12-07": {
+      "water": 0,
+      "meals": {
+        "breakfast": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "맥도날드 쿼터파운더치즈버거 단품 (피클·양파 제외)",
+            "kcal": 530,
+            "carb": 41,
+            "protein": 31,
+            "fat": 27,
+            "sugar": 10,
+            "est": true
+          }
+        ],
+        "dinner": [],
+        "snack": []
+      }
+    }
+  }
 }
