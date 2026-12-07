@@ -3009,6 +3009,8 @@
     }
     if (list[0] && list[0].date) focusMonthOfDue(list[0].date);
     showToast(added ? added + "개 일정을 불러왔어요" : "이미 있는 일정이에요", false);
+    const rail2 = document.getElementById("noteRail");
+    if (rail2) rail2.dataset.built = "0";
     render();
   }
 
@@ -3087,6 +3089,8 @@
     rolloverTodos();
     showToast(n + "개 항목을 가져왔어요", false);
     document.getElementById("dataCount").textContent = dataCountText();
+    const rail = document.getElementById("noteRail");
+    if (rail) rail.dataset.built = "0";      // 가져온 뒤에는 오늘 노트부터 보이게
     render();
   }
 
