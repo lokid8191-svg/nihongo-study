@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updatedAt": "2026-12-08",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -41,8 +41,30 @@
             "est": false
           }
         ],
-        "dinner": [],
-        "snack": []
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "소고기 부채살 구이 (생 280g · 기름 없이 소금·후추)",
+            "kcal": 560,
+            "carb": 0,
+            "protein": 59,
+            "fat": 34,
+            "sugar": 0,
+            "est": true
+          }
+        ],
+        "snack": [
+          {
+            "id": "s1",
+            "name": "냉동 블루베리 100g",
+            "kcal": 57,
+            "carb": 14,
+            "protein": 1,
+            "fat": 0,
+            "sugar": 10,
+            "est": true
+          }
+        ]
       }
     },
     "2026-12-07": {
