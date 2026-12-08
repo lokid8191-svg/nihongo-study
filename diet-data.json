@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updatedAt": "2026-12-08",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -19,7 +19,28 @@
             "est": false
           }
         ],
-        "lunch": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "돼지목살 구이 (생 220g→구이 약 150g)",
+            "kcal": 385,
+            "carb": 0,
+            "protein": 33,
+            "fat": 25,
+            "sugar": 0,
+            "est": true
+          },
+          {
+            "id": "l2",
+            "name": "햇반 발아현미밥 130g",
+            "kcal": 175,
+            "carb": 39,
+            "protein": 3,
+            "fat": 1,
+            "sugar": 0,
+            "est": false
+          }
+        ],
         "dinner": [],
         "snack": []
       }

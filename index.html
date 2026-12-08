@@ -7414,7 +7414,7 @@ function menuRoleOf(name, base) {
   /* 영양 정보를 아는 품목(예: 현미크런치 닭가슴살)은 원래 역할을 따릅니다. */
   if (base && base.role) return base.role;
   if (/밥|현미|잡곡|빵|면|누들|고구마|감자|오트|시리얼|떡/.test(s)) return '주탄수화물';
-  if (/닭|계란|달걀|새우|오징어|두부|두유|참치|연어|고기|소고기|돼지|양꼬치|치즈|프로틴|단백/.test(s)) return '단백질';
+  if (/닭|계란|달걀|새우|오징어|두부|두유|참치|연어|고기|소고기|돼지|부채살|목살|삼겹살|양꼬치|치즈|프로틴|단백/.test(s)) return '단백질';
   if (/김|버섯|팽이|야채|채소|샐러드|오이|상추|나물|양배추|파프리카|브로콜리|キャベツ|パプリカ|ブロッコリー/.test(s)) return '곁들임';
   return (base && base.role) || '기타';
 }
@@ -7474,7 +7474,7 @@ function menuDishOf(id, name) {
   if (/치즈|チーズ/.test(s)) return 'cheese';
   if (/고구마|감자|과일|바나나|사과|귤|딸기|블루베리|오렌지|토마토|떡/.test(s)) return 'light-carb';
   if (/아보카도|양배추|샐러드|오이|상추|나물|야채|채소|버섯|팽이|파프리카|브로콜리|アボカド|キャベツ|パプリカ|ブロッコリー/.test(s)) return 'veg';
-  if (/닭|계란|달걀|새우|오징어|두부|참치|연어|고기|소고기|돼지|양꼬치|스테이크|卵|鶏|海老|いか|豆腐/.test(s)) return 'protein';
+  if (/닭|계란|달걀|새우|오징어|두부|참치|연어|고기|소고기|돼지|부채살|목살|삼겹살|양꼬치|스테이크|卵|鶏|海老|いか|豆腐/.test(s)) return 'protein';
   return 'etc';
 }
 /* 같은 단백질이라도 요리마다 어울리는 종류가 다릅니다 (볶음밥·피타에 오징어·양꼬치는 안 씀). */
@@ -7487,7 +7487,7 @@ function menuProteinKind(name) {
   if (/새우|海老|えび/.test(s)) return 'shrimp';
   if (/오징어|烏賊|いか/.test(s)) return 'squid';
   if (/양꼬치/.test(s)) return 'lamb';
-  if (/고기|소고기|돼지|스테이크/.test(s)) return 'meat';
+  if (/고기|소고기|돼지|부채살|목살|삼겹살|스테이크/.test(s)) return 'meat';
   return 'other';
 }
 function menuPickOf(p, c) {
