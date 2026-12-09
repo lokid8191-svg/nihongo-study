@@ -1,9 +1,49 @@
 {
-  "version": 6,
-  "updatedAt": "2026-12-08",
+  "version": 7,
+  "updatedAt": "2026-12-09",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
   "days": {
+    "2026-12-09": {
+      "water": 0,
+      "meals": {
+        "breakfast": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "닭신 크런치닭가슴살 케이준 1팩 (90g)",
+            "kcal": 125,
+            "carb": 3,
+            "protein": 20,
+            "fat": 3.6,
+            "sugar": 1,
+            "est": false
+          },
+          {
+            "id": "l2",
+            "name": "통밀당 피타브레드 시금치바질토마토 1개 (120g)",
+            "kcal": 248,
+            "carb": 37,
+            "protein": 10,
+            "fat": 8,
+            "sugar": 3,
+            "est": false
+          },
+          {
+            "id": "l3",
+            "name": "매일두유 고단백 검은콩 1팩 (190mL)",
+            "kcal": 110,
+            "carb": 6,
+            "protein": 12,
+            "fat": 5,
+            "sugar": 1.7,
+            "est": false
+          }
+        ],
+        "dinner": [],
+        "snack": []
+      }
+    },
     "2026-12-08": {
       "water": 0,
       "meals": {
