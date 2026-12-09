@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "updatedAt": "2026-12-09",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -40,7 +40,28 @@
             "est": false
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "굽네 오리지널 순살(다리살) 235g",
+            "kcal": 447,
+            "carb": 5.6,
+            "protein": 73.6,
+            "fat": 14.3,
+            "sugar": 2.1,
+            "est": false
+          },
+          {
+            "id": "d2",
+            "name": "굽네 웨지감자 150g",
+            "kcal": 346,
+            "carb": 48.5,
+            "protein": 5.9,
+            "fat": 14.4,
+            "sugar": 5.0,
+            "est": false
+          }
+        ],
         "snack": []
       }
     },
