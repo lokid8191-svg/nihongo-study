@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "updatedAt": "2026-12-10",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -51,6 +51,26 @@
             "fat": 9,
             "sugar": 4,
             "est": false
+          },
+          {
+            "id": "d2",
+            "name": "냉동 블루베리 150g",
+            "kcal": 86,
+            "carb": 21,
+            "protein": 1,
+            "fat": 0.5,
+            "sugar": 15,
+            "est": true
+          },
+          {
+            "id": "d3",
+            "name": "땅콩버터 1스푼 (16g)",
+            "kcal": 95,
+            "carb": 3,
+            "protein": 4,
+            "fat": 8,
+            "sugar": 1.5,
+            "est": true
           }
         ],
         "snack": []
