@@ -1,9 +1,29 @@
 {
-  "version": 8,
-  "updatedAt": "2026-12-09",
+  "version": 9,
+  "updatedAt": "2026-12-10",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
   "days": {
+    "2026-12-10": {
+      "water": 0,
+      "meals": {
+        "breakfast": [
+          {
+            "id": "b1",
+            "name": "매일두유 고단백 검은콩 1팩 (190mL)",
+            "kcal": 110,
+            "carb": 6,
+            "protein": 12,
+            "fat": 5,
+            "sugar": 1.7,
+            "est": false
+          }
+        ],
+        "lunch": [],
+        "dinner": [],
+        "snack": []
+      }
+    },
     "2026-12-09": {
       "water": 0,
       "meals": {
