@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "updatedAt": "2026-12-10",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -41,7 +41,18 @@
             "est": true
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "통밀당 피타브레드 베이컨대파크림치즈 1개 (120g)",
+            "kcal": 263,
+            "carb": 36,
+            "protein": 12,
+            "fat": 9,
+            "sugar": 4,
+            "est": false
+          }
+        ],
         "snack": []
       }
     },
