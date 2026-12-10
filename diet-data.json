@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "updatedAt": "2026-12-10",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -64,13 +64,13 @@
           },
           {
             "id": "d3",
-            "name": "땅콩버터 1스푼 (16g)",
-            "kcal": 95,
+            "name": "커클랜드 피넛버터 크리미 1스푼 (16g)",
+            "kcal": 105,
             "carb": 3,
             "protein": 4,
-            "fat": 8,
-            "sugar": 1.5,
-            "est": true
+            "fat": 8.5,
+            "sugar": 0.8,
+            "est": false
           }
         ],
         "snack": []
