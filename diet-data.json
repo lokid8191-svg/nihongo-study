@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "updatedAt": "2026-12-10",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -19,7 +19,28 @@
             "est": false
           }
         ],
-        "lunch": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "굽네 오리지널 순살(다리살) 185g",
+            "kcal": 352,
+            "carb": 4.4,
+            "protein": 57.9,
+            "fat": 11.3,
+            "sugar": 1.7,
+            "est": true
+          },
+          {
+            "id": "l2",
+            "name": "창억떡 호박인절미 1봉지 (50g)",
+            "kcal": 131,
+            "carb": 27.5,
+            "protein": 3.2,
+            "fat": 1,
+            "sugar": 3,
+            "est": true
+          }
+        ],
         "dinner": [],
         "snack": []
       }
