@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "updatedAt": "2026-12-11",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -41,7 +41,48 @@
             "est": false
           }
         ],
-        "dinner": [],
+        "dinner": [
+          {
+            "id": "d1",
+            "name": "돼지목살 구이 (생 236g 기준)",
+            "kcal": 514,
+            "carb": 0,
+            "protein": 46,
+            "fat": 35.4,
+            "sugar": 0,
+            "est": true
+          },
+          {
+            "id": "d2",
+            "name": "햇반 발아현미밥 1개 (130g)",
+            "kcal": 175,
+            "carb": 39,
+            "protein": 3,
+            "fat": 1,
+            "sugar": 0,
+            "est": false
+          },
+          {
+            "id": "d3",
+            "name": "미니 파프리카 100g (볶음)",
+            "kcal": 29,
+            "carb": 6,
+            "protein": 1,
+            "fat": 0.2,
+            "sugar": 4,
+            "est": true
+          },
+          {
+            "id": "d4",
+            "name": "굴소스 1큰술 (약 16g)",
+            "kcal": 18,
+            "carb": 3.5,
+            "protein": 0.8,
+            "fat": 0,
+            "sugar": 2.5,
+            "est": true
+          }
+        ],
         "snack": []
       }
     },
