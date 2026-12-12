@@ -1,9 +1,39 @@
 {
-  "version": 16,
-  "updatedAt": "2026-12-11",
+  "version": 17,
+  "updatedAt": "2026-12-12",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
   "days": {
+    "2026-12-12": {
+      "water": 0,
+      "meals": {
+        "breakfast": [
+          {
+            "id": "b1",
+            "name": "맥도날드 소시지 에그 맥머핀 1개 (168g)",
+            "kcal": 432,
+            "carb": 30,
+            "protein": 23,
+            "fat": 24,
+            "sugar": 3,
+            "est": true
+          },
+          {
+            "id": "b2",
+            "name": "디카페인 아메리카노 1잔",
+            "kcal": 10,
+            "carb": 1.5,
+            "protein": 0.5,
+            "fat": 0,
+            "sugar": 0,
+            "est": true
+          }
+        ],
+        "lunch": [],
+        "dinner": [],
+        "snack": []
+      }
+    },
     "2026-12-11": {
       "water": 0,
       "meals": {
