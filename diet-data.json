@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "updatedAt": "2026-12-12",
   "seedDisabled": false,
   "note": "채팅으로 식단을 알려주면 피클이 이 파일을 갱신해 배포합니다.",
@@ -29,9 +29,41 @@
             "est": true
           }
         ],
-        "lunch": [],
+        "lunch": [
+          {
+            "id": "l1",
+            "name": "스시로 초밥 약 8접시",
+            "kcal": 760,
+            "carb": 104,
+            "protein": 36,
+            "fat": 18,
+            "sugar": 12,
+            "est": true
+          },
+          {
+            "id": "l2",
+            "name": "스시로 차완무시 1개",
+            "kcal": 85,
+            "carb": 3,
+            "protein": 6.5,
+            "fat": 5,
+            "sugar": 1,
+            "est": true
+          }
+        ],
         "dinner": [],
-        "snack": []
+        "snack": [
+          {
+            "id": "s1",
+            "name": "디저트 수플레 팬케이크 1/3인분 (3인 나눔)",
+            "kcal": 150,
+            "carb": 18,
+            "protein": 3.5,
+            "fat": 7,
+            "sugar": 10,
+            "est": true
+          }
+        ]
       }
     },
     "2026-12-11": {
