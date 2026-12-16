@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "updatedAt": "",
+  "seedDisabled": true,
+  "note": "공개 저장소에는 식단 기록을 두지 않습니다. 개인 기록은 비공개 저장소(task-private-data)의 kacchan/diet-data.json 에만 있고, 앱에서 비공개 데이터를 연결하면 그 파일을 읽습니다. goals: 하루 목표(칼로리·탄수·단백질·지방 범위·당류 상한·물 단위). days: 날짜별 {water, meals:{breakfast,lunch,dinner,snack}}.",
+  "goals": {},
+  "days": {}
+}

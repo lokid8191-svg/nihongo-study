@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "updatedAt": "",
+  "seedDisabled": true,
+  "note": "공개 저장소에는 냉장고 목록을 두지 않습니다. 개인 목록은 비공개 저장소(task-private-data)의 kacchan/fridge-data.json 에만 있고, 앱에서 비공개 데이터를 연결하면 그 파일을 읽습니다. items: {id, name, jp, kana, place(fridge|freezer|room), qty, expires, memo, always, nutri}. always: true 는 상시 구비 품목이라 수량을 세지 않습니다.",
+  "items": []
+}

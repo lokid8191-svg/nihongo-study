@@ -1,0 +1,6724 @@
+{
+ "version": 1,
+ "note": "with예준 토익스피킹(IH 목표) 커리큘럼 — IM1~2 · IM3 · IH 3단계, 단계마다 8일 × 단어 15개 · 스피킹 패턴 2개 · 실전 문제 32문항.",
+ "stages": {
+  "im12": {
+   "label": "IM1~2",
+   "name": "IM1~2 기초 · 짧은 문장과 일상 표현",
+   "days": [
+    {
+     "day": 1,
+     "words": [
+      "im12w001",
+      "im12w002",
+      "im12w003",
+      "im12w004",
+      "im12w005",
+      "im12w006",
+      "im12w007",
+      "im12w008",
+      "im12w009",
+      "im12w010",
+      "im12w011",
+      "im12w012",
+      "im12w013",
+      "im12w014",
+      "im12w015"
+     ],
+     "grammar": [
+      "im12g01",
+      "im12g02"
+     ],
+     "title": "인사와 자기소개"
+    },
+    {
+     "day": 2,
+     "words": [
+      "im12w016",
+      "im12w017",
+      "im12w018",
+      "im12w019",
+      "im12w020",
+      "im12w021",
+      "im12w022",
+      "im12w023",
+      "im12w024",
+      "im12w025",
+      "im12w026",
+      "im12w027",
+      "im12w028",
+      "im12w029",
+      "im12w030"
+     ],
+     "grammar": [
+      "im12g03",
+      "im12g04"
+     ],
+     "title": "하루 일과"
+    },
+    {
+     "day": 3,
+     "words": [
+      "im12w031",
+      "im12w032",
+      "im12w033",
+      "im12w034",
+      "im12w035",
+      "im12w036",
+      "im12w037",
+      "im12w038",
+      "im12w039",
+      "im12w040",
+      "im12w041",
+      "im12w042",
+      "im12w043",
+      "im12w044",
+      "im12w045"
+     ],
+     "grammar": [
+      "im12g05",
+      "im12g06"
+     ],
+     "title": "시간과 약속"
+    },
+    {
+     "day": 4,
+     "words": [
+      "im12w046",
+      "im12w047",
+      "im12w048",
+      "im12w049",
+      "im12w050",
+      "im12w051",
+      "im12w052",
+      "im12w053",
+      "im12w054",
+      "im12w055",
+      "im12w056",
+      "im12w057",
+      "im12w058",
+      "im12w059",
+      "im12w060"
+     ],
+     "grammar": [
+      "im12g07",
+      "im12g08"
+     ],
+     "title": "장소와 길 찾기"
+    },
+    {
+     "day": 5,
+     "words": [
+      "im12w061",
+      "im12w062",
+      "im12w063",
+      "im12w064",
+      "im12w065",
+      "im12w066",
+      "im12w067",
+      "im12w068",
+      "im12w069",
+      "im12w070",
+      "im12w071",
+      "im12w072",
+      "im12w073",
+      "im12w074",
+      "im12w075"
+     ],
+     "grammar": [
+      "im12g09",
+      "im12g10"
+     ],
+     "title": "카페와 식당"
+    },
+    {
+     "day": 6,
+     "words": [
+      "im12w076",
+      "im12w077",
+      "im12w078",
+      "im12w079",
+      "im12w080",
+      "im12w081",
+      "im12w082",
+      "im12w083",
+      "im12w084",
+      "im12w085",
+      "im12w086",
+      "im12w087",
+      "im12w088",
+      "im12w089",
+      "im12w090"
+     ],
+     "grammar": [
+      "im12g11",
+      "im12g12"
+     ],
+     "title": "쇼핑과 가격"
+    },
+    {
+     "day": 7,
+     "words": [
+      "im12w091",
+      "im12w092",
+      "im12w093",
+      "im12w094",
+      "im12w095",
+      "im12w096",
+      "im12w097",
+      "im12w098",
+      "im12w099",
+      "im12w100",
+      "im12w101",
+      "im12w102",
+      "im12w103",
+      "im12w104",
+      "im12w105"
+     ],
+     "grammar": [
+      "im12g13",
+      "im12g14"
+     ],
+     "title": "취미와 주말"
+    },
+    {
+     "day": 8,
+     "words": [
+      "im12w106",
+      "im12w107",
+      "im12w108",
+      "im12w109",
+      "im12w110",
+      "im12w111",
+      "im12w112",
+      "im12w113",
+      "im12w114",
+      "im12w115",
+      "im12w116",
+      "im12w117",
+      "im12w118",
+      "im12w119",
+      "im12w120"
+     ],
+     "grammar": [
+      "im12g15",
+      "im12g16"
+     ],
+     "title": "감정과 날씨"
+    }
+   ],
+   "words": [
+    {
+     "id": "im12w001",
+     "en": "hello",
+     "ipa": "həˈloʊ",
+     "ko": "안녕하세요",
+     "cat": "사람",
+     "ex": "Hello, I'm Yejun. Nice to meet you.",
+     "exKo": "안녕하세요, 저는 예준이에요. 만나서 반가워요."
+    },
+    {
+     "id": "im12w002",
+     "en": "introduce",
+     "ipa": "ˌɪntrəˈduːs",
+     "ko": "소개하다",
+     "cat": "사람",
+     "ex": "Let me introduce myself.",
+     "exKo": "제 소개를 할게요."
+    },
+    {
+     "id": "im12w003",
+     "en": "name",
+     "ipa": "neɪm",
+     "ko": "이름",
+     "cat": "사람",
+     "ex": "My name is Mina.",
+     "exKo": "제 이름은 미나예요."
+    },
+    {
+     "id": "im12w004",
+     "en": "meet",
+     "ipa": "miːt",
+     "ko": "만나다",
+     "cat": "사람",
+     "ex": "I'm happy to meet you.",
+     "exKo": "만나서 기뻐요."
+    },
+    {
+     "id": "im12w005",
+     "en": "friend",
+     "ipa": "frend",
+     "ko": "친구",
+     "cat": "사람",
+     "ex": "This is my friend, Jisoo.",
+     "exKo": "이쪽은 제 친구 지수예요."
+    },
+    {
+     "id": "im12w006",
+     "en": "coworker",
+     "ipa": "ˈkoʊwɜːrkər",
+     "ko": "동료",
+     "cat": "사람",
+     "ex": "She is my coworker.",
+     "exKo": "그녀는 제 동료예요."
+    },
+    {
+     "id": "im12w007",
+     "en": "office",
+     "ipa": "ˈɔːfɪs",
+     "ko": "사무실",
+     "cat": "업무",
+     "ex": "I work in a small office.",
+     "exKo": "저는 작은 사무실에서 일해요."
+    },
+    {
+     "id": "im12w008",
+     "en": "student",
+     "ipa": "ˈstuːdnt",
+     "ko": "학생",
+     "cat": "사람",
+     "ex": "I'm a student here.",
+     "exKo": "저는 이곳 학생이에요."
+    },
+    {
+     "id": "im12w009",
+     "en": "glad",
+     "ipa": "ɡlæd",
+     "ko": "기쁜",
+     "cat": "감정",
+     "ex": "I'm glad to see you.",
+     "exKo": "만나서 기뻐요."
+    },
+    {
+     "id": "im12w010",
+     "en": "welcome",
+     "ipa": "ˈwelkəm",
+     "ko": "환영하다",
+     "cat": "일상",
+     "ex": "Welcome to our class.",
+     "exKo": "우리 수업에 오신 것을 환영해요."
+    },
+    {
+     "id": "im12w011",
+     "en": "please",
+     "ipa": "pliːz",
+     "ko": "부디, 제발",
+     "cat": "일상",
+     "ex": "Please sit here.",
+     "exKo": "여기 앉아 주세요."
+    },
+    {
+     "id": "im12w012",
+     "en": "thanks",
+     "ipa": "θæŋks",
+     "ko": "고마워요",
+     "cat": "일상",
+     "ex": "Thanks for your help.",
+     "exKo": "도와주셔서 고마워요."
+    },
+    {
+     "id": "im12w013",
+     "en": "sorry",
+     "ipa": "ˈsɑːri",
+     "ko": "미안한",
+     "cat": "감정",
+     "ex": "Sorry, I'm late.",
+     "exKo": "미안해요, 늦었어요."
+    },
+    {
+     "id": "im12w014",
+     "en": "excuse",
+     "ipa": "ɪkˈskjuːz",
+     "ko": "실례하다",
+     "cat": "일상",
+     "ex": "Excuse me, is this seat free?",
+     "exKo": "실례합니다, 이 자리 비었나요?"
+    },
+    {
+     "id": "im12w015",
+     "en": "by the way",
+     "ipa": "baɪ ðə weɪ",
+     "ko": "그런데",
+     "cat": "일상",
+     "ex": "By the way, where are you from?",
+     "exKo": "그런데, 어디서 오셨어요?"
+    },
+    {
+     "id": "im12w016",
+     "en": "wake",
+     "ipa": "weɪk",
+     "ko": "깨다",
+     "cat": "일상",
+     "ex": "I wake up at seven.",
+     "exKo": "저는 7시에 깨어요."
+    },
+    {
+     "id": "im12w017",
+     "en": "breakfast",
+     "ipa": "ˈbrekfəst",
+     "ko": "아침 식사",
+     "cat": "음식",
+     "ex": "I eat breakfast at home.",
+     "exKo": "저는 집에서 아침을 먹어요."
+    },
+    {
+     "id": "im12w018",
+     "en": "commute",
+     "ipa": "kəˈmjuːt",
+     "ko": "통근하다",
+     "cat": "교통",
+     "ex": "I commute by bus.",
+     "exKo": "저는 버스로 통근해요."
+    },
+    {
+     "id": "im12w019",
+     "en": "schedule",
+     "ipa": "ˈskedʒuːl",
+     "ko": "일정",
+     "cat": "시간",
+     "ex": "My schedule is full today.",
+     "exKo": "오늘 제 일정이 꽉 찼어요."
+    },
+    {
+     "id": "im12w020",
+     "en": "errand",
+     "ipa": "ˈerənd",
+     "ko": "볼일, 심부름",
+     "cat": "일상",
+     "ex": "I have a few errands to run.",
+     "exKo": "볼일이 몇 개 있어요."
+    },
+    {
+     "id": "im12w021",
+     "en": "laundry",
+     "ipa": "ˈlɔːndri",
+     "ko": "빨래",
+     "cat": "일상",
+     "ex": "I do laundry on Sundays.",
+     "exKo": "저는 일요일에 빨래해요."
+    },
+    {
+     "id": "im12w022",
+     "en": "groceries",
+     "ipa": "ˈɡroʊsəriz",
+     "ko": "식료품",
+     "cat": "음식",
+     "ex": "I buy groceries after work.",
+     "exKo": "저는 퇴근 후에 장을 봐요."
+    },
+    {
+     "id": "im12w023",
+     "en": "exercise",
+     "ipa": "ˈeksərsaɪz",
+     "ko": "운동하다",
+     "cat": "일상",
+     "ex": "I exercise for twenty minutes.",
+     "exKo": "저는 20분 운동해요."
+    },
+    {
+     "id": "im12w024",
+     "en": "shower",
+     "ipa": "ˈʃaʊər",
+     "ko": "샤워",
+     "cat": "일상",
+     "ex": "I take a shower before bed.",
+     "exKo": "저는 자기 전에 샤워해요."
+    },
+    {
+     "id": "im12w025",
+     "en": "tired",
+     "ipa": "ˈtaɪərd",
+     "ko": "피곤한",
+     "cat": "감정",
+     "ex": "I'm tired after work.",
+     "exKo": "퇴근 후에는 피곤해요."
+    },
+    {
+     "id": "im12w026",
+     "en": "early",
+     "ipa": "ˈɜːrli",
+     "ko": "일찍",
+     "cat": "시간",
+     "ex": "I get up early every day.",
+     "exKo": "저는 매일 일찍 일어나요."
+    },
+    {
+     "id": "im12w027",
+     "en": "usually",
+     "ipa": "ˈjuːʒuəli",
+     "ko": "보통",
+     "cat": "시간",
+     "ex": "I usually have lunch at noon.",
+     "exKo": "저는 보통 정오에 점심을 먹어요."
+    },
+    {
+     "id": "im12w028",
+     "en": "finish",
+     "ipa": "ˈfɪnɪʃ",
+     "ko": "끝내다",
+     "cat": "일상",
+     "ex": "I finish work at six.",
+     "exKo": "저는 6시에 일을 마쳐요."
+    },
+    {
+     "id": "im12w029",
+     "en": "start",
+     "ipa": "stɑːrt",
+     "ko": "시작하다",
+     "cat": "일상",
+     "ex": "I start my day with coffee.",
+     "exKo": "저는 커피로 하루를 시작해요."
+    },
+    {
+     "id": "im12w030",
+     "en": "relax",
+     "ipa": "rɪˈlæks",
+     "ko": "쉬다",
+     "cat": "일상",
+     "ex": "I relax at home in the evening.",
+     "exKo": "저는 저녁에 집에서 쉬어요."
+    },
+    {
+     "id": "im12w031",
+     "en": "appointment",
+     "ipa": "əˈpɔɪntmənt",
+     "ko": "약속, 예약",
+     "cat": "시간",
+     "ex": "I have an appointment at three.",
+     "exKo": "3시에 약속이 있어요."
+    },
+    {
+     "id": "im12w032",
+     "en": "available",
+     "ipa": "əˈveɪləbl",
+     "ko": "시간이 되는",
+     "cat": "시간",
+     "ex": "Are you available tomorrow?",
+     "exKo": "내일 시간 되세요?"
+    },
+    {
+     "id": "im12w033",
+     "en": "calendar",
+     "ipa": "ˈkælɪndər",
+     "ko": "달력, 일정표",
+     "cat": "시간",
+     "ex": "I'll check my calendar.",
+     "exKo": "제 일정표를 확인해 볼게요."
+    },
+    {
+     "id": "im12w034",
+     "en": "minute",
+     "ipa": "ˈmɪnɪt",
+     "ko": "분",
+     "cat": "시간",
+     "ex": "Just a minute, please.",
+     "exKo": "잠시만 기다려 주세요."
+    },
+    {
+     "id": "im12w035",
+     "en": "delay",
+     "ipa": "dɪˈleɪ",
+     "ko": "지연",
+     "cat": "시간",
+     "ex": "There is a ten-minute delay.",
+     "exKo": "10분 지연이 있어요."
+    },
+    {
+     "id": "im12w036",
+     "en": "free",
+     "ipa": "friː",
+     "ko": "시간이 비는",
+     "cat": "시간",
+     "ex": "I'm free after lunch.",
+     "exKo": "저는 점심 후에 시간이 비어요."
+    },
+    {
+     "id": "im12w037",
+     "en": "busy",
+     "ipa": "ˈbɪzi",
+     "ko": "바쁜",
+     "cat": "시간",
+     "ex": "I'm busy this morning.",
+     "exKo": "저는 오늘 아침이 바빠요."
+    },
+    {
+     "id": "im12w038",
+     "en": "tomorrow",
+     "ipa": "təˈmɑːroʊ",
+     "ko": "내일",
+     "cat": "시간",
+     "ex": "Can we meet tomorrow?",
+     "exKo": "내일 만날 수 있을까요?"
+    },
+    {
+     "id": "im12w039",
+     "en": "weekend",
+     "ipa": "ˈwiːkend",
+     "ko": "주말",
+     "cat": "시간",
+     "ex": "I rest on the weekend.",
+     "exKo": "저는 주말에 쉬어요."
+    },
+    {
+     "id": "im12w040",
+     "en": "cancel",
+     "ipa": "ˈkænsl",
+     "ko": "취소하다",
+     "cat": "시간",
+     "ex": "I need to cancel my lesson.",
+     "exKo": "수업을 취소해야 해요."
+    },
+    {
+     "id": "im12w041",
+     "en": "confirm",
+     "ipa": "kənˈfɜːrm",
+     "ko": "확인하다",
+     "cat": "시간",
+     "ex": "Let me confirm the time.",
+     "exKo": "시간을 확인해 볼게요."
+    },
+    {
+     "id": "im12w042",
+     "en": "reschedule",
+     "ipa": "ˌriːˈskedʒuːl",
+     "ko": "일정을 바꾸다",
+     "cat": "시간",
+     "ex": "Can we reschedule to Friday?",
+     "exKo": "금요일로 일정을 바꿀 수 있을까요?"
+    },
+    {
+     "id": "im12w043",
+     "en": "hour",
+     "ipa": "ˈaʊər",
+     "ko": "시간(60분)",
+     "cat": "시간",
+     "ex": "The class lasts an hour.",
+     "exKo": "수업은 한 시간이에요."
+    },
+    {
+     "id": "im12w044",
+     "en": "soon",
+     "ipa": "suːn",
+     "ko": "곧",
+     "cat": "시간",
+     "ex": "I'll call you soon.",
+     "exKo": "곧 전화할게요."
+    },
+    {
+     "id": "im12w045",
+     "en": "late",
+     "ipa": "leɪt",
+     "ko": "늦은",
+     "cat": "시간",
+     "ex": "The train is late today.",
+     "exKo": "오늘 기차가 늦어요."
+    },
+    {
+     "id": "im12w046",
+     "en": "station",
+     "ipa": "ˈsteɪʃn",
+     "ko": "역",
+     "cat": "장소",
+     "ex": "The station is near here.",
+     "exKo": "역은 여기서 가까워요."
+    },
+    {
+     "id": "im12w047",
+     "en": "exit",
+     "ipa": "ˈeksɪt",
+     "ko": "출구",
+     "cat": "장소",
+     "ex": "Take exit two.",
+     "exKo": "2번 출구로 나가세요."
+    },
+    {
+     "id": "im12w048",
+     "en": "entrance",
+     "ipa": "ˈentrəns",
+     "ko": "입구",
+     "cat": "장소",
+     "ex": "The entrance is on the left.",
+     "exKo": "입구는 왼쪽에 있어요."
+    },
+    {
+     "id": "im12w049",
+     "en": "corner",
+     "ipa": "ˈkɔːrnər",
+     "ko": "모퉁이",
+     "cat": "장소",
+     "ex": "Turn at the next corner.",
+     "exKo": "다음 모퉁이에서 도세요."
+    },
+    {
+     "id": "im12w050",
+     "en": "block",
+     "ipa": "blɑːk",
+     "ko": "블록, 구획",
+     "cat": "장소",
+     "ex": "It's two blocks away.",
+     "exKo": "두 블록 거리예요."
+    },
+    {
+     "id": "im12w051",
+     "en": "across",
+     "ipa": "əˈkrɔːs",
+     "ko": "건너편에",
+     "cat": "장소",
+     "ex": "The bank is across the street.",
+     "exKo": "은행은 길 건너편에 있어요."
+    },
+    {
+     "id": "im12w052",
+     "en": "nearby",
+     "ipa": "ˌnɪrˈbaɪ",
+     "ko": "근처에",
+     "cat": "장소",
+     "ex": "Is there a cafe nearby?",
+     "exKo": "근처에 카페가 있나요?"
+    },
+    {
+     "id": "im12w053",
+     "en": "upstairs",
+     "ipa": "ˌʌpˈsterz",
+     "ko": "위층에",
+     "cat": "장소",
+     "ex": "The office is upstairs.",
+     "exKo": "사무실은 위층에 있어요."
+    },
+    {
+     "id": "im12w054",
+     "en": "elevator",
+     "ipa": "ˈelɪveɪtər",
+     "ko": "엘리베이터",
+     "cat": "장소",
+     "ex": "Take the elevator to the third floor.",
+     "exKo": "엘리베이터로 3층에 가세요."
+    },
+    {
+     "id": "im12w055",
+     "en": "restroom",
+     "ipa": "ˈrestruːm",
+     "ko": "화장실",
+     "cat": "장소",
+     "ex": "Where is the restroom?",
+     "exKo": "화장실이 어디예요?"
+    },
+    {
+     "id": "im12w056",
+     "en": "map",
+     "ipa": "mæp",
+     "ko": "지도",
+     "cat": "장소",
+     "ex": "Could you show me on the map?",
+     "exKo": "지도에서 보여 주시겠어요?"
+    },
+    {
+     "id": "im12w057",
+     "en": "direction",
+     "ipa": "dəˈrekʃn",
+     "ko": "방향, 길안내",
+     "cat": "장소",
+     "ex": "I need directions to the museum.",
+     "exKo": "박물관 가는 길을 알아야 해요."
+    },
+    {
+     "id": "im12w058",
+     "en": "taxi",
+     "ipa": "ˈtæksi",
+     "ko": "택시",
+     "cat": "교통",
+     "ex": "Let's take a taxi.",
+     "exKo": "택시를 타요."
+    },
+    {
+     "id": "im12w059",
+     "en": "arrive",
+     "ipa": "əˈraɪv",
+     "ko": "도착하다",
+     "cat": "교통",
+     "ex": "I arrive at nine.",
+     "exKo": "저는 9시에 도착해요."
+    },
+    {
+     "id": "im12w060",
+     "en": "straight",
+     "ipa": "streɪt",
+     "ko": "곧장",
+     "cat": "장소",
+     "ex": "Go straight for five minutes.",
+     "exKo": "5분 동안 곧장 가세요."
+    },
+    {
+     "id": "im12w061",
+     "en": "order",
+     "ipa": "ˈɔːrdər",
+     "ko": "주문하다",
+     "cat": "음식",
+     "ex": "I'd like to order a latte.",
+     "exKo": "라떼 한 잔 주문하고 싶어요."
+    },
+    {
+     "id": "im12w062",
+     "en": "menu",
+     "ipa": "ˈmenjuː",
+     "ko": "메뉴",
+     "cat": "음식",
+     "ex": "Can I see the menu?",
+     "exKo": "메뉴를 볼 수 있을까요?"
+    },
+    {
+     "id": "im12w063",
+     "en": "recommend",
+     "ipa": "ˌrekəˈmend",
+     "ko": "추천하다",
+     "cat": "음식",
+     "ex": "What do you recommend?",
+     "exKo": "무엇을 추천하시나요?"
+    },
+    {
+     "id": "im12w064",
+     "en": "coffee",
+     "ipa": "ˈkɔːfi",
+     "ko": "커피",
+     "cat": "음식",
+     "ex": "One coffee, please.",
+     "exKo": "커피 한 잔 주세요."
+    },
+    {
+     "id": "im12w065",
+     "en": "dessert",
+     "ipa": "dɪˈzɜːrt",
+     "ko": "디저트",
+     "cat": "음식",
+     "ex": "Do you have any dessert?",
+     "exKo": "디저트 있나요?"
+    },
+    {
+     "id": "im12w066",
+     "en": "spicy",
+     "ipa": "ˈspaɪsi",
+     "ko": "매운",
+     "cat": "음식",
+     "ex": "This soup is too spicy.",
+     "exKo": "이 수프는 너무 매워요."
+    },
+    {
+     "id": "im12w067",
+     "en": "sweet",
+     "ipa": "swiːt",
+     "ko": "단",
+     "cat": "음식",
+     "ex": "The cake is very sweet.",
+     "exKo": "케이크가 아주 달아요."
+    },
+    {
+     "id": "im12w068",
+     "en": "bill",
+     "ipa": "bɪl",
+     "ko": "계산서",
+     "cat": "음식",
+     "ex": "Could we have the bill?",
+     "exKo": "계산서 주시겠어요?"
+    },
+    {
+     "id": "im12w069",
+     "en": "receipt",
+     "ipa": "rɪˈsiːt",
+     "ko": "영수증",
+     "cat": "쇼핑",
+     "ex": "Can I get a receipt?",
+     "exKo": "영수증 받을 수 있을까요?"
+    },
+    {
+     "id": "im12w070",
+     "en": "takeout",
+     "ipa": "ˈteɪkaʊt",
+     "ko": "포장",
+     "cat": "음식",
+     "ex": "I'll take it as takeout.",
+     "exKo": "포장해 주세요."
+    },
+    {
+     "id": "im12w071",
+     "en": "refill",
+     "ipa": "ˈriːfɪl",
+     "ko": "리필",
+     "cat": "음식",
+     "ex": "Can I get a refill?",
+     "exKo": "리필 받을 수 있을까요?"
+    },
+    {
+     "id": "im12w072",
+     "en": "water",
+     "ipa": "ˈwɔːtər",
+     "ko": "물",
+     "cat": "음식",
+     "ex": "A glass of water, please.",
+     "exKo": "물 한 잔 주세요."
+    },
+    {
+     "id": "im12w073",
+     "en": "delicious",
+     "ipa": "dɪˈlɪʃəs",
+     "ko": "맛있는",
+     "cat": "음식",
+     "ex": "This pasta is delicious.",
+     "exKo": "이 파스타는 맛있어요."
+    },
+    {
+     "id": "im12w074",
+     "en": "prefer",
+     "ipa": "prɪˈfɜːr",
+     "ko": "더 좋아하다",
+     "cat": "음식",
+     "ex": "I prefer tea to coffee.",
+     "exKo": "저는 커피보다 차를 더 좋아해요."
+    },
+    {
+     "id": "im12w075",
+     "en": "table",
+     "ipa": "ˈteɪbl",
+     "ko": "식탁, 자리",
+     "cat": "음식",
+     "ex": "A table for two, please.",
+     "exKo": "두 명 자리 주세요."
+    },
+    {
+     "id": "im12w076",
+     "en": "price",
+     "ipa": "praɪs",
+     "ko": "가격",
+     "cat": "쇼핑",
+     "ex": "What's the price of this bag?",
+     "exKo": "이 가방 가격이 얼마예요?"
+    },
+    {
+     "id": "im12w077",
+     "en": "discount",
+     "ipa": "ˈdɪskaʊnt",
+     "ko": "할인",
+     "cat": "쇼핑",
+     "ex": "Is there a discount today?",
+     "exKo": "오늘 할인되나요?"
+    },
+    {
+     "id": "im12w078",
+     "en": "size",
+     "ipa": "saɪz",
+     "ko": "크기",
+     "cat": "쇼핑",
+     "ex": "Do you have a bigger size?",
+     "exKo": "더 큰 사이즈 있나요?"
+    },
+    {
+     "id": "im12w079",
+     "en": "cost",
+     "ipa": "kɔːst",
+     "ko": "비용이 들다",
+     "cat": "쇼핑",
+     "ex": "How much does it cost?",
+     "exKo": "얼마예요?"
+    },
+    {
+     "id": "im12w080",
+     "en": "cheap",
+     "ipa": "tʃiːp",
+     "ko": "싼",
+     "cat": "쇼핑",
+     "ex": "This one is cheaper.",
+     "exKo": "이게 더 싸요."
+    },
+    {
+     "id": "im12w081",
+     "en": "expensive",
+     "ipa": "ɪkˈspensɪv",
+     "ko": "비싼",
+     "cat": "쇼핑",
+     "ex": "That watch is too expensive.",
+     "exKo": "그 시계는 너무 비싸요."
+    },
+    {
+     "id": "im12w082",
+     "en": "sale",
+     "ipa": "seɪl",
+     "ko": "세일",
+     "cat": "쇼핑",
+     "ex": "The sale ends on Sunday.",
+     "exKo": "세일은 일요일에 끝나요."
+    },
+    {
+     "id": "im12w083",
+     "en": "return",
+     "ipa": "rɪˈtɜːrn",
+     "ko": "반품하다",
+     "cat": "쇼핑",
+     "ex": "Can I return this shirt?",
+     "exKo": "이 셔츠 반품할 수 있나요?"
+    },
+    {
+     "id": "im12w084",
+     "en": "exchange",
+     "ipa": "ɪksˈtʃeɪndʒ",
+     "ko": "교환하다",
+     "cat": "쇼핑",
+     "ex": "I'd like to exchange it.",
+     "exKo": "교환하고 싶어요."
+    },
+    {
+     "id": "im12w085",
+     "en": "cash",
+     "ipa": "kæʃ",
+     "ko": "현금",
+     "cat": "쇼핑",
+     "ex": "Do you take cash?",
+     "exKo": "현금 받으시나요?"
+    },
+    {
+     "id": "im12w086",
+     "en": "card",
+     "ipa": "kɑːrd",
+     "ko": "카드",
+     "cat": "쇼핑",
+     "ex": "I'll pay by card.",
+     "exKo": "카드로 결제할게요."
+    },
+    {
+     "id": "im12w087",
+     "en": "total",
+     "ipa": "ˈtoʊtl",
+     "ko": "총액",
+     "cat": "쇼핑",
+     "ex": "What's the total?",
+     "exKo": "총 얼마예요?"
+    },
+    {
+     "id": "im12w088",
+     "en": "quality",
+     "ipa": "ˈkwɑːləti",
+     "ko": "품질",
+     "cat": "쇼핑",
+     "ex": "The quality is really good.",
+     "exKo": "품질이 정말 좋아요."
+    },
+    {
+     "id": "im12w089",
+     "en": "brand",
+     "ipa": "brænd",
+     "ko": "브랜드",
+     "cat": "쇼핑",
+     "ex": "I like this brand.",
+     "exKo": "저는 이 브랜드를 좋아해요."
+    },
+    {
+     "id": "im12w090",
+     "en": "worth",
+     "ipa": "wɜːrθ",
+     "ko": "~할 가치가 있는",
+     "cat": "쇼핑",
+     "ex": "It's worth the price.",
+     "exKo": "가격만큼 값어치가 있어요."
+    },
+    {
+     "id": "im12w091",
+     "en": "hobby",
+     "ipa": "ˈhɑːbi",
+     "ko": "취미",
+     "cat": "일상",
+     "ex": "My hobby is drawing.",
+     "exKo": "제 취미는 그림 그리기예요."
+    },
+    {
+     "id": "im12w092",
+     "en": "movie",
+     "ipa": "ˈmuːvi",
+     "ko": "영화",
+     "cat": "일상",
+     "ex": "I watched a movie last night.",
+     "exKo": "어젯밤에 영화를 봤어요."
+    },
+    {
+     "id": "im12w093",
+     "en": "hiking",
+     "ipa": "ˈhaɪkɪŋ",
+     "ko": "등산",
+     "cat": "일상",
+     "ex": "I go hiking on Saturdays.",
+     "exKo": "저는 토요일에 등산해요."
+    },
+    {
+     "id": "im12w094",
+     "en": "cooking",
+     "ipa": "ˈkʊkɪŋ",
+     "ko": "요리",
+     "cat": "음식",
+     "ex": "I enjoy cooking at home.",
+     "exKo": "저는 집에서 요리하는 걸 즐겨요."
+    },
+    {
+     "id": "im12w095",
+     "en": "music",
+     "ipa": "ˈmjuːzɪk",
+     "ko": "음악",
+     "cat": "일상",
+     "ex": "I listen to music on the bus.",
+     "exKo": "저는 버스에서 음악을 들어요."
+    },
+    {
+     "id": "im12w096",
+     "en": "concert",
+     "ipa": "ˈkɑːnsərt",
+     "ko": "콘서트",
+     "cat": "일상",
+     "ex": "The concert was amazing.",
+     "exKo": "콘서트가 정말 좋았어요."
+    },
+    {
+     "id": "im12w097",
+     "en": "book",
+     "ipa": "bʊk",
+     "ko": "책",
+     "cat": "일상",
+     "ex": "I read a book every week.",
+     "exKo": "저는 매주 책 한 권을 읽어요."
+    },
+    {
+     "id": "im12w098",
+     "en": "travel",
+     "ipa": "ˈtrævl",
+     "ko": "여행하다",
+     "cat": "여행",
+     "ex": "I want to travel this year.",
+     "exKo": "올해 여행하고 싶어요."
+    },
+    {
+     "id": "im12w099",
+     "en": "photography",
+     "ipa": "fəˈtɑːɡrəfi",
+     "ko": "사진 촬영",
+     "cat": "일상",
+     "ex": "Photography is my new hobby.",
+     "exKo": "사진 촬영이 제 새 취미예요."
+    },
+    {
+     "id": "im12w100",
+     "en": "rest",
+     "ipa": "rest",
+     "ko": "쉬다",
+     "cat": "일상",
+     "ex": "I rest at home on rainy days.",
+     "exKo": "비 오는 날엔 집에서 쉬어요."
+    },
+    {
+     "id": "im12w101",
+     "en": "enjoy",
+     "ipa": "ɪnˈdʒɔɪ",
+     "ko": "즐기다",
+     "cat": "일상",
+     "ex": "I enjoy walking in the park.",
+     "exKo": "저는 공원 산책을 즐겨요."
+    },
+    {
+     "id": "im12w102",
+     "en": "favorite",
+     "ipa": "ˈfeɪvərɪt",
+     "ko": "가장 좋아하는",
+     "cat": "일상",
+     "ex": "My favorite season is spring.",
+     "exKo": "제가 가장 좋아하는 계절은 봄이에요."
+    },
+    {
+     "id": "im12w103",
+     "en": "spend",
+     "ipa": "spend",
+     "ko": "시간을 보내다",
+     "cat": "일상",
+     "ex": "I spend Sundays with my family.",
+     "exKo": "저는 일요일을 가족과 보내요."
+    },
+    {
+     "id": "im12w104",
+     "en": "together",
+     "ipa": "təˈɡeðər",
+     "ko": "함께",
+     "cat": "일상",
+     "ex": "Let's watch it together.",
+     "exKo": "같이 봐요."
+    },
+    {
+     "id": "im12w105",
+     "en": "plan",
+     "ipa": "plæn",
+     "ko": "계획",
+     "cat": "일상",
+     "ex": "Do you have any plans for Sunday?",
+     "exKo": "일요일에 계획 있어요?"
+    },
+    {
+     "id": "im12w106",
+     "en": "happy",
+     "ipa": "ˈhæpi",
+     "ko": "행복한",
+     "cat": "감정",
+     "ex": "I'm happy today.",
+     "exKo": "저는 오늘 행복해요."
+    },
+    {
+     "id": "im12w107",
+     "en": "worried",
+     "ipa": "ˈwɜːrid",
+     "ko": "걱정하는",
+     "cat": "감정",
+     "ex": "I'm worried about the exam.",
+     "exKo": "시험 때문에 걱정이에요."
+    },
+    {
+     "id": "im12w108",
+     "en": "nervous",
+     "ipa": "ˈnɜːrvəs",
+     "ko": "긴장한",
+     "cat": "감정",
+     "ex": "I get nervous before speaking.",
+     "exKo": "저는 말하기 전에 긴장해요."
+    },
+    {
+     "id": "im12w109",
+     "en": "excited",
+     "ipa": "ɪkˈsaɪtɪd",
+     "ko": "신이 난",
+     "cat": "감정",
+     "ex": "I'm excited about the trip.",
+     "exKo": "여행이 기대돼요."
+    },
+    {
+     "id": "im12w110",
+     "en": "weather",
+     "ipa": "ˈweðər",
+     "ko": "날씨",
+     "cat": "일상",
+     "ex": "The weather is nice today.",
+     "exKo": "오늘 날씨가 좋아요."
+    },
+    {
+     "id": "im12w111",
+     "en": "sunny",
+     "ipa": "ˈsʌni",
+     "ko": "맑은",
+     "cat": "일상",
+     "ex": "It's sunny this morning.",
+     "exKo": "오늘 아침은 맑아요."
+    },
+    {
+     "id": "im12w112",
+     "en": "rainy",
+     "ipa": "ˈreɪni",
+     "ko": "비 오는",
+     "cat": "일상",
+     "ex": "It's a rainy day.",
+     "exKo": "비 오는 날이에요."
+    },
+    {
+     "id": "im12w113",
+     "en": "cloudy",
+     "ipa": "ˈklaʊdi",
+     "ko": "흐린",
+     "cat": "일상",
+     "ex": "It's cloudy but warm.",
+     "exKo": "흐리지만 따뜻해요."
+    },
+    {
+     "id": "im12w114",
+     "en": "cold",
+     "ipa": "koʊld",
+     "ko": "추운",
+     "cat": "일상",
+     "ex": "It's cold outside.",
+     "exKo": "밖이 추워요."
+    },
+    {
+     "id": "im12w115",
+     "en": "hot",
+     "ipa": "hɑːt",
+     "ko": "더운",
+     "cat": "일상",
+     "ex": "It's hot in the afternoon.",
+     "exKo": "오후에는 더워요."
+    },
+    {
+     "id": "im12w116",
+     "en": "warm",
+     "ipa": "wɔːrm",
+     "ko": "따뜻한",
+     "cat": "일상",
+     "ex": "The room is warm.",
+     "exKo": "방이 따뜻해요."
+    },
+    {
+     "id": "im12w117",
+     "en": "forecast",
+     "ipa": "ˈfɔːrkæst",
+     "ko": "예보",
+     "cat": "일상",
+     "ex": "The forecast says rain.",
+     "exKo": "예보에 비가 온대요."
+    },
+    {
+     "id": "im12w118",
+     "en": "mood",
+     "ipa": "muːd",
+     "ko": "기분",
+     "cat": "감정",
+     "ex": "I'm in a good mood.",
+     "exKo": "기분이 좋아요."
+    },
+    {
+     "id": "im12w119",
+     "en": "feel",
+     "ipa": "fiːl",
+     "ko": "느끼다",
+     "cat": "감정",
+     "ex": "I feel much better now.",
+     "exKo": "지금은 훨씬 나아요."
+    },
+    {
+     "id": "im12w120",
+     "en": "maybe",
+     "ipa": "ˈmeɪbi",
+     "ko": "아마도",
+     "cat": "일상",
+     "ex": "Maybe it will snow tonight.",
+     "exKo": "오늘 밤에 눈이 올지도 몰라요."
+    }
+   ],
+   "grammar": [
+    {
+     "id": "im12g01",
+     "key": "I'm + 이름·직업",
+     "title": "자기소개 기본 틀",
+     "tag": "I'm Yejun. I'm a designer.",
+     "sum": "이름·직업·출신을 말할 때 가장 먼저 쓰는 틀입니다. I'm 뒤에 명사만 붙이면 됩니다.",
+     "ex": [
+      {
+       "en": "Hi, I'm Yejun.",
+       "chunk": "Hi, / I'm Ye-jun.",
+       "ko": "안녕하세요, 저는 예준이에요."
+      },
+      {
+       "en": "I'm from Seoul.",
+       "chunk": "I'm from / Se-oul.",
+       "ko": "저는 서울에서 왔어요."
+      },
+      {
+       "en": "I'm a student here.",
+       "chunk": "I'm a stu-dent / here.",
+       "ko": "저는 이곳 학생이에요."
+      }
+     ]
+    },
+    {
+     "id": "im12g02",
+     "key": "Nice to meet you",
+     "title": "첫 만남 인사",
+     "tag": "Nice to meet you. — Nice to meet you, too.",
+     "sum": "처음 만났을 때 쓰는 인사입니다. 대답은 보통 'Nice to meet you, too.'라고 받습니다.",
+     "ex": [
+      {
+       "en": "Nice to meet you, too.",
+       "chunk": "Nice to / meet you, too.",
+       "ko": "저도 만나서 반가워요."
+      },
+      {
+       "en": "It's nice to meet you.",
+       "chunk": "It's nice / to meet you.",
+       "ko": "만나서 반갑습니다."
+      }
+     ]
+    },
+    {
+     "id": "im12g03",
+     "key": "I usually + 동사",
+     "title": "평소 습관 말하기",
+     "tag": "I usually wake up at seven.",
+     "sum": "평소에 하는 일을 말할 때 usually를 동사 앞에 둡니다. 빈도 표현은 동사 앞이 자리입니다.",
+     "ex": [
+      {
+       "en": "I usually wake up at seven.",
+       "chunk": "I u-su-al-ly / wake up / at se-ven.",
+       "ko": "저는 보통 7시에 일어나요."
+      },
+      {
+       "en": "I usually have coffee at home.",
+       "chunk": "I u-su-al-ly / have cof-fee / at home.",
+       "ko": "저는 보통 집에서 커피를 마셔요."
+      }
+     ]
+    },
+    {
+     "id": "im12g04",
+     "key": "every day / on weekends",
+     "title": "빈도·시점 붙이기",
+     "tag": "I exercise every day.",
+     "sum": "얼마나 자주 하는지는 문장 끝에 every day, on weekends처럼 붙입니다.",
+     "ex": [
+      {
+       "en": "I exercise every day.",
+       "chunk": "I ex-er-cise / ev-ery day.",
+       "ko": "저는 매일 운동해요."
+      },
+      {
+       "en": "I rest on weekends.",
+       "chunk": "I rest / on week-ends.",
+       "ko": "저는 주말에 쉬어요."
+      }
+     ]
+    },
+    {
+     "id": "im12g05",
+     "key": "I have an appointment at + 시간",
+     "title": "약속 시간 말하기",
+     "tag": "I have an appointment at three.",
+     "sum": "몇 시에 약속이 있는지 말할 때 have an appointment at + 시각을 씁니다.",
+     "ex": [
+      {
+       "en": "I have an appointment at three.",
+       "chunk": "I have an / ap-point-ment / at three.",
+       "ko": "3시에 약속이 있어요."
+      },
+      {
+       "en": "Do you have time on Friday?",
+       "chunk": "Do you have time / on Fri-day?",
+       "ko": "금요일에 시간 있어요?"
+      }
+     ]
+    },
+    {
+     "id": "im12g06",
+     "key": "Are you available + 시간?",
+     "title": "가능한 시간 묻기",
+     "tag": "Are you available tomorrow morning?",
+     "sum": "available은 '시간이 되는'이라는 뜻입니다. 정중하게 일정을 물을 때 자주 씁니다.",
+     "ex": [
+      {
+       "en": "Are you available tomorrow morning?",
+       "chunk": "Are you a-vail-a-ble / to-mor-row morn-ing?",
+       "ko": "내일 아침에 시간 되세요?"
+      },
+      {
+       "en": "I'm free after two.",
+       "chunk": "I'm free / af-ter two.",
+       "ko": "저는 2시 이후로 시간이 돼요."
+      }
+     ]
+    },
+    {
+     "id": "im12g07",
+     "key": "How do I get to + 장소?",
+     "title": "길 묻기",
+     "tag": "How do I get to the station?",
+     "sum": "목적지까지 가는 방법을 물을 때 쓰는 가장 기본 문장입니다.",
+     "ex": [
+      {
+       "en": "How do I get to the station?",
+       "chunk": "How do I / get to / the sta-tion?",
+       "ko": "역에 어떻게 가요?"
+      },
+      {
+       "en": "Where is the nearest subway station?",
+       "chunk": "Where is / the near-est / sub-way sta-tion?",
+       "ko": "가장 가까운 지하철역이 어디예요?"
+      }
+     ]
+    },
+    {
+     "id": "im12g08",
+     "key": "It's across from / next to + 장소",
+     "title": "위치 설명하기",
+     "tag": "It's across from the bank.",
+     "sum": "across from은 '건너편', next to는 '바로 옆'입니다. 길을 알려줄 때 위치를 붙여 말합니다.",
+     "ex": [
+      {
+       "en": "It's across from the bank.",
+       "chunk": "It's a-cross from / the bank.",
+       "ko": "은행 건너편에 있어요."
+      },
+      {
+       "en": "It's next to the cafe.",
+       "chunk": "It's next to / the ca-fe.",
+       "ko": "카페 바로 옆에 있어요."
+      },
+      {
+       "en": "Go straight for two blocks.",
+       "chunk": "Go straight / for two blocks.",
+       "ko": "두 블록 곧장 가세요."
+      }
+     ]
+    },
+    {
+     "id": "im12g09",
+     "key": "I'd like to + 동사",
+     "title": "공손한 요청",
+     "tag": "I'd like to order a latte.",
+     "sum": "I'd like to는 I want to보다 공손한 표현입니다. 카페·식당에서 가장 많이 씁니다.",
+     "ex": [
+      {
+       "en": "I'd like to order a latte.",
+       "chunk": "I'd like to / or-der a / lat-te.",
+       "ko": "라떼 한 잔 주문하고 싶어요."
+      },
+      {
+       "en": "I'd like to have the soup.",
+       "chunk": "I'd like to / have the soup.",
+       "ko": "수프로 하겠습니다."
+      }
+     ]
+    },
+    {
+     "id": "im12g10",
+     "key": "Can I get + 명사?",
+     "title": "부탁·요청하기",
+     "tag": "Can I get a glass of water?",
+     "sum": "무언가를 받고 싶을 때 Can I get ~?을 씁니다. 계산서·물·영수증 요청에 그대로 쓸 수 있습니다.",
+     "ex": [
+      {
+       "en": "Can I get a glass of water?",
+       "chunk": "Can I get / a glass of / wa-ter?",
+       "ko": "물 한 잔 받을 수 있을까요?"
+      },
+      {
+       "en": "Can I get the bill, please?",
+       "chunk": "Can I get / the bill, / please?",
+       "ko": "계산서 주시겠어요?"
+      }
+     ]
+    },
+    {
+     "id": "im12g11",
+     "key": "How much is / are ~?",
+     "title": "가격 묻기",
+     "tag": "How much is this bag?",
+     "sum": "하나면 is, 여러 개면 are를 씁니다. 가격을 물을 때 가장 기본입니다.",
+     "ex": [
+      {
+       "en": "How much is this bag?",
+       "chunk": "How much is / this bag?",
+       "ko": "이 가방 얼마예요?"
+      },
+      {
+       "en": "How much are these shoes?",
+       "chunk": "How much are / these shoes?",
+       "ko": "이 신발 얼마예요?"
+      }
+     ]
+    },
+    {
+     "id": "im12g12",
+     "key": "Do you have ~ in a bigger size?",
+     "title": "사이즈·색 묻기",
+     "tag": "Do you have this in a bigger size?",
+     "sum": "원하는 사이즈나 색이 있는지 물을 때 Do you have this in ~?을 씁니다.",
+     "ex": [
+      {
+       "en": "Do you have this in a bigger size?",
+       "chunk": "Do you have this / in a big-ger / size?",
+       "ko": "이거 더 큰 사이즈 있나요?"
+      },
+      {
+       "en": "Do you have it in black?",
+       "chunk": "Do you have it / in black?",
+       "ko": "검은색으로 있나요?"
+      }
+     ]
+    },
+    {
+     "id": "im12g13",
+     "key": "I enjoy + -ing",
+     "title": "취미 말하기",
+     "tag": "I enjoy cooking at home.",
+     "sum": "enjoy 뒤에는 동명사(-ing)가 옵니다. 좋아하는 활동을 말할 때 씁니다.",
+     "ex": [
+      {
+       "en": "I enjoy cooking at home.",
+       "chunk": "I en-joy / cook-ing / at home.",
+       "ko": "저는 집에서 요리하는 걸 즐겨요."
+      },
+      {
+       "en": "I enjoy listening to music.",
+       "chunk": "I en-joy / lis-ten-ing / to mu-sic.",
+       "ko": "저는 음악 듣는 걸 즐겨요."
+      }
+     ]
+    },
+    {
+     "id": "im12g14",
+     "key": "I'm planning to + 동사",
+     "title": "계획 말하기",
+     "tag": "I'm planning to travel in May.",
+     "sum": "앞으로 할 계획을 말할 때 be planning to + 동사원형을 씁니다.",
+     "ex": [
+      {
+       "en": "I'm planning to travel in May.",
+       "chunk": "I'm plan-ning to / trav-el / in May.",
+       "ko": "5월에 여행할 계획이에요."
+      },
+      {
+       "en": "I'm planning to rest this weekend.",
+       "chunk": "I'm plan-ning to / rest / this week-end.",
+       "ko": "이번 주말엔 쉴 계획이에요."
+      }
+     ]
+    },
+    {
+     "id": "im12g15",
+     "key": "It's + 날씨 + today",
+     "title": "날씨 말하기",
+     "tag": "It's sunny and warm today.",
+     "sum": "날씨는 It's + 형용사로 시작합니다. today는 문장 끝에 붙입니다.",
+     "ex": [
+      {
+       "en": "It's sunny and warm today.",
+       "chunk": "It's sun-ny / and warm / to-day.",
+       "ko": "오늘은 맑고 따뜻해요."
+      },
+      {
+       "en": "It's cold outside today.",
+       "chunk": "It's cold / out-side / to-day.",
+       "ko": "오늘 밖은 추워요."
+      }
+     ]
+    },
+    {
+     "id": "im12g16",
+     "key": "I feel + 감정",
+     "title": "기분 말하기",
+     "tag": "I feel tired today.",
+     "sum": "기분·몸 상태는 I feel + 형용사로 말합니다. much better처럼 정도를 붙일 수 있습니다.",
+     "ex": [
+      {
+       "en": "I feel tired today.",
+       "chunk": "I feel / tired / to-day.",
+       "ko": "오늘 피곤해요."
+      },
+      {
+       "en": "I feel much better now.",
+       "chunk": "I feel / much bet-ter / now.",
+       "ko": "지금은 훨씬 나아요."
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "im12-im12g01-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g01"
+     },
+     "prompt": "Hi, ___ Yejun. Nice to meet you.",
+     "ipa": "",
+     "options": [
+      "I'm",
+      "I are",
+      "my",
+      "me"
+     ],
+     "answer": 0,
+     "exp": "자기 이름을 말할 때는 I'm + 이름입니다.",
+     "day": 1
+    },
+    {
+     "id": "im12-im12g01-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g01"
+     },
+     "prompt": "(처음 만난 사람에게) 이름과 직업을 함께 소개할 때 가장 자연스러운 말은?",
+     "ipa": "",
+     "options": [
+      "I'm Yejun, and I work as a designer.",
+      "Yejun is my name, designer is job.",
+      "I am name Yejun designer.",
+      "Designer Yejun, please meet."
+     ],
+     "answer": 0,
+     "exp": "I'm + 이름, and I + 직업으로 두 문장을 자연스럽게 이어 말합니다.",
+     "day": 1
+    },
+    {
+     "id": "im12-im12g02-q1",
+     "kind": "bunpo",
+     "sub": "대답으로 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g02"
+     },
+     "prompt": "A: Nice to meet you.　B: ___",
+     "ipa": "",
+     "options": [
+      "Nice to meet you, too.",
+      "Nice to meet you again.",
+      "I'm nice, thank you.",
+      "You're welcome, too."
+     ],
+     "answer": 0,
+     "exp": "같은 인사를 too를 붙여 돌려주면 가장 자연스럽습니다.",
+     "day": 1
+    },
+    {
+     "id": "im12-im12g02-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g02"
+     },
+     "prompt": "(소개를 받은 뒤) 상대에게 반갑다고 말할 때 고르세요.",
+     "ipa": "",
+     "options": [
+      "It's nice to meet you.",
+      "It's nice to meet me.",
+      "Nice to meeting you.",
+      "Nice meet you."
+     ],
+     "answer": 0,
+     "exp": "It's nice to meet you.가 정확한 형태입니다.",
+     "day": 1
+    },
+    {
+     "id": "im12-im12g03-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g03"
+     },
+     "prompt": "I ___ have lunch at noon.",
+     "ipa": "",
+     "options": [
+      "usually",
+      "usual",
+      "use to",
+      "usualy"
+     ],
+     "answer": 0,
+     "exp": "빈도 부사 usually가 동사 앞에 옵니다.",
+     "day": 2
+    },
+    {
+     "id": "im12-im12g03-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g03"
+     },
+     "prompt": "(하루 일과를 묻는 질문에) 평소 아침에 하는 일을 말할 때 고르세요.",
+     "ipa": "",
+     "options": [
+      "I usually have breakfast at home.",
+      "I having breakfast usually home.",
+      "Usually I am breakfast at home.",
+      "I breakfast usually at home."
+     ],
+     "answer": 0,
+     "exp": "주어 + usually + 동사 + 나머지 어순입니다.",
+     "day": 2
+    },
+    {
+     "id": "im12-im12g04-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g04"
+     },
+     "prompt": "I go hiking ___.",
+     "ipa": "",
+     "options": [
+      "on weekends",
+      "in weekend",
+      "at weekends day",
+      "weekends ago"
+     ],
+     "answer": 0,
+     "exp": "주말에는 on weekends를 씁니다.",
+     "day": 2
+    },
+    {
+     "id": "im12-im12g04-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g04"
+     },
+     "prompt": "(얼마나 자주 운동하는지 물었을 때) '매일 해요'라고 답하세요.",
+     "ipa": "",
+     "options": [
+      "I exercise every day.",
+      "I exercise every days.",
+      "I am exercise every day.",
+      "I exercise all day every days."
+     ],
+     "answer": 0,
+     "exp": "every day는 항상 단수 형태로 씁니다.",
+     "day": 2
+    },
+    {
+     "id": "im12-im12g05-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g05"
+     },
+     "prompt": "I have an appointment ___ three.",
+     "ipa": "",
+     "options": [
+      "at",
+      "on",
+      "in",
+      "for"
+     ],
+     "answer": 0,
+     "exp": "시각 앞에는 at을 씁니다.",
+     "day": 3
+    },
+    {
+     "id": "im12-im12g05-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g05"
+     },
+     "prompt": "(상대에게 금요일에 시간이 있는지 물을 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Do you have time on Friday?",
+      "Are you have time in Friday?",
+      "Do you time at Friday?",
+      "You have time Friday on?"
+     ],
+     "answer": 0,
+     "exp": "Do you have time on + 요일? 형태로 묻습니다.",
+     "day": 3
+    },
+    {
+     "id": "im12-im12g06-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g06"
+     },
+     "prompt": "Are you ___ tomorrow afternoon?",
+     "ipa": "",
+     "options": [
+      "available",
+      "possible",
+      "free time",
+      "avail"
+     ],
+     "answer": 0,
+     "exp": "시간이 되는지 물을 때는 available을 씁니다.",
+     "day": 3
+    },
+    {
+     "id": "im12-im12g06-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g06"
+     },
+     "prompt": "(2시 이후에 시간이 된다고 답할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I'm free after two.",
+      "I'm available before two.",
+      "I have free after two.",
+      "I'm free two after."
+     ],
+     "answer": 0,
+     "exp": "after two = 2시 이후. before는 '이전'이라 반대가 됩니다.",
+     "day": 3
+    },
+    {
+     "id": "im12-im12g07-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g07"
+     },
+     "prompt": "How do I ___ to the museum?",
+     "ipa": "",
+     "options": [
+      "get",
+      "go",
+      "arrive",
+      "take"
+     ],
+     "answer": 0,
+     "exp": "get to + 장소 = ~에 가다. How do I get to ~?가 정확한 형태입니다.",
+     "day": 4
+    },
+    {
+     "id": "im12-im12g07-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g07"
+     },
+     "prompt": "(낯선 곳에서 가장 가까운 지하철역을 물을 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Where is the nearest subway station?",
+      "Where nearest subway station is?",
+      "How nearest is subway station?",
+      "What is nearest subway station go?"
+     ],
+     "answer": 0,
+     "exp": "Where is + the nearest + 장소? 어순입니다.",
+     "day": 4
+    },
+    {
+     "id": "im12-im12g08-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g08"
+     },
+     "prompt": "The bank is ___ from the station.",
+     "ipa": "",
+     "options": [
+      "across",
+      "cross",
+      "next",
+      "opposite to"
+     ],
+     "answer": 0,
+     "exp": "across from = ~ 건너편에.",
+     "day": 4
+    },
+    {
+     "id": "im12-im12g08-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g08"
+     },
+     "prompt": "(카페 바로 옆이라고 알려줄 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "It's next to the cafe.",
+      "It's next the cafe.",
+      "It's next from the cafe.",
+      "It's near next cafe."
+     ],
+     "answer": 0,
+     "exp": "next to는 to를 빼면 안 됩니다.",
+     "day": 4
+    },
+    {
+     "id": "im12-im12g09-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g09"
+     },
+     "prompt": "___ order a coffee, please.",
+     "ipa": "",
+     "options": [
+      "I'd like to",
+      "I like",
+      "I would",
+      "I want that"
+     ],
+     "answer": 0,
+     "exp": "공손한 요청은 I'd like to + 동사원형입니다.",
+     "day": 5
+    },
+    {
+     "id": "im12-im12g09-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g09"
+     },
+     "prompt": "(카페에서 음료를 주문할 때) 가장 공손한 말은?",
+     "ipa": "",
+     "options": [
+      "I'd like to order an iced americano.",
+      "Give me iced americano.",
+      "I want you order americano.",
+      "I am ordering you americano."
+     ],
+     "answer": 0,
+     "exp": "I'd like to + 동사가 가장 공손하고 자연스럽습니다.",
+     "day": 5
+    },
+    {
+     "id": "im12-im12g10-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g10"
+     },
+     "prompt": "Can I ___ the bill, please?",
+     "ipa": "",
+     "options": [
+      "get",
+      "give",
+      "take me",
+      "have got"
+     ],
+     "answer": 0,
+     "exp": "Can I get + 명사? = ~을 받을 수 있을까요?",
+     "day": 5
+    },
+    {
+     "id": "im12-im12g10-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g10"
+     },
+     "prompt": "(식당에서 계산서를 요청할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Can I get the bill, please?",
+      "Can I get you the bill?",
+      "Can I bill get please?",
+      "Could I the bill?"
+     ],
+     "answer": 0,
+     "exp": "Can I get the bill, please?가 자연스럽습니다.",
+     "day": 5
+    },
+    {
+     "id": "im12-im12g11-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g11"
+     },
+     "prompt": "How much ___ these shoes?",
+     "ipa": "",
+     "options": [
+      "are",
+      "is",
+      "do",
+      "does"
+     ],
+     "answer": 0,
+     "exp": "복수(these shoes)에는 are를 씁니다.",
+     "day": 6
+    },
+    {
+     "id": "im12-im12g11-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g11"
+     },
+     "prompt": "(가방 하나의 가격을 물을 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "How much is this bag?",
+      "How much this bag is?",
+      "How many is this bag?",
+      "How price this bag?"
+     ],
+     "answer": 0,
+     "exp": "하나일 때는 How much is ~?입니다.",
+     "day": 6
+    },
+    {
+     "id": "im12-im12g12-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g12"
+     },
+     "prompt": "Do you have this ___ a smaller size?",
+     "ipa": "",
+     "options": [
+      "in",
+      "on",
+      "at",
+      "for"
+     ],
+     "answer": 0,
+     "exp": "사이즈·색 앞에는 in을 씁니다.",
+     "day": 6
+    },
+    {
+     "id": "im12-im12g12-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g12"
+     },
+     "prompt": "(다른 색이 있는지 물을 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Do you have it in another color?",
+      "Do you have it another colors?",
+      "Have you it in color other?",
+      "Do you it have in color?"
+     ],
+     "answer": 0,
+     "exp": "Do you have it in + 색/사이즈? 순서입니다.",
+     "day": 6
+    },
+    {
+     "id": "im12-im12g13-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g13"
+     },
+     "prompt": "I enjoy ___ in the park.",
+     "ipa": "",
+     "options": [
+      "walking",
+      "walk",
+      "to walk",
+      "walked"
+     ],
+     "answer": 0,
+     "exp": "enjoy 뒤에는 동명사(-ing)를 씁니다.",
+     "day": 7
+    },
+    {
+     "id": "im12-im12g13-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g13"
+     },
+     "prompt": "(주말에 하는 즐거운 일을 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I enjoy watching movies on weekends.",
+      "I enjoy to watch movies on weekends.",
+      "I enjoy watch movies weekends.",
+      "I enjoying movies watch weekends."
+     ],
+     "answer": 0,
+     "exp": "enjoy + -ing. to부정사는 오지 않습니다.",
+     "day": 7
+    },
+    {
+     "id": "im12-im12g14-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g14"
+     },
+     "prompt": "I'm planning ___ the test in March.",
+     "ipa": "",
+     "options": [
+      "to take",
+      "taking",
+      "take",
+      "took"
+     ],
+     "answer": 0,
+     "exp": "plan은 to부정사를 받습니다.",
+     "day": 7
+    },
+    {
+     "id": "im12-im12g14-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g14"
+     },
+     "prompt": "(이번 주말 계획을 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I'm planning to meet my friends.",
+      "I'm planning meet my friends.",
+      "I planing to meet my friends.",
+      "I'm plan to meeting friends."
+     ],
+     "answer": 0,
+     "exp": "be planning to + 동사원형이 정확합니다.",
+     "day": 7
+    },
+    {
+     "id": "im12-im12g15-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g15"
+     },
+     "prompt": "___ rainy today.",
+     "ipa": "",
+     "options": [
+      "It's",
+      "There is",
+      "We are",
+      "Today is being"
+     ],
+     "answer": 0,
+     "exp": "날씨는 It's로 시작합니다.",
+     "day": 8
+    },
+    {
+     "id": "im12-im12g15-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g15"
+     },
+     "prompt": "(오늘 흐리지만 따뜻하다고 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "It's cloudy but warm today.",
+      "It's cloudy and but warm today.",
+      "Today is cloud but warm.",
+      "It cloudy but warm today."
+     ],
+     "answer": 0,
+     "exp": "It's + 형용사 + but + 형용사 형태로 이어 말합니다.",
+     "day": 8
+    },
+    {
+     "id": "im12-im12g16-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g16"
+     },
+     "prompt": "I ___ much better now.",
+     "ipa": "",
+     "options": [
+      "feel",
+      "am feel",
+      "feeling",
+      "felt am"
+     ],
+     "answer": 0,
+     "exp": "현재 상태는 I feel + 형용사입니다.",
+     "day": 8
+    },
+    {
+     "id": "im12-im12g16-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im12g16"
+     },
+     "prompt": "(오늘 기분이 좋다고 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I'm in a good mood today.",
+      "I have good mood today.",
+      "I am good mood today.",
+      "My mood is good today is."
+     ],
+     "answer": 0,
+     "exp": "기분이 좋다는 I'm in a good mood today.로 자주 말합니다.",
+     "day": 8
+    }
+   ]
+  },
+  "im3": {
+   "label": "IM3",
+   "name": "IM3 · 상황 대처와 이유 붙이기",
+   "days": [
+    {
+     "day": 1,
+     "words": [
+      "im3w001",
+      "im3w002",
+      "im3w003",
+      "im3w004",
+      "im3w005",
+      "im3w006",
+      "im3w007",
+      "im3w008",
+      "im3w009",
+      "im3w010",
+      "im3w011",
+      "im3w012",
+      "im3w013",
+      "im3w014",
+      "im3w015"
+     ],
+     "grammar": [
+      "im3g01",
+      "im3g02"
+     ],
+     "title": "사과와 변명"
+    },
+    {
+     "day": 2,
+     "words": [
+      "im3w016",
+      "im3w017",
+      "im3w018",
+      "im3w019",
+      "im3w020",
+      "im3w021",
+      "im3w022",
+      "im3w023",
+      "im3w024",
+      "im3w025",
+      "im3w026",
+      "im3w027",
+      "im3w028",
+      "im3w029",
+      "im3w030"
+     ],
+     "grammar": [
+      "im3g03",
+      "im3g04"
+     ],
+     "title": "예약과 변경"
+    },
+    {
+     "day": 3,
+     "words": [
+      "im3w031",
+      "im3w032",
+      "im3w033",
+      "im3w034",
+      "im3w035",
+      "im3w036",
+      "im3w037",
+      "im3w038",
+      "im3w039",
+      "im3w040",
+      "im3w041",
+      "im3w042",
+      "im3w043",
+      "im3w044",
+      "im3w045"
+     ],
+     "grammar": [
+      "im3g05",
+      "im3g06"
+     ],
+     "title": "문제 설명"
+    },
+    {
+     "day": 4,
+     "words": [
+      "im3w046",
+      "im3w047",
+      "im3w048",
+      "im3w049",
+      "im3w050",
+      "im3w051",
+      "im3w052",
+      "im3w053",
+      "im3w054",
+      "im3w055",
+      "im3w056",
+      "im3w057",
+      "im3w058",
+      "im3w059",
+      "im3w060"
+     ],
+     "grammar": [
+      "im3g07",
+      "im3g08"
+     ],
+     "title": "이유와 근거"
+    },
+    {
+     "day": 5,
+     "words": [
+      "im3w061",
+      "im3w062",
+      "im3w063",
+      "im3w064",
+      "im3w065",
+      "im3w066",
+      "im3w067",
+      "im3w068",
+      "im3w069",
+      "im3w070",
+      "im3w071",
+      "im3w072",
+      "im3w073",
+      "im3w074",
+      "im3w075"
+     ],
+     "grammar": [
+      "im3g09",
+      "im3g10"
+     ],
+     "title": "비교와 선택"
+    },
+    {
+     "day": 6,
+     "words": [
+      "im3w076",
+      "im3w077",
+      "im3w078",
+      "im3w079",
+      "im3w080",
+      "im3w081",
+      "im3w082",
+      "im3w083",
+      "im3w084",
+      "im3w085",
+      "im3w086",
+      "im3w087",
+      "im3w088",
+      "im3w089",
+      "im3w090"
+     ],
+     "grammar": [
+      "im3g11",
+      "im3g12"
+     ],
+     "title": "요청과 부탁"
+    },
+    {
+     "day": 7,
+     "words": [
+      "im3w091",
+      "im3w092",
+      "im3w093",
+      "im3w094",
+      "im3w095",
+      "im3w096",
+      "im3w097",
+      "im3w098",
+      "im3w099",
+      "im3w100",
+      "im3w101",
+      "im3w102",
+      "im3w103",
+      "im3w104",
+      "im3w105"
+     ],
+     "grammar": [
+      "im3g13",
+      "im3g14"
+     ],
+     "title": "전화와 메시지"
+    },
+    {
+     "day": 8,
+     "words": [
+      "im3w106",
+      "im3w107",
+      "im3w108",
+      "im3w109",
+      "im3w110",
+      "im3w111",
+      "im3w112",
+      "im3w113",
+      "im3w114",
+      "im3w115",
+      "im3w116",
+      "im3w117",
+      "im3w118",
+      "im3w119",
+      "im3w120"
+     ],
+     "grammar": [
+      "im3g15",
+      "im3g16"
+     ],
+     "title": "확인과 되묻기"
+    }
+   ],
+   "words": [
+    {
+     "id": "im3w001",
+     "en": "apologize",
+     "ipa": "əˈpɑːlədʒaɪz",
+     "ko": "사과하다",
+     "cat": "감정",
+     "ex": "I apologize for the late reply.",
+     "exKo": "답장이 늦어서 죄송해요."
+    },
+    {
+     "id": "im3w002",
+     "en": "apology",
+     "ipa": "əˈpɑːlədʒi",
+     "ko": "사과",
+     "cat": "감정",
+     "ex": "Please accept my apology.",
+     "exKo": "제 사과를 받아 주세요."
+    },
+    {
+     "id": "im3w003",
+     "en": "mistake",
+     "ipa": "mɪˈsteɪk",
+     "ko": "실수",
+     "cat": "일상",
+     "ex": "I made a small mistake.",
+     "exKo": "제가 작은 실수를 했어요."
+    },
+    {
+     "id": "im3w004",
+     "en": "fault",
+     "ipa": "fɔːlt",
+     "ko": "잘못, 과실",
+     "cat": "일상",
+     "ex": "It was my fault.",
+     "exKo": "제 잘못이에요."
+    },
+    {
+     "id": "im3w005",
+     "en": "wrong",
+     "ipa": "rɔːŋ",
+     "ko": "잘못된",
+     "cat": "일상",
+     "ex": "I think I have the wrong number.",
+     "exKo": "제가 전화번호를 잘못 누른 것 같아요."
+    },
+    {
+     "id": "im3w006",
+     "en": "accident",
+     "ipa": "ˈæksɪdənt",
+     "ko": "사고, 실수",
+     "cat": "일상",
+     "ex": "It happened by accident.",
+     "exKo": "실수로 그렇게 됐어요."
+    },
+    {
+     "id": "im3w007",
+     "en": "careful",
+     "ipa": "ˈkerfl",
+     "ko": "조심하는",
+     "cat": "일상",
+     "ex": "I'll be more careful next time.",
+     "exKo": "다음엔 더 조심할게요."
+    },
+    {
+     "id": "im3w008",
+     "en": "promise",
+     "ipa": "ˈprɑːmɪs",
+     "ko": "약속하다",
+     "cat": "일상",
+     "ex": "I promise it won't happen again.",
+     "exKo": "다시는 그런 일 없을 거라고 약속해요."
+    },
+    {
+     "id": "im3w009",
+     "en": "fix",
+     "ipa": "fɪks",
+     "ko": "고치다",
+     "cat": "일상",
+     "ex": "I'll fix it right away.",
+     "exKo": "바로 고칠게요."
+    },
+    {
+     "id": "im3w010",
+     "en": "happen",
+     "ipa": "ˈhæpən",
+     "ko": "일어나다",
+     "cat": "일상",
+     "ex": "What happened this morning?",
+     "exKo": "오늘 아침에 무슨 일이 있었어요?"
+    },
+    {
+     "id": "im3w011",
+     "en": "understand",
+     "ipa": "ˌʌndərˈstænd",
+     "ko": "이해하다",
+     "cat": "감정",
+     "ex": "I understand how you feel.",
+     "exKo": "기분이 어떠신지 이해해요."
+    },
+    {
+     "id": "im3w012",
+     "en": "honestly",
+     "ipa": "ˈɑːnɪstli",
+     "ko": "솔직히",
+     "cat": "의견",
+     "ex": "Honestly, I forgot.",
+     "exKo": "솔직히 깜빡했어요."
+    },
+    {
+     "id": "im3w013",
+     "en": "miss",
+     "ipa": "mɪs",
+     "ko": "놓치다",
+     "cat": "일상",
+     "ex": "I missed the last bus.",
+     "exKo": "막차를 놓쳤어요."
+    },
+    {
+     "id": "im3w014",
+     "en": "postpone",
+     "ipa": "poʊstˈpoʊn",
+     "ko": "연기하다",
+     "cat": "시간",
+     "ex": "We had to postpone the meeting.",
+     "exKo": "회의를 연기해야 했어요."
+    },
+    {
+     "id": "im3w015",
+     "en": "again",
+     "ipa": "əˈɡen",
+     "ko": "다시",
+     "cat": "시간",
+     "ex": "I'm sorry, say that again please.",
+     "exKo": "죄송해요, 다시 한 번 말해 주세요."
+    },
+    {
+     "id": "im3w016",
+     "en": "reservation",
+     "ipa": "ˌrezərˈveɪʃn",
+     "ko": "예약",
+     "cat": "숙소",
+     "ex": "I have a reservation for tonight.",
+     "exKo": "오늘 밤 예약이 있어요."
+    },
+    {
+     "id": "im3w017",
+     "en": "booking",
+     "ipa": "ˈbʊkɪŋ",
+     "ko": "예약(건)",
+     "cat": "숙소",
+     "ex": "I'd like to make a booking.",
+     "exKo": "예약하고 싶어요."
+    },
+    {
+     "id": "im3w018",
+     "en": "vacancy",
+     "ipa": "ˈveɪkənsi",
+     "ko": "빈방",
+     "cat": "숙소",
+     "ex": "Do you have any vacancies?",
+     "exKo": "빈방 있나요?"
+    },
+    {
+     "id": "im3w019",
+     "en": "guest",
+     "ipa": "ɡest",
+     "ko": "손님, 투숙객",
+     "cat": "숙소",
+     "ex": "The guest checked in at three.",
+     "exKo": "손님이 3시에 체크인했어요."
+    },
+    {
+     "id": "im3w020",
+     "en": "luggage",
+     "ipa": "ˈlʌɡɪdʒ",
+     "ko": "짐",
+     "cat": "여행",
+     "ex": "Could you keep my luggage?",
+     "exKo": "제 짐을 맡아 주시겠어요?"
+    },
+    {
+     "id": "im3w021",
+     "en": "floor",
+     "ipa": "flɔːr",
+     "ko": "층",
+     "cat": "장소",
+     "ex": "My room is on the fifth floor.",
+     "exKo": "제 방은 5층이에요."
+    },
+    {
+     "id": "im3w022",
+     "en": "rate",
+     "ipa": "reɪt",
+     "ko": "요금",
+     "cat": "숙소",
+     "ex": "What is the nightly rate?",
+     "exKo": "1박 요금이 얼마예요?"
+    },
+    {
+     "id": "im3w023",
+     "en": "refund",
+     "ipa": "ˈriːfʌnd",
+     "ko": "환불",
+     "cat": "쇼핑",
+     "ex": "Can I get a refund?",
+     "exKo": "환불받을 수 있나요?"
+    },
+    {
+     "id": "im3w024",
+     "en": "policy",
+     "ipa": "ˈpɑːləsi",
+     "ko": "규정",
+     "cat": "업무",
+     "ex": "The cancellation policy is strict.",
+     "exKo": "취소 규정이 엄격해요."
+    },
+    {
+     "id": "im3w025",
+     "en": "deposit",
+     "ipa": "dɪˈpɑːzɪt",
+     "ko": "보증금",
+     "cat": "숙소",
+     "ex": "We need a deposit of fifty dollars.",
+     "exKo": "보증금 50달러가 필요해요."
+    },
+    {
+     "id": "im3w026",
+     "en": "include",
+     "ipa": "ɪnˈkluːd",
+     "ko": "포함하다",
+     "cat": "업무",
+     "ex": "Does the price include breakfast?",
+     "exKo": "가격에 조식이 포함되나요?"
+    },
+    {
+     "id": "im3w027",
+     "en": "extra",
+     "ipa": "ˈekstrə",
+     "ko": "추가의",
+     "cat": "숙소",
+     "ex": "An extra bed costs twenty dollars.",
+     "exKo": "침대 추가는 20달러예요."
+    },
+    {
+     "id": "im3w028",
+     "en": "note",
+     "ipa": "noʊt",
+     "ko": "메모, 기록",
+     "cat": "업무",
+     "ex": "I left a note at the front desk.",
+     "exKo": "프런트에 메모를 남겼어요."
+    },
+    {
+     "id": "im3w029",
+     "en": "check-in",
+     "ipa": "ˈtʃek ɪn",
+     "ko": "체크인",
+     "cat": "숙소",
+     "ex": "Check-in starts at two.",
+     "exKo": "체크인은 2시부터예요."
+    },
+    {
+     "id": "im3w030",
+     "en": "booking number",
+     "ipa": "ˈbʊkɪŋ ˈnʌmbər",
+     "ko": "예약 번호",
+     "cat": "숙소",
+     "ex": "Can I have your booking number?",
+     "exKo": "예약 번호를 알려 주시겠어요?"
+    },
+    {
+     "id": "im3w031",
+     "en": "problem",
+     "ipa": "ˈprɑːbləm",
+     "ko": "문제",
+     "cat": "일상",
+     "ex": "There is a problem with my room.",
+     "exKo": "제 방에 문제가 있어요."
+    },
+    {
+     "id": "im3w032",
+     "en": "issue",
+     "ipa": "ˈɪʃuː",
+     "ko": "문제, 사안",
+     "cat": "업무",
+     "ex": "We had a small issue with the order.",
+     "exKo": "주문에 작은 문제가 있었어요."
+    },
+    {
+     "id": "im3w033",
+     "en": "broken",
+     "ipa": "ˈbroʊkən",
+     "ko": "고장 난",
+     "cat": "일상",
+     "ex": "The air conditioner is broken.",
+     "exKo": "에어컨이 고장 났어요."
+    },
+    {
+     "id": "im3w034",
+     "en": "damage",
+     "ipa": "ˈdæmɪdʒ",
+     "ko": "손상",
+     "cat": "일상",
+     "ex": "There is some damage on the box.",
+     "exKo": "상자에 손상이 있어요."
+    },
+    {
+     "id": "im3w035",
+     "en": "repair",
+     "ipa": "rɪˈper",
+     "ko": "수리하다",
+     "cat": "일상",
+     "ex": "Can you repair it today?",
+     "exKo": "오늘 수리할 수 있나요?"
+    },
+    {
+     "id": "im3w036",
+     "en": "stuck",
+     "ipa": "stʌk",
+     "ko": "막힌, 꼼짝 않는",
+     "cat": "일상",
+     "ex": "The door is stuck.",
+     "exKo": "문이 안 열려요."
+    },
+    {
+     "id": "im3w037",
+     "en": "missing",
+     "ipa": "ˈmɪsɪŋ",
+     "ko": "빠진, 사라진",
+     "cat": "일상",
+     "ex": "One item is missing.",
+     "exKo": "물건 하나가 빠졌어요."
+    },
+    {
+     "id": "im3w038",
+     "en": "noisy",
+     "ipa": "ˈnɔɪzi",
+     "ko": "시끄러운",
+     "cat": "일상",
+     "ex": "The room is too noisy.",
+     "exKo": "방이 너무 시끄러워요."
+    },
+    {
+     "id": "im3w039",
+     "en": "dirty",
+     "ipa": "ˈdɜːrti",
+     "ko": "더러운",
+     "cat": "일상",
+     "ex": "The towel is dirty.",
+     "exKo": "수건이 더러워요."
+    },
+    {
+     "id": "im3w040",
+     "en": "slow",
+     "ipa": "sloʊ",
+     "ko": "느린",
+     "cat": "일상",
+     "ex": "The Wi-Fi is very slow.",
+     "exKo": "와이파이가 아주 느려요."
+    },
+    {
+     "id": "im3w041",
+     "en": "error",
+     "ipa": "ˈerər",
+     "ko": "오류",
+     "cat": "업무",
+     "ex": "I got an error message.",
+     "exKo": "오류 메시지가 떴어요."
+    },
+    {
+     "id": "im3w042",
+     "en": "charge",
+     "ipa": "tʃɑːrdʒ",
+     "ko": "요금을 청구하다",
+     "cat": "쇼핑",
+     "ex": "I was charged twice.",
+     "exKo": "결제가 두 번 됐어요."
+    },
+    {
+     "id": "im3w043",
+     "en": "complain",
+     "ipa": "kəmˈpleɪn",
+     "ko": "불평하다, 항의하다",
+     "cat": "의견",
+     "ex": "I'd like to complain about the noise.",
+     "exKo": "소음에 대해 항의하고 싶어요."
+    },
+    {
+     "id": "im3w044",
+     "en": "solve",
+     "ipa": "sɑːlv",
+     "ko": "해결하다",
+     "cat": "업무",
+     "ex": "We can solve this quickly.",
+     "exKo": "이건 빨리 해결할 수 있어요."
+    },
+    {
+     "id": "im3w045",
+     "en": "urgent",
+     "ipa": "ˈɜːrdʒənt",
+     "ko": "긴급한",
+     "cat": "업무",
+     "ex": "This is urgent, please.",
+     "exKo": "이건 긴급해요."
+    },
+    {
+     "id": "im3w046",
+     "en": "reason",
+     "ipa": "ˈriːzən",
+     "ko": "이유",
+     "cat": "의견",
+     "ex": "The reason is simple.",
+     "exKo": "이유는 간단해요."
+    },
+    {
+     "id": "im3w047",
+     "en": "because",
+     "ipa": "bɪˈkɔːz",
+     "ko": "왜냐하면",
+     "cat": "의견",
+     "ex": "I was late because of the traffic.",
+     "exKo": "교통 때문에 늦었어요."
+    },
+    {
+     "id": "im3w048",
+     "en": "since",
+     "ipa": "sɪns",
+     "ko": "~이므로",
+     "cat": "의견",
+     "ex": "Since it's raining, let's stay in.",
+     "exKo": "비가 오니 집에 있어요."
+    },
+    {
+     "id": "im3w049",
+     "en": "cause",
+     "ipa": "kɔːz",
+     "ko": "원인",
+     "cat": "의견",
+     "ex": "What caused the delay?",
+     "exKo": "지연 원인이 뭐였어요?"
+    },
+    {
+     "id": "im3w050",
+     "en": "result",
+     "ipa": "rɪˈzʌlt",
+     "ko": "결과",
+     "cat": "의견",
+     "ex": "As a result, we missed the train.",
+     "exKo": "결과적으로 기차를 놓쳤어요."
+    },
+    {
+     "id": "im3w051",
+     "en": "actually",
+     "ipa": "ˈæktʃuəli",
+     "ko": "실은",
+     "cat": "의견",
+     "ex": "Actually, I already paid.",
+     "exKo": "실은 이미 결제했어요."
+    },
+    {
+     "id": "im3w052",
+     "en": "especially",
+     "ipa": "ɪˈspeʃəli",
+     "ko": "특히",
+     "cat": "의견",
+     "ex": "Especially on weekends, it's crowded.",
+     "exKo": "특히 주말엔 붐벼요."
+    },
+    {
+     "id": "im3w053",
+     "en": "mostly",
+     "ipa": "ˈmoʊstli",
+     "ko": "대부분",
+     "cat": "의견",
+     "ex": "The guests are mostly students.",
+     "exKo": "손님은 대부분 학생이에요."
+    },
+    {
+     "id": "im3w054",
+     "en": "however",
+     "ipa": "haʊˈevər",
+     "ko": "그러나",
+     "cat": "의견",
+     "ex": "However, the price is high.",
+     "exKo": "그러나 가격이 높아요."
+    },
+    {
+     "id": "im3w055",
+     "en": "therefore",
+     "ipa": "ˈðerfɔːr",
+     "ko": "따라서",
+     "cat": "의견",
+     "ex": "Therefore, I changed my plan.",
+     "exKo": "따라서 계획을 바꿨어요."
+    },
+    {
+     "id": "im3w056",
+     "en": "due to",
+     "ipa": "duː tuː",
+     "ko": "~때문에",
+     "cat": "의견",
+     "ex": "The flight was canceled due to snow.",
+     "exKo": "눈 때문에 항공편이 취소됐어요."
+    },
+    {
+     "id": "im3w057",
+     "en": "affect",
+     "ipa": "əˈfekt",
+     "ko": "영향을 주다",
+     "cat": "의견",
+     "ex": "The weather affects my mood.",
+     "exKo": "날씨가 제 기분에 영향을 줘요."
+    },
+    {
+     "id": "im3w058",
+     "en": "depend",
+     "ipa": "dɪˈpend",
+     "ko": "달려 있다",
+     "cat": "의견",
+     "ex": "It depends on the time.",
+     "exKo": "그건 시간에 달려 있어요."
+    },
+    {
+     "id": "im3w059",
+     "en": "explain",
+     "ipa": "ɪkˈspleɪn",
+     "ko": "설명하다",
+     "cat": "의견",
+     "ex": "Let me explain the situation.",
+     "exKo": "상황을 설명할게요."
+    },
+    {
+     "id": "im3w060",
+     "en": "matter",
+     "ipa": "ˈmætər",
+     "ko": "중요하다",
+     "cat": "의견",
+     "ex": "It doesn't matter to me.",
+     "exKo": "저는 상관없어요."
+    },
+    {
+     "id": "im3w061",
+     "en": "compare",
+     "ipa": "kəmˈper",
+     "ko": "비교하다",
+     "cat": "의견",
+     "ex": "Let's compare the two options.",
+     "exKo": "두 선택지를 비교해 봐요."
+    },
+    {
+     "id": "im3w062",
+     "en": "difference",
+     "ipa": "ˈdɪfrəns",
+     "ko": "차이",
+     "cat": "의견",
+     "ex": "What's the difference between them?",
+     "exKo": "둘의 차이가 뭐예요?"
+    },
+    {
+     "id": "im3w063",
+     "en": "similar",
+     "ipa": "ˈsɪmələr",
+     "ko": "비슷한",
+     "cat": "의견",
+     "ex": "They are quite similar.",
+     "exKo": "둘은 꽤 비슷해요."
+    },
+    {
+     "id": "im3w064",
+     "en": "better",
+     "ipa": "ˈbetər",
+     "ko": "더 나은",
+     "cat": "의견",
+     "ex": "This one looks better.",
+     "exKo": "이게 더 좋아 보여요."
+    },
+    {
+     "id": "im3w065",
+     "en": "worse",
+     "ipa": "wɜːrs",
+     "ko": "더 나쁜",
+     "cat": "의견",
+     "ex": "The traffic is worse in the evening.",
+     "exKo": "저녁에 교통이 더 나빠요."
+    },
+    {
+     "id": "im3w066",
+     "en": "option",
+     "ipa": "ˈɑːpʃn",
+     "ko": "선택지",
+     "cat": "의견",
+     "ex": "We have two options.",
+     "exKo": "두 가지 선택지가 있어요."
+    },
+    {
+     "id": "im3w067",
+     "en": "choose",
+     "ipa": "tʃuːz",
+     "ko": "고르다",
+     "cat": "의견",
+     "ex": "You can choose either one.",
+     "exKo": "둘 중 아무거나 고르세요."
+    },
+    {
+     "id": "im3w068",
+     "en": "instead",
+     "ipa": "ɪnˈsted",
+     "ko": "대신에",
+     "cat": "의견",
+     "ex": "I'll take this one instead.",
+     "exKo": "대신 이걸로 할게요."
+    },
+    {
+     "id": "im3w069",
+     "en": "either",
+     "ipa": "ˈiːðər",
+     "ko": "둘 중 하나",
+     "cat": "의견",
+     "ex": "Either day works for me.",
+     "exKo": "어느 날이든 괜찮아요."
+    },
+    {
+     "id": "im3w070",
+     "en": "both",
+     "ipa": "boʊθ",
+     "ko": "둘 다",
+     "cat": "의견",
+     "ex": "Both are good choices.",
+     "exKo": "둘 다 좋은 선택이에요."
+    },
+    {
+     "id": "im3w071",
+     "en": "affordable",
+     "ipa": "əˈfɔːrdəbl",
+     "ko": "가격이 적당한",
+     "cat": "쇼핑",
+     "ex": "This one is more affordable.",
+     "exKo": "이게 더 가격이 적당해요."
+    },
+    {
+     "id": "im3w072",
+     "en": "rather",
+     "ipa": "ˈræðər",
+     "ko": "차라리",
+     "cat": "의견",
+     "ex": "I'd rather stay home.",
+     "exKo": "차라리 집에 있을래요."
+    },
+    {
+     "id": "im3w073",
+     "en": "equal",
+     "ipa": "ˈiːkwəl",
+     "ko": "같은, 동등한",
+     "cat": "의견",
+     "ex": "The two sizes are not equal.",
+     "exKo": "두 사이즈가 같지 않아요."
+    },
+    {
+     "id": "im3w074",
+     "en": "nearby option",
+     "ipa": "ˌnɪrˈbaɪ ˈɑːpʃn",
+     "ko": "가까운 대안",
+     "cat": "의견",
+     "ex": "There is a nearby option.",
+     "exKo": "가까운 대안이 있어요."
+    },
+    {
+     "id": "im3w075",
+     "en": "decide",
+     "ipa": "dɪˈsaɪd",
+     "ko": "결정하다",
+     "cat": "의견",
+     "ex": "I decided to take the earlier train.",
+     "exKo": "더 이른 기차를 타기로 했어요."
+    },
+    {
+     "id": "im3w076",
+     "en": "request",
+     "ipa": "rɪˈkwest",
+     "ko": "요청",
+     "cat": "업무",
+     "ex": "I have a small request.",
+     "exKo": "작은 부탁이 있어요."
+    },
+    {
+     "id": "im3w077",
+     "en": "favor",
+     "ipa": "ˈfeɪvər",
+     "ko": "부탁, 호의",
+     "cat": "일상",
+     "ex": "Can I ask you a favor?",
+     "exKo": "부탁 하나 해도 될까요?"
+    },
+    {
+     "id": "im3w078",
+     "en": "possible",
+     "ipa": "ˈpɑːsəbl",
+     "ko": "가능한",
+     "cat": "업무",
+     "ex": "Is it possible to change the time?",
+     "exKo": "시간을 바꿀 수 있을까요?"
+    },
+    {
+     "id": "im3w079",
+     "en": "mind",
+     "ipa": "maɪnd",
+     "ko": "꺼리다",
+     "cat": "일상",
+     "ex": "Would you mind opening the window?",
+     "exKo": "창문 좀 열어 주시겠어요?"
+    },
+    {
+     "id": "im3w080",
+     "en": "help",
+     "ipa": "help",
+     "ko": "돕다",
+     "cat": "일상",
+     "ex": "Could you help me with this?",
+     "exKo": "이것 좀 도와주시겠어요?"
+    },
+    {
+     "id": "im3w081",
+     "en": "borrow",
+     "ipa": "ˈbɑːroʊ",
+     "ko": "빌리다",
+     "cat": "일상",
+     "ex": "Can I borrow your charger?",
+     "exKo": "충전기 좀 빌릴 수 있을까요?"
+    },
+    {
+     "id": "im3w082",
+     "en": "lend",
+     "ipa": "lend",
+     "ko": "빌려주다",
+     "cat": "일상",
+     "ex": "Could you lend me a pen?",
+     "exKo": "펜 하나 빌려주시겠어요?"
+    },
+    {
+     "id": "im3w083",
+     "en": "allow",
+     "ipa": "əˈlaʊ",
+     "ko": "허락하다",
+     "cat": "업무",
+     "ex": "They don't allow pets here.",
+     "exKo": "여기는 반려동물을 허락하지 않아요."
+    },
+    {
+     "id": "im3w084",
+     "en": "permission",
+     "ipa": "pərˈmɪʃn",
+     "ko": "허가",
+     "cat": "업무",
+     "ex": "I need permission to enter.",
+     "exKo": "들어가려면 허가가 필요해요."
+    },
+    {
+     "id": "im3w085",
+     "en": "wait",
+     "ipa": "weɪt",
+     "ko": "기다리다",
+     "cat": "일상",
+     "ex": "Could you wait a moment?",
+     "exKo": "잠시만 기다려 주시겠어요?"
+    },
+    {
+     "id": "im3w086",
+     "en": "hurry",
+     "ipa": "ˈhɜːri",
+     "ko": "서두르다",
+     "cat": "일상",
+     "ex": "I'm in a hurry.",
+     "exKo": "저는 급해요."
+    },
+    {
+     "id": "im3w087",
+     "en": "ready",
+     "ipa": "ˈredi",
+     "ko": "준비된",
+     "cat": "일상",
+     "ex": "I'm ready to order.",
+     "exKo": "주문할 준비가 됐어요."
+    },
+    {
+     "id": "im3w088",
+     "en": "right away",
+     "ipa": "raɪt əˈweɪ",
+     "ko": "곧바로",
+     "cat": "시간",
+     "ex": "I'll send it right away.",
+     "exKo": "바로 보내 드릴게요."
+    },
+    {
+     "id": "im3w089",
+     "en": "appreciate",
+     "ipa": "əˈpriːʃieɪt",
+     "ko": "고마워하다",
+     "cat": "감정",
+     "ex": "I really appreciate your help.",
+     "exKo": "도와주셔서 정말 감사해요."
+    },
+    {
+     "id": "im3w090",
+     "en": "kindly",
+     "ipa": "ˈkaɪndli",
+     "ko": "친절히, 부디",
+     "cat": "일상",
+     "ex": "Could you kindly sign here?",
+     "exKo": "여기에 서명해 주시겠어요?"
+    },
+    {
+     "id": "im3w091",
+     "en": "call",
+     "ipa": "kɔːl",
+     "ko": "전화하다",
+     "cat": "업무",
+     "ex": "I'll call you back in ten minutes.",
+     "exKo": "10분 뒤에 다시 전화할게요."
+    },
+    {
+     "id": "im3w092",
+     "en": "message",
+     "ipa": "ˈmesɪdʒ",
+     "ko": "메시지",
+     "cat": "업무",
+     "ex": "I left a message for him.",
+     "exKo": "그에게 메시지를 남겼어요."
+    },
+    {
+     "id": "im3w093",
+     "en": "voice",
+     "ipa": "vɔɪs",
+     "ko": "목소리",
+     "cat": "일상",
+     "ex": "Your voice is breaking up.",
+     "exKo": "목소리가 끊겨요."
+    },
+    {
+     "id": "im3w094",
+     "en": "ring",
+     "ipa": "rɪŋ",
+     "ko": "전화가 울리다",
+     "cat": "일상",
+     "ex": "The phone is ringing.",
+     "exKo": "전화가 울려요."
+    },
+    {
+     "id": "im3w095",
+     "en": "speak",
+     "ipa": "spiːk",
+     "ko": "말하다",
+     "cat": "일상",
+     "ex": "Could I speak to Mr. Kim?",
+     "exKo": "김 씨와 통화할 수 있을까요?"
+    },
+    {
+     "id": "im3w096",
+     "en": "hear",
+     "ipa": "hɪr",
+     "ko": "듣다",
+     "cat": "일상",
+     "ex": "I can't hear you well.",
+     "exKo": "잘 안 들려요."
+    },
+    {
+     "id": "im3w097",
+     "en": "line",
+     "ipa": "laɪn",
+     "ko": "전화선",
+     "cat": "업무",
+     "ex": "The line is busy.",
+     "exKo": "통화 중이에요."
+    },
+    {
+     "id": "im3w098",
+     "en": "hold",
+     "ipa": "hoʊld",
+     "ko": "기다리다(전화)",
+     "cat": "업무",
+     "ex": "Could you hold for a moment?",
+     "exKo": "잠시 기다려 주시겠어요?"
+    },
+    {
+     "id": "im3w099",
+     "en": "leave",
+     "ipa": "liːv",
+     "ko": "남기다",
+     "cat": "업무",
+     "ex": "Please leave your name and number.",
+     "exKo": "성함과 번호를 남겨 주세요."
+    },
+    {
+     "id": "im3w100",
+     "en": "reply",
+     "ipa": "rɪˈplaɪ",
+     "ko": "답장하다",
+     "cat": "업무",
+     "ex": "I'll reply to your email tonight.",
+     "exKo": "오늘 밤에 이메일 답장할게요."
+    },
+    {
+     "id": "im3w101",
+     "en": "text",
+     "ipa": "tekst",
+     "ko": "문자",
+     "cat": "업무",
+     "ex": "I'll text you the address.",
+     "exKo": "주소를 문자로 보낼게요."
+    },
+    {
+     "id": "im3w102",
+     "en": "contact",
+     "ipa": "ˈkɑːntækt",
+     "ko": "연락하다",
+     "cat": "업무",
+     "ex": "How can I contact you?",
+     "exKo": "어떻게 연락드리면 될까요?"
+    },
+    {
+     "id": "im3w103",
+     "en": "number",
+     "ipa": "ˈnʌmbər",
+     "ko": "번호",
+     "cat": "업무",
+     "ex": "Could I get your number?",
+     "exKo": "번호를 알려 주시겠어요?"
+    },
+    {
+     "id": "im3w104",
+     "en": "email",
+     "ipa": "ˈiːmeɪl",
+     "ko": "이메일",
+     "cat": "업무",
+     "ex": "I sent you an email this morning.",
+     "exKo": "오늘 아침에 이메일을 보냈어요."
+    },
+    {
+     "id": "im3w105",
+     "en": "break up",
+     "ipa": "breɪk ʌp",
+     "ko": "전화가 끊기다",
+     "cat": "업무",
+     "ex": "Sorry, the call broke up.",
+     "exKo": "죄송해요, 전화가 끊겼어요."
+    },
+    {
+     "id": "im3w106",
+     "en": "verify",
+     "ipa": "ˈverɪfaɪ",
+     "ko": "확인하다",
+     "cat": "업무",
+     "ex": "Let me verify your name.",
+     "exKo": "성함을 확인할게요."
+    },
+    {
+     "id": "im3w107",
+     "en": "repeat",
+     "ipa": "rɪˈpiːt",
+     "ko": "반복하다",
+     "cat": "일상",
+     "ex": "Could you repeat that, please?",
+     "exKo": "다시 말씀해 주시겠어요?"
+    },
+    {
+     "id": "im3w108",
+     "en": "mean",
+     "ipa": "miːn",
+     "ko": "의미하다",
+     "cat": "일상",
+     "ex": "What do you mean by that?",
+     "exKo": "그게 무슨 뜻이에요?"
+    },
+    {
+     "id": "im3w109",
+     "en": "clarify",
+     "ipa": "ˈklærəfaɪ",
+     "ko": "분명히 하다",
+     "cat": "업무",
+     "ex": "Let me clarify one point.",
+     "exKo": "한 가지를 분명히 할게요."
+    },
+    {
+     "id": "im3w110",
+     "en": "exactly",
+     "ipa": "ɪɡˈzæktli",
+     "ko": "정확히",
+     "cat": "업무",
+     "ex": "That's exactly what I need.",
+     "exKo": "그게 정확히 제가 필요한 거예요."
+    },
+    {
+     "id": "im3w111",
+     "en": "correct",
+     "ipa": "kəˈrekt",
+     "ko": "맞는",
+     "cat": "업무",
+     "ex": "Is this address correct?",
+     "exKo": "이 주소가 맞나요?"
+    },
+    {
+     "id": "im3w112",
+     "en": "sure",
+     "ipa": "ʃʊr",
+     "ko": "확신하는",
+     "cat": "감정",
+     "ex": "Are you sure about the time?",
+     "exKo": "시간이 확실해요?"
+    },
+    {
+     "id": "im3w113",
+     "en": "catch",
+     "ipa": "kætʃ",
+     "ko": "알아듣다",
+     "cat": "일상",
+     "ex": "Sorry, I didn't catch that.",
+     "exKo": "죄송해요, 못 알아들었어요."
+    },
+    {
+     "id": "im3w114",
+     "en": "follow",
+     "ipa": "ˈfɑːloʊ",
+     "ko": "이해하다",
+     "cat": "일상",
+     "ex": "I'm sorry, I don't follow.",
+     "exKo": "죄송해요, 이해가 안 돼요."
+    },
+    {
+     "id": "im3w115",
+     "en": "spell",
+     "ipa": "spel",
+     "ko": "철자를 말하다",
+     "cat": "업무",
+     "ex": "Could you spell your last name?",
+     "exKo": "성을 철자로 알려 주시겠어요?"
+    },
+    {
+     "id": "im3w116",
+     "en": "question",
+     "ipa": "ˈkwestʃən",
+     "ko": "질문",
+     "cat": "업무",
+     "ex": "Can I ask a quick question?",
+     "exKo": "짧게 질문 하나 해도 될까요?"
+    },
+    {
+     "id": "im3w117",
+     "en": "detail",
+     "ipa": "ˈdiːteɪl",
+     "ko": "세부 사항",
+     "cat": "업무",
+     "ex": "Could you explain the details?",
+     "exKo": "자세히 설명해 주시겠어요?"
+    },
+    {
+     "id": "im3w118",
+     "en": "record",
+     "ipa": "ˈrekərd",
+     "ko": "기록",
+     "cat": "업무",
+     "ex": "Do you have a record of it?",
+     "exKo": "그 기록이 있나요?"
+    },
+    {
+     "id": "im3w119",
+     "en": "double-check",
+     "ipa": "ˌdʌbl ˈtʃek",
+     "ko": "재확인하다",
+     "cat": "업무",
+     "ex": "I'll double-check and call you.",
+     "exKo": "다시 확인하고 전화드릴게요."
+    },
+    {
+     "id": "im3w120",
+     "en": "as soon as possible",
+     "ipa": "əz suːn əz ˈpɑːsəbl",
+     "ko": "가능한 한 빨리",
+     "cat": "시간",
+     "ex": "Please send it as soon as possible.",
+     "exKo": "가능한 한 빨리 보내 주세요."
+    }
+   ],
+   "grammar": [
+    {
+     "id": "im3g01",
+     "key": "I'm sorry for + 명사/-ing",
+     "title": "정중한 사과",
+     "tag": "I'm sorry for the late reply.",
+     "sum": "사과할 대상(명사)이나 한 일(-ing)을 for 뒤에 붙입니다. 업무 메일 첫 문장으로도 씁니다.",
+     "ex": [
+      {
+       "en": "I'm sorry for the late reply.",
+       "chunk": "I'm sor-ry / for the late / re-ply.",
+       "ko": "답장이 늦어서 죄송합니다."
+      },
+      {
+       "en": "I'm sorry for keeping you waiting.",
+       "chunk": "I'm sor-ry / for keep-ing you / wait-ing.",
+       "ko": "기다리게 해서 죄송합니다."
+      }
+     ]
+    },
+    {
+     "id": "im3g02",
+     "key": "I should have + 과거분사",
+     "title": "후회 표현",
+     "tag": "I should have checked the time.",
+     "sum": "'~했어야 했는데'라는 후회를 말합니다. should have + p.p. 형태를 통째로 익혀 두세요.",
+     "ex": [
+      {
+       "en": "I should have checked the time.",
+       "chunk": "I should have / checked / the time.",
+       "ko": "시간을 확인했어야 했어요."
+      },
+      {
+       "en": "I should have called you earlier.",
+       "chunk": "I should have / called you / ear-li-er.",
+       "ko": "더 일찍 전화했어야 했어요."
+      }
+     ]
+    },
+    {
+     "id": "im3g03",
+     "key": "I'd like to change ~ to ~",
+     "title": "예약 변경",
+     "tag": "I'd like to change my reservation to Friday.",
+     "sum": "기존 예약을 다른 날짜·시간으로 바꿀 때 change A to B를 씁니다.",
+     "ex": [
+      {
+       "en": "I'd like to change my reservation to Friday.",
+       "chunk": "I'd like to change / my res-er-va-tion / to Fri-day.",
+       "ko": "예약을 금요일로 바꾸고 싶어요."
+      },
+      {
+       "en": "Can I change the room to a bigger one?",
+       "chunk": "Can I change / the room / to a big-ger one?",
+       "ko": "방을 더 큰 걸로 바꿀 수 있나요?"
+      }
+     ]
+    },
+    {
+     "id": "im3g04",
+     "key": "Could we move it to + 시간?",
+     "title": "일정 옮기기",
+     "tag": "Could we move it to three o'clock?",
+     "sum": "약속·회의 시간을 옮기자고 제안할 때 move it to + 시간을 씁니다.",
+     "ex": [
+      {
+       "en": "Could we move it to three o'clock?",
+       "chunk": "Could we / move it / to three o'-clock?",
+       "ko": "3시로 옮길 수 있을까요?"
+      },
+      {
+       "en": "Could we move the meeting to next week?",
+       "chunk": "Could we move / the meet-ing / to next week?",
+       "ko": "회의를 다음 주로 옮길 수 있을까요?"
+      }
+     ]
+    },
+    {
+     "id": "im3g05",
+     "key": "The problem is that ~",
+     "title": "문제 설명하기",
+     "tag": "The problem is that the room is too noisy.",
+     "sum": "문제의 내용을 that절로 이어 설명합니다. 문제를 정확히 짚어야 해결도 빨라집니다.",
+     "ex": [
+      {
+       "en": "The problem is that the room is too noisy.",
+       "chunk": "The prob-lem is that / the room is / too noi-sy.",
+       "ko": "문제는 방이 너무 시끄럽다는 거예요."
+      },
+      {
+       "en": "The problem is that it doesn't work.",
+       "chunk": "The prob-lem is that / it does-n't / work.",
+       "ko": "문제는 그게 작동하지 않는다는 거예요."
+      }
+     ]
+    },
+    {
+     "id": "im3g06",
+     "key": "It doesn't work / It's broken",
+     "title": "고장 말하기",
+     "tag": "The air conditioner doesn't work.",
+     "sum": "기계가 작동하지 않으면 doesn't work, 물리적으로 망가졌으면 is broken을 씁니다.",
+     "ex": [
+      {
+       "en": "The air conditioner doesn't work.",
+       "chunk": "The air con-di-tion-er / does-n't work.",
+       "ko": "에어컨이 작동하지 않아요."
+      },
+      {
+       "en": "The handle is broken.",
+       "chunk": "The han-dle / is bro-ken.",
+       "ko": "손잡이가 망가졌어요."
+      }
+     ]
+    },
+    {
+     "id": "im3g07",
+     "key": "The reason is that ~",
+     "title": "이유 붙이기",
+     "tag": "The reason is that I missed the bus.",
+     "sum": "이유를 한 문장으로 분명히 말할 때 씁니다. 시험에서 '이유를 말해 보세요'에 바로 쓸 수 있습니다.",
+     "ex": [
+      {
+       "en": "The reason is that I missed the bus.",
+       "chunk": "The rea-son is that / I missed / the bus.",
+       "ko": "이유는 버스를 놓쳤기 때문이에요."
+      },
+      {
+       "en": "The reason is that the price went up.",
+       "chunk": "The rea-son is that / the price / went up.",
+       "ko": "이유는 가격이 올랐기 때문이에요."
+      }
+     ]
+    },
+    {
+     "id": "im3g08",
+     "key": "That's why ~",
+     "title": "그래서 ~",
+     "tag": "That's why I was late.",
+     "sum": "앞에서 말한 이유의 결과를 이어 말할 때 That's why + 문장을 씁니다.",
+     "ex": [
+      {
+       "en": "That's why I was late.",
+       "chunk": "That's why / I was late.",
+       "ko": "그래서 제가 늦었어요."
+      },
+      {
+       "en": "That's why I changed my plan.",
+       "chunk": "That's why / I changed / my plan.",
+       "ko": "그래서 계획을 바꿨어요."
+      }
+     ]
+    },
+    {
+     "id": "im3g09",
+     "key": "A is better than B because ~",
+     "title": "비교하며 추천",
+     "tag": "The subway is better than a taxi because it's faster.",
+     "sum": "두 가지를 비교하고 이유까지 붙이는 틀입니다. IH 답변의 기본 골격이기도 합니다.",
+     "ex": [
+      {
+       "en": "The subway is better than a taxi because it's faster.",
+       "chunk": "The sub-way / is bet-ter than / a tax-i / be-cause it's fast-er.",
+       "ko": "지하철이 택시보다 나아요, 더 빠르니까요."
+      },
+      {
+       "en": "This one is better because it's lighter.",
+       "chunk": "This one / is bet-ter / be-cause it's light-er.",
+       "ko": "이게 더 나아요, 가볍기 때문이에요."
+      }
+     ]
+    },
+    {
+     "id": "im3g10",
+     "key": "I'd rather + 동사",
+     "title": "차라리 ~하기",
+     "tag": "I'd rather stay home tonight.",
+     "sum": "둘 중 하나를 고를 때 '차라리 ~하겠다'는 뜻으로 I'd rather + 동사원형을 씁니다.",
+     "ex": [
+      {
+       "en": "I'd rather stay home tonight.",
+       "chunk": "I'd rath-er / stay home / to-night.",
+       "ko": "오늘 밤엔 차라리 집에 있을래요."
+      },
+      {
+       "en": "I'd rather take the earlier train.",
+       "chunk": "I'd rath-er / take the / ear-li-er train.",
+       "ko": "차라리 더 이른 기차를 탈래요."
+      }
+     ]
+    },
+    {
+     "id": "im3g11",
+     "key": "Could you ~ for me?",
+     "title": "부탁하기",
+     "tag": "Could you check it for me?",
+     "sum": "상대에게 일을 부탁할 때 Could you + 동사 + for me?를 쓰면 부드럽습니다.",
+     "ex": [
+      {
+       "en": "Could you check it for me?",
+       "chunk": "Could you / check it / for me?",
+       "ko": "그거 확인해 주실 수 있나요?"
+      },
+      {
+       "en": "Could you send it again for me?",
+       "chunk": "Could you / send it a-gain / for me?",
+       "ko": "다시 보내 주실 수 있나요?"
+      }
+     ]
+    },
+    {
+     "id": "im3g12",
+     "key": "Would you mind + -ing?",
+     "title": "정중한 부탁",
+     "tag": "Would you mind opening the window?",
+     "sum": "Would you mind + -ing?는 '~해 주시겠어요?'라는 아주 정중한 부탁입니다.",
+     "ex": [
+      {
+       "en": "Would you mind opening the window?",
+       "chunk": "Would you mind / o-pen-ing / the win-dow?",
+       "ko": "창문 좀 열어 주시겠어요?"
+      },
+      {
+       "en": "Would you mind waiting a moment?",
+       "chunk": "Would you mind / wait-ing / a mo-ment?",
+       "ko": "잠시만 기다려 주시겠어요?"
+      }
+     ]
+    },
+    {
+     "id": "im3g13",
+     "key": "Could I speak to ~?",
+     "title": "전화 연결 요청",
+     "tag": "Could I speak to Mr. Kim?",
+     "sum": "전화로 담당자와 연결을 요청할 때 쓰는 기본 문장입니다.",
+     "ex": [
+      {
+       "en": "Could I speak to Mr. Kim?",
+       "chunk": "Could I / speak to / Mis-ter Kim?",
+       "ko": "김 선생님과 통화할 수 있을까요?"
+      },
+      {
+       "en": "Could I speak to the manager?",
+       "chunk": "Could I / speak to / the man-ag-er?",
+       "ko": "매니저와 통화할 수 있을까요?"
+      }
+     ]
+    },
+    {
+     "id": "im3g14",
+     "key": "I'm calling to + 동사",
+     "title": "전화 목적 말하기",
+     "tag": "I'm calling to change my reservation.",
+     "sum": "전화를 건 이유를 바로 말할 때 I'm calling to + 동사원형을 씁니다.",
+     "ex": [
+      {
+       "en": "I'm calling to change my reservation.",
+       "chunk": "I'm call-ing / to change / my res-er-va-tion.",
+       "ko": "예약을 바꾸려고 전화드렸어요."
+      },
+      {
+       "en": "I'm calling about my order.",
+       "chunk": "I'm call-ing / a-bout / my or-der.",
+       "ko": "주문 건 때문에 전화드렸어요."
+      }
+     ]
+    },
+    {
+     "id": "im3g15",
+     "key": "Do you mean ~?",
+     "title": "확인하며 되묻기",
+     "tag": "Do you mean the room on the fifth floor?",
+     "sum": "상대 말이 맞는지 확인할 때 Do you mean ~?으로 되묻습니다.",
+     "ex": [
+      {
+       "en": "Do you mean the room on the fifth floor?",
+       "chunk": "Do you mean / the room / on the fifth floor?",
+       "ko": "5층 방 말씀하시는 거죠?"
+      },
+      {
+       "en": "Do you mean today or tomorrow?",
+       "chunk": "Do you mean / to-day / or to-mor-row?",
+       "ko": "오늘이라는 말씀이세요, 내일이세요?"
+      }
+     ]
+    },
+    {
+     "id": "im3g16",
+     "key": "Could you say that again?",
+     "title": "다시 말해 달라고 하기",
+     "tag": "Sorry, could you say that again?",
+     "sum": "못 들었을 때 가장 무난한 표현입니다. slower를 붙이면 더 정중합니다.",
+     "ex": [
+      {
+       "en": "Sorry, could you say that again?",
+       "chunk": "Sor-ry, / could you say / that a-gain?",
+       "ko": "죄송해요, 다시 한 번 말해 주시겠어요?"
+      },
+      {
+       "en": "Could you speak a little slower?",
+       "chunk": "Could you speak / a lit-tle / slow-er?",
+       "ko": "조금 천천히 말해 주시겠어요?"
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "im3-im3g01-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g01"
+     },
+     "prompt": "I'm sorry ___ the late reply.",
+     "ipa": "",
+     "options": [
+      "for",
+      "about to",
+      "of",
+      "at"
+     ],
+     "answer": 0,
+     "exp": "사과의 대상은 for로 받습니다.",
+     "day": 1
+    },
+    {
+     "id": "im3-im3g01-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g01"
+     },
+     "prompt": "(상대를 오래 기다리게 했을 때) 가장 자연스러운 사과는?",
+     "ipa": "",
+     "options": [
+      "I'm sorry for keeping you waiting.",
+      "I'm sorry to keep you waited.",
+      "I'm sorry you keep waiting me.",
+      "Sorry for you wait."
+     ],
+     "answer": 0,
+     "exp": "for + -ing 형태로 '~하게 해서'를 표현합니다.",
+     "day": 1
+    },
+    {
+     "id": "im3-im3g02-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g02"
+     },
+     "prompt": "I should ___ checked the time.",
+     "ipa": "",
+     "options": [
+      "have",
+      "has",
+      "had",
+      "having"
+     ],
+     "answer": 0,
+     "exp": "should have + p.p.가 후회 표현입니다.",
+     "day": 1
+    },
+    {
+     "id": "im3-im3g02-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g02"
+     },
+     "prompt": "(예약을 미리 하지 않은 걸 후회할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I should have booked earlier.",
+      "I should book earlier yesterday.",
+      "I should have book earlier.",
+      "I must have booking earlier."
+     ],
+     "answer": 0,
+     "exp": "should have + p.p.(booked) 형태입니다.",
+     "day": 1
+    },
+    {
+     "id": "im3-im3g03-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g03"
+     },
+     "prompt": "I'd like to change my reservation ___ Friday.",
+     "ipa": "",
+     "options": [
+      "to",
+      "for to",
+      "at",
+      "in"
+     ],
+     "answer": 0,
+     "exp": "change A to B = A를 B로 바꾸다.",
+     "day": 2
+    },
+    {
+     "id": "im3-im3g03-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g03"
+     },
+     "prompt": "(방을 더 큰 방으로 바꾸고 싶을 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Could I change to a larger room?",
+      "Could I change a larger room to?",
+      "Could I larger room change?",
+      "Could I change for larger room to?"
+     ],
+     "answer": 0,
+     "exp": "change to + 원하는 것 순서입니다.",
+     "day": 2
+    },
+    {
+     "id": "im3-im3g04-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g04"
+     },
+     "prompt": "Could we move it ___ next Monday?",
+     "ipa": "",
+     "options": [
+      "to",
+      "on",
+      "at",
+      "for"
+     ],
+     "answer": 0,
+     "exp": "move it to + 시간/날짜.",
+     "day": 2
+    },
+    {
+     "id": "im3-im3g04-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g04"
+     },
+     "prompt": "(회의를 4시로 옮기자고 할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Could we move the meeting to four?",
+      "Could we move to the meeting four?",
+      "Could we meeting move at four?",
+      "Could we move the meeting in four?"
+     ],
+     "answer": 0,
+     "exp": "move + 대상 + to + 시간 어순입니다.",
+     "day": 2
+    },
+    {
+     "id": "im3-im3g05-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g05"
+     },
+     "prompt": "The problem is ___ the Wi-Fi is very slow.",
+     "ipa": "",
+     "options": [
+      "that",
+      "what",
+      "which",
+      "so"
+     ],
+     "answer": 0,
+     "exp": "The problem is that + 문장 형태입니다.",
+     "day": 3
+    },
+    {
+     "id": "im3-im3g05-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g05"
+     },
+     "prompt": "(방이 너무 시끄럽다고 항의할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "The problem is that the room is too noisy.",
+      "The problem is the room too noisy is.",
+      "Problem that room is too noisy.",
+      "The problem is too noisy the room."
+     ],
+     "answer": 0,
+     "exp": "that절 안에 주어 + 동사 순서를 지킵니다.",
+     "day": 3
+    },
+    {
+     "id": "im3-im3g06-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g06"
+     },
+     "prompt": "The elevator ___.",
+     "ipa": "",
+     "options": [
+      "doesn't work",
+      "don't works",
+      "not work",
+      "isn't work"
+     ],
+     "answer": 0,
+     "exp": "3인칭 단수 주어에는 doesn't work.",
+     "day": 3
+    },
+    {
+     "id": "im3-im3g06-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g06"
+     },
+     "prompt": "(손잡이가 부서졌을 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "The handle is broken.",
+      "The handle is breaking.",
+      "The handle has break.",
+      "The handle does broken."
+     ],
+     "answer": 0,
+     "exp": "망가진 상태는 is broken입니다.",
+     "day": 3
+    },
+    {
+     "id": "im3-im3g07-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g07"
+     },
+     "prompt": "The reason ___ that I was late.",
+     "ipa": "",
+     "options": [
+      "is",
+      "are",
+      "because",
+      "why"
+     ],
+     "answer": 0,
+     "exp": "The reason is that + 문장.",
+     "day": 4
+    },
+    {
+     "id": "im3-im3g07-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g07"
+     },
+     "prompt": "(비 때문에 못 갔다고 이유를 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "The reason is that it was raining.",
+      "The reason is because raining.",
+      "The reason that was rain.",
+      "Because the reason it rained."
+     ],
+     "answer": 0,
+     "exp": "The reason is that ~ 형태로 말합니다.",
+     "day": 4
+    },
+    {
+     "id": "im3-im3g08-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g08"
+     },
+     "prompt": "___ why I changed my plan.",
+     "ipa": "",
+     "options": [
+      "That's",
+      "This",
+      "It",
+      "There's"
+     ],
+     "answer": 0,
+     "exp": "That's why + 문장 = 그래서 ~입니다.",
+     "day": 4
+    },
+    {
+     "id": "im3-im3g08-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g08"
+     },
+     "prompt": "(버스를 놓쳐서 늦었다고 이어 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I missed the bus. That's why I was late.",
+      "I missed the bus. That's because I was late.",
+      "I missed the bus. Why that I was late.",
+      "I missed the bus. That why late."
+     ],
+     "answer": 0,
+     "exp": "이유 → 결과 순서에서는 That's why가 맞습니다.",
+     "day": 4
+    },
+    {
+     "id": "im3-im3g09-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g09"
+     },
+     "prompt": "The subway is ___ than a taxi.",
+     "ipa": "",
+     "options": [
+      "better",
+      "gooder",
+      "more better",
+      "best"
+     ],
+     "answer": 0,
+     "exp": "better는 good의 비교급입니다.",
+     "day": 5
+    },
+    {
+     "id": "im3-im3g09-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g09"
+     },
+     "prompt": "(가격이 더 싸서 이쪽을 추천할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "This one is better because it's cheaper.",
+      "This one is better than because cheaper.",
+      "This one better is cheap because.",
+      "This one is more cheap because better."
+     ],
+     "answer": 0,
+     "exp": "비교급 + because + 이유 순서입니다.",
+     "day": 5
+    },
+    {
+     "id": "im3-im3g10-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g10"
+     },
+     "prompt": "I'd rather ___ the earlier train.",
+     "ipa": "",
+     "options": [
+      "take",
+      "to take",
+      "taking",
+      "took"
+     ],
+     "answer": 0,
+     "exp": "rather 뒤에는 동사원형이 옵니다.",
+     "day": 5
+    },
+    {
+     "id": "im3-im3g10-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g10"
+     },
+     "prompt": "(택시보다 지하철을 타겠다고 할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I'd rather take the subway.",
+      "I'd rather to take subway.",
+      "I rather taking subway.",
+      "I'd better rather subway take."
+     ],
+     "answer": 0,
+     "exp": "I'd rather + 동사원형.",
+     "day": 5
+    },
+    {
+     "id": "im3-im3g11-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g11"
+     },
+     "prompt": "Could you ___ it for me?",
+     "ipa": "",
+     "options": [
+      "check",
+      "checking",
+      "to check",
+      "checked"
+     ],
+     "answer": 0,
+     "exp": "Could you + 동사원형.",
+     "day": 6
+    },
+    {
+     "id": "im3-im3g11-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g11"
+     },
+     "prompt": "(다시 보내 달라고 부탁할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Could you send it again for me?",
+      "Could you sending it again me?",
+      "Could you to send again for me?",
+      "Could you sent it again for me?"
+     ],
+     "answer": 0,
+     "exp": "조동사 뒤에는 동사원형이 옵니다.",
+     "day": 6
+    },
+    {
+     "id": "im3-im3g12-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g12"
+     },
+     "prompt": "Would you mind ___ a moment?",
+     "ipa": "",
+     "options": [
+      "waiting",
+      "wait",
+      "to wait",
+      "waited"
+     ],
+     "answer": 0,
+     "exp": "Would you mind 뒤에는 동명사가 옵니다.",
+     "day": 6
+    },
+    {
+     "id": "im3-im3g12-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g12"
+     },
+     "prompt": "(창문을 열어 달라고 정중히 부탁할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Would you mind opening the window?",
+      "Would you mind to open the window?",
+      "Would you mind open window?",
+      "Do you mind to opening window?"
+     ],
+     "answer": 0,
+     "exp": "Would you mind + -ing 형태입니다.",
+     "day": 6
+    },
+    {
+     "id": "im3-im3g13-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g13"
+     },
+     "prompt": "Could I speak ___ Mr. Kim?",
+     "ipa": "",
+     "options": [
+      "to",
+      "with to",
+      "for",
+      "at"
+     ],
+     "answer": 0,
+     "exp": "speak to + 사람.",
+     "day": 7
+    },
+    {
+     "id": "im3-im3g13-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g13"
+     },
+     "prompt": "(전화로 매니저를 바꿔 달라고 할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Could I speak to the manager, please?",
+      "Could I speaking the manager?",
+      "Could I speak the manager to?",
+      "I speak to manager could?"
+     ],
+     "answer": 0,
+     "exp": "Could I speak to + 사람, please? 형태입니다.",
+     "day": 7
+    },
+    {
+     "id": "im3-im3g14-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g14"
+     },
+     "prompt": "I'm calling ___ my reservation.",
+     "ipa": "",
+     "options": [
+      "to change",
+      "change",
+      "changing",
+      "for change"
+     ],
+     "answer": 0,
+     "exp": "I'm calling to + 동사원형.",
+     "day": 7
+    },
+    {
+     "id": "im3-im3g14-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g14"
+     },
+     "prompt": "(주문 문제로 전화했을 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I'm calling about my order.",
+      "I'm calling to my order problem.",
+      "I call about order because.",
+      "I'm calling for my order is wrong."
+     ],
+     "answer": 0,
+     "exp": "about + 명사로 용건을 말합니다.",
+     "day": 7
+    },
+    {
+     "id": "im3-im3g15-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g15"
+     },
+     "prompt": "Do you ___ the room on the fifth floor?",
+     "ipa": "",
+     "options": [
+      "mean",
+      "means",
+      "meaning",
+      "meant"
+     ],
+     "answer": 0,
+     "exp": "Do you mean ~? 형태입니다.",
+     "day": 8
+    },
+    {
+     "id": "im3-im3g15-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g15"
+     },
+     "prompt": "(상대가 말한 시간이 정확한지 확인할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Do you mean three o'clock?",
+      "Do you meaning three o'clock?",
+      "You mean is three o'clock?",
+      "Do you meant three o'clock?"
+     ],
+     "answer": 0,
+     "exp": "Do you mean + 확인할 내용? 어순입니다.",
+     "day": 8
+    },
+    {
+     "id": "im3-im3g16-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g16"
+     },
+     "prompt": "Could you say that ___?",
+     "ipa": "",
+     "options": [
+      "again",
+      "repeat",
+      "more again",
+      "second"
+     ],
+     "answer": 0,
+     "exp": "say that again = 다시 말해 주세요.",
+     "day": 8
+    },
+    {
+     "id": "im3-im3g16-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "im3g16"
+     },
+     "prompt": "(상대가 너무 빨리 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "Could you speak a little slower?",
+      "Could you speaking slower?",
+      "Could you speak little slow?",
+      "Could you to speak slower?"
+     ],
+     "answer": 0,
+     "exp": "a little slower = 조금 더 천천히.",
+     "day": 8
+    }
+   ]
+  },
+  "ih": {
+   "label": "IH",
+   "name": "IH · 의견 제시와 프리토킹",
+   "days": [
+    {
+     "day": 1,
+     "words": [
+      "ihw001",
+      "ihw002",
+      "ihw003",
+      "ihw004",
+      "ihw005",
+      "ihw006",
+      "ihw007",
+      "ihw008",
+      "ihw009",
+      "ihw010",
+      "ihw011",
+      "ihw012",
+      "ihw013",
+      "ihw014",
+      "ihw015"
+     ],
+     "grammar": [
+      "ihg01",
+      "ihg02"
+     ],
+     "title": "의견 말하기"
+    },
+    {
+     "day": 2,
+     "words": [
+      "ihw016",
+      "ihw017",
+      "ihw018",
+      "ihw019",
+      "ihw020",
+      "ihw021",
+      "ihw022",
+      "ihw023",
+      "ihw024",
+      "ihw025",
+      "ihw026",
+      "ihw027",
+      "ihw028",
+      "ihw029",
+      "ihw030"
+     ],
+     "grammar": [
+      "ihg03",
+      "ihg04"
+     ],
+     "title": "동의와 반대"
+    },
+    {
+     "day": 3,
+     "words": [
+      "ihw031",
+      "ihw032",
+      "ihw033",
+      "ihw034",
+      "ihw035",
+      "ihw036",
+      "ihw037",
+      "ihw038",
+      "ihw039",
+      "ihw040",
+      "ihw041",
+      "ihw042",
+      "ihw043",
+      "ihw044",
+      "ihw045"
+     ],
+     "grammar": [
+      "ihg05",
+      "ihg06"
+     ],
+     "title": "제안과 해결책"
+    },
+    {
+     "day": 4,
+     "words": [
+      "ihw046",
+      "ihw047",
+      "ihw048",
+      "ihw049",
+      "ihw050",
+      "ihw051",
+      "ihw052",
+      "ihw053",
+      "ihw054",
+      "ihw055",
+      "ihw056",
+      "ihw057",
+      "ihw058",
+      "ihw059",
+      "ihw060"
+     ],
+     "grammar": [
+      "ihg07",
+      "ihg08"
+     ],
+     "title": "경험과 사례"
+    },
+    {
+     "day": 5,
+     "words": [
+      "ihw061",
+      "ihw062",
+      "ihw063",
+      "ihw064",
+      "ihw065",
+      "ihw066",
+      "ihw067",
+      "ihw068",
+      "ihw069",
+      "ihw070",
+      "ihw071",
+      "ihw072",
+      "ihw073",
+      "ihw074",
+      "ihw075"
+     ],
+     "grammar": [
+      "ihg09",
+      "ihg10"
+     ],
+     "title": "장단점"
+    },
+    {
+     "day": 6,
+     "words": [
+      "ihw076",
+      "ihw077",
+      "ihw078",
+      "ihw079",
+      "ihw080",
+      "ihw081",
+      "ihw082",
+      "ihw083",
+      "ihw084",
+      "ihw085",
+      "ihw086",
+      "ihw087",
+      "ihw088",
+      "ihw089",
+      "ihw090"
+     ],
+     "grammar": [
+      "ihg11",
+      "ihg12"
+     ],
+     "title": "계획과 전망"
+    },
+    {
+     "day": 7,
+     "words": [
+      "ihw091",
+      "ihw092",
+      "ihw093",
+      "ihw094",
+      "ihw095",
+      "ihw096",
+      "ihw097",
+      "ihw098",
+      "ihw099",
+      "ihw100",
+      "ihw101",
+      "ihw102",
+      "ihw103",
+      "ihw104",
+      "ihw105"
+     ],
+     "grammar": [
+      "ihg13",
+      "ihg14"
+     ],
+     "title": "설득과 강조"
+    },
+    {
+     "day": 8,
+     "words": [
+      "ihw106",
+      "ihw107",
+      "ihw108",
+      "ihw109",
+      "ihw110",
+      "ihw111",
+      "ihw112",
+      "ihw113",
+      "ihw114",
+      "ihw115",
+      "ihw116",
+      "ihw117",
+      "ihw118",
+      "ihw119",
+      "ihw120"
+     ],
+     "grammar": [
+      "ihg15",
+      "ihg16"
+     ],
+     "title": "마무리와 정리"
+    }
+   ],
+   "words": [
+    {
+     "id": "ihw001",
+     "en": "opinion",
+     "ipa": "əˈpɪnjən",
+     "ko": "의견",
+     "cat": "의견",
+     "ex": "In my opinion, this plan works.",
+     "exKo": "제 생각에는 이 계획이 괜찮아요."
+    },
+    {
+     "id": "ihw002",
+     "en": "agree",
+     "ipa": "əˈɡriː",
+     "ko": "동의하다",
+     "cat": "의견",
+     "ex": "I agree with your idea.",
+     "exKo": "당신 생각에 동의해요."
+    },
+    {
+     "id": "ihw003",
+     "en": "believe",
+     "ipa": "bɪˈliːv",
+     "ko": "믿다, 생각하다",
+     "cat": "의견",
+     "ex": "I believe it's the best choice.",
+     "exKo": "저는 그게 최선의 선택이라고 생각해요."
+    },
+    {
+     "id": "ihw004",
+     "en": "think",
+     "ipa": "θɪŋk",
+     "ko": "생각하다",
+     "cat": "의견",
+     "ex": "I think we need more time.",
+     "exKo": "시간이 더 필요하다고 생각해요."
+    },
+    {
+     "id": "ihw005",
+     "en": "view",
+     "ipa": "vjuː",
+     "ko": "관점",
+     "cat": "의견",
+     "ex": "From my point of view, it's fair.",
+     "exKo": "제 관점에서는 공정해요."
+    },
+    {
+     "id": "ihw006",
+     "en": "personally",
+     "ipa": "ˈpɜːrsənəli",
+     "ko": "개인적으로",
+     "cat": "의견",
+     "ex": "Personally, I prefer the first one.",
+     "exKo": "개인적으로 저는 첫 번째를 선호해요."
+    },
+    {
+     "id": "ihw007",
+     "en": "point",
+     "ipa": "pɔɪnt",
+     "ko": "요점",
+     "cat": "의견",
+     "ex": "That's a good point.",
+     "exKo": "좋은 지적이에요."
+    },
+    {
+     "id": "ihw008",
+     "en": "argue",
+     "ipa": "ˈɑːrɡjuː",
+     "ko": "주장하다",
+     "cat": "의견",
+     "ex": "Some people argue that it's too early.",
+     "exKo": "어떤 사람들은 너무 이르다고 주장해요."
+    },
+    {
+     "id": "ihw009",
+     "en": "suggest",
+     "ipa": "səˈdʒest",
+     "ko": "제안하다",
+     "cat": "의견",
+     "ex": "I suggest we start with the basics.",
+     "exKo": "기초부터 시작하는 걸 제안해요."
+    },
+    {
+     "id": "ihw010",
+     "en": "claim",
+     "ipa": "kleɪm",
+     "ko": "주장하다",
+     "cat": "의견",
+     "ex": "They claim the price is fair.",
+     "exKo": "그들은 가격이 공정하다고 주장해요."
+    },
+    {
+     "id": "ihw011",
+     "en": "support",
+     "ipa": "səˈpɔːrt",
+     "ko": "지지하다",
+     "cat": "의견",
+     "ex": "I support this idea.",
+     "exKo": "저는 이 아이디어를 지지해요."
+    },
+    {
+     "id": "ihw012",
+     "en": "main",
+     "ipa": "meɪn",
+     "ko": "주요한",
+     "cat": "의견",
+     "ex": "The main reason is the cost.",
+     "exKo": "주요한 이유는 비용이에요."
+    },
+    {
+     "id": "ihw013",
+     "en": "topic",
+     "ipa": "ˈtɑːpɪk",
+     "ko": "주제",
+     "cat": "의견",
+     "ex": "Let's talk about today's topic.",
+     "exKo": "오늘 주제에 대해 이야기해요."
+    },
+    {
+     "id": "ihw014",
+     "en": "discuss",
+     "ipa": "dɪˈskʌs",
+     "ko": "논의하다",
+     "cat": "의견",
+     "ex": "We discussed it for an hour.",
+     "exKo": "우리는 한 시간 동안 논의했어요."
+    },
+    {
+     "id": "ihw015",
+     "en": "frankly",
+     "ipa": "ˈfræŋkli",
+     "ko": "솔직히",
+     "cat": "의견",
+     "ex": "Frankly, I don't think so.",
+     "exKo": "솔직히 저는 그렇게 생각하지 않아요."
+    },
+    {
+     "id": "ihw016",
+     "en": "disagree",
+     "ipa": "ˌdɪsəˈɡriː",
+     "ko": "반대하다",
+     "cat": "의견",
+     "ex": "I have to disagree with that.",
+     "exKo": "그 부분에는 반대해야겠어요."
+    },
+    {
+     "id": "ihw017",
+     "en": "opposite",
+     "ipa": "ˈɑːpəzɪt",
+     "ko": "반대의",
+     "cat": "의견",
+     "ex": "I have the opposite view.",
+     "exKo": "저는 반대 입장이에요."
+    },
+    {
+     "id": "ihw018",
+     "en": "true",
+     "ipa": "truː",
+     "ko": "사실인",
+     "cat": "의견",
+     "ex": "That's true in some cases.",
+     "exKo": "어떤 경우에는 맞아요."
+    },
+    {
+     "id": "ihw019",
+     "en": "false",
+     "ipa": "fɔːls",
+     "ko": "거짓인",
+     "cat": "의견",
+     "ex": "That's simply false.",
+     "exKo": "그건 사실이 아니에요."
+    },
+    {
+     "id": "ihw020",
+     "en": "fair",
+     "ipa": "fer",
+     "ko": "공정한",
+     "cat": "의견",
+     "ex": "It seems fair to everyone.",
+     "exKo": "모두에게 공정해 보여요."
+    },
+    {
+     "id": "ihw021",
+     "en": "although",
+     "ipa": "ɔːlˈðoʊ",
+     "ko": "비록 ~지만",
+     "cat": "의견",
+     "ex": "Although it's cheap, the quality is low.",
+     "exKo": "싸긴 하지만 품질이 낮아요."
+    },
+    {
+     "id": "ihw022",
+     "en": "while",
+     "ipa": "waɪl",
+     "ko": "반면에",
+     "cat": "의견",
+     "ex": "While I like it, I can't afford it.",
+     "exKo": "좋아하지만 살 여유가 없어요."
+    },
+    {
+     "id": "ihw023",
+     "en": "accept",
+     "ipa": "əkˈsept",
+     "ko": "받아들이다",
+     "cat": "의견",
+     "ex": "I accept your suggestion.",
+     "exKo": "당신 제안을 받아들일게요."
+    },
+    {
+     "id": "ihw024",
+     "en": "refuse",
+     "ipa": "rɪˈfjuːz",
+     "ko": "거절하다",
+     "cat": "의견",
+     "ex": "I'm afraid I have to refuse.",
+     "exKo": "죄송하지만 거절해야겠어요."
+    },
+    {
+     "id": "ihw025",
+     "en": "respect",
+     "ipa": "rɪˈspekt",
+     "ko": "존중하다",
+     "cat": "의견",
+     "ex": "I respect your opinion.",
+     "exKo": "당신 의견을 존중해요."
+    },
+    {
+     "id": "ihw026",
+     "en": "partly",
+     "ipa": "ˈpɑːrtli",
+     "ko": "부분적으로",
+     "cat": "의견",
+     "ex": "I partly agree with you.",
+     "exKo": "부분적으로 동의해요."
+    },
+    {
+     "id": "ihw027",
+     "en": "totally",
+     "ipa": "ˈtoʊtəli",
+     "ko": "완전히",
+     "cat": "의견",
+     "ex": "I totally understand that.",
+     "exKo": "완전히 이해해요."
+    },
+    {
+     "id": "ihw028",
+     "en": "doubt",
+     "ipa": "daʊt",
+     "ko": "의심",
+     "cat": "의견",
+     "ex": "I doubt that it will be enough.",
+     "exKo": "그걸로 충분할지 의심스러워요."
+    },
+    {
+     "id": "ihw029",
+     "en": "convince",
+     "ipa": "kənˈvɪns",
+     "ko": "설득하다",
+     "cat": "의견",
+     "ex": "You convinced me.",
+     "exKo": "설득됐어요."
+    },
+    {
+     "id": "ihw030",
+     "en": "reasonable",
+     "ipa": "ˈriːznəbl",
+     "ko": "합리적인",
+     "cat": "의견",
+     "ex": "That sounds reasonable.",
+     "exKo": "합리적으로 들려요."
+    },
+    {
+     "id": "ihw031",
+     "en": "solution",
+     "ipa": "səˈluːʃn",
+     "ko": "해결책",
+     "cat": "업무",
+     "ex": "We need a simple solution.",
+     "exKo": "간단한 해결책이 필요해요."
+    },
+    {
+     "id": "ihw032",
+     "en": "propose",
+     "ipa": "prəˈpoʊz",
+     "ko": "제안하다",
+     "cat": "업무",
+     "ex": "I propose a shorter meeting.",
+     "exKo": "더 짧은 회의를 제안해요."
+    },
+    {
+     "id": "ihw033",
+     "en": "improve",
+     "ipa": "ɪmˈpruːv",
+     "ko": "개선하다",
+     "cat": "업무",
+     "ex": "This will improve the service.",
+     "exKo": "이게 서비스를 개선할 거예요."
+    },
+    {
+     "id": "ihw034",
+     "en": "reduce",
+     "ipa": "rɪˈduːs",
+     "ko": "줄이다",
+     "cat": "업무",
+     "ex": "We should reduce the waiting time.",
+     "exKo": "대기 시간을 줄여야 해요."
+    },
+    {
+     "id": "ihw035",
+     "en": "increase",
+     "ipa": "ɪnˈkriːs",
+     "ko": "늘리다",
+     "cat": "업무",
+     "ex": "We can increase the number of buses.",
+     "exKo": "버스 수를 늘릴 수 있어요."
+    },
+    {
+     "id": "ihw036",
+     "en": "avoid",
+     "ipa": "əˈvɔɪd",
+     "ko": "피하다",
+     "cat": "업무",
+     "ex": "Let's avoid the busy hours.",
+     "exKo": "붐비는 시간은 피해요."
+    },
+    {
+     "id": "ihw037",
+     "en": "prevent",
+     "ipa": "prɪˈvent",
+     "ko": "막다",
+     "cat": "업무",
+     "ex": "This prevents mistakes.",
+     "exKo": "이게 실수를 막아 줘요."
+    },
+    {
+     "id": "ihw038",
+     "en": "alternative",
+     "ipa": "ɔːlˈtɜːrnətɪv",
+     "ko": "대안",
+     "cat": "업무",
+     "ex": "Is there an alternative?",
+     "exKo": "대안이 있나요?"
+    },
+    {
+     "id": "ihw039",
+     "en": "step",
+     "ipa": "step",
+     "ko": "단계",
+     "cat": "업무",
+     "ex": "First step is to check the list.",
+     "exKo": "첫 단계는 목록을 확인하는 거예요."
+    },
+    {
+     "id": "ihw040",
+     "en": "measure",
+     "ipa": "ˈmeʒər",
+     "ko": "조치",
+     "cat": "업무",
+     "ex": "We took some measures.",
+     "exKo": "우리는 몇 가지 조치를 취했어요."
+    },
+    {
+     "id": "ihw041",
+     "en": "effort",
+     "ipa": "ˈefərt",
+     "ko": "노력",
+     "cat": "업무",
+     "ex": "It requires a little effort.",
+     "exKo": "약간의 노력이 필요해요."
+    },
+    {
+     "id": "ihw042",
+     "en": "strategy",
+     "ipa": "ˈstrætədʒi",
+     "ko": "전략",
+     "cat": "업무",
+     "ex": "Our strategy is to start small.",
+     "exKo": "우리 전략은 작게 시작하는 거예요."
+    },
+    {
+     "id": "ihw043",
+     "en": "benefit",
+     "ipa": "ˈbenɪfɪt",
+     "ko": "이점",
+     "cat": "업무",
+     "ex": "It gives everyone a benefit.",
+     "exKo": "모두에게 이점을 줘요."
+    },
+    {
+     "id": "ihw044",
+     "en": "effective",
+     "ipa": "ɪˈfektɪv",
+     "ko": "효과적인",
+     "cat": "업무",
+     "ex": "That would be very effective.",
+     "exKo": "그게 아주 효과적일 거예요."
+    },
+    {
+     "id": "ihw045",
+     "en": "practical",
+     "ipa": "ˈpræktɪkl",
+     "ko": "실용적인",
+     "cat": "업무",
+     "ex": "We need a practical approach.",
+     "exKo": "실용적인 접근이 필요해요."
+    },
+    {
+     "id": "ihw046",
+     "en": "experience",
+     "ipa": "ɪkˈspɪriəns",
+     "ko": "경험",
+     "cat": "의견",
+     "ex": "I had a similar experience.",
+     "exKo": "저도 비슷한 경험이 있었어요."
+    },
+    {
+     "id": "ihw047",
+     "en": "example",
+     "ipa": "ɪɡˈzæmpl",
+     "ko": "예",
+     "cat": "의견",
+     "ex": "For example, last winter I traveled alone.",
+     "exKo": "예를 들어 지난겨울에 혼자 여행했어요."
+    },
+    {
+     "id": "ihw048",
+     "en": "once",
+     "ipa": "wʌns",
+     "ko": "한 번",
+     "cat": "시간",
+     "ex": "I once worked at a cafe.",
+     "exKo": "저는 한때 카페에서 일했어요."
+    },
+    {
+     "id": "ihw049",
+     "en": "remember",
+     "ipa": "rɪˈmembər",
+     "ko": "기억하다",
+     "cat": "의견",
+     "ex": "I remember that day clearly.",
+     "exKo": "그날이 선명하게 기억나요."
+    },
+    {
+     "id": "ihw050",
+     "en": "recently",
+     "ipa": "ˈriːsntli",
+     "ko": "최근에",
+     "cat": "시간",
+     "ex": "I recently changed my routine.",
+     "exKo": "최근에 루틴을 바꿨어요."
+    },
+    {
+     "id": "ihw051",
+     "en": "abroad",
+     "ipa": "əˈbrɔːd",
+     "ko": "해외에서",
+     "cat": "여행",
+     "ex": "I studied abroad for a year.",
+     "exKo": "저는 1년 동안 해외에서 공부했어요."
+    },
+    {
+     "id": "ihw052",
+     "en": "challenge",
+     "ipa": "ˈtʃælɪndʒ",
+     "ko": "어려움, 도전",
+     "cat": "의견",
+     "ex": "The biggest challenge was the language.",
+     "exKo": "가장 큰 어려움은 언어였어요."
+    },
+    {
+     "id": "ihw053",
+     "en": "overcome",
+     "ipa": "ˌoʊvərˈkʌm",
+     "ko": "극복하다",
+     "cat": "의견",
+     "ex": "I overcame it with small steps.",
+     "exKo": "작은 걸음으로 극복했어요."
+    },
+    {
+     "id": "ihw054",
+     "en": "learn",
+     "ipa": "lɜːrn",
+     "ko": "배우다",
+     "cat": "의견",
+     "ex": "I learned a lot from that job.",
+     "exKo": "그 일에서 많이 배웠어요."
+    },
+    {
+     "id": "ihw055",
+     "en": "realize",
+     "ipa": "ˈriːəlaɪz",
+     "ko": "깨닫다",
+     "cat": "의견",
+     "ex": "I realized I needed a break.",
+     "exKo": "휴식이 필요하다는 걸 깨달았어요."
+    },
+    {
+     "id": "ihw056",
+     "en": "familiar",
+     "ipa": "fəˈmɪliər",
+     "ko": "익숙한",
+     "cat": "의견",
+     "ex": "I'm familiar with this system.",
+     "exKo": "이 시스템에 익숙해요."
+    },
+    {
+     "id": "ihw057",
+     "en": "moment",
+     "ipa": "ˈmoʊmənt",
+     "ko": "순간",
+     "cat": "시간",
+     "ex": "The best moment was the sunset.",
+     "exKo": "가장 좋았던 순간은 노을이었어요."
+    },
+    {
+     "id": "ihw058",
+     "en": "personal",
+     "ipa": "ˈpɜːrsənl",
+     "ko": "개인적인",
+     "cat": "의견",
+     "ex": "That's my personal opinion.",
+     "exKo": "그건 제 개인적인 의견이에요."
+    },
+    {
+     "id": "ihw059",
+     "en": "used to",
+     "ipa": "ˈjuːst tuː",
+     "ko": "예전에 ~했다",
+     "cat": "시간",
+     "ex": "I used to wake up very early.",
+     "exKo": "예전엔 아주 일찍 일어났어요."
+    },
+    {
+     "id": "ihw060",
+     "en": "story",
+     "ipa": "ˈstɔːri",
+     "ko": "이야기",
+     "cat": "의견",
+     "ex": "Let me tell you a short story.",
+     "exKo": "짧은 이야기를 해 드릴게요."
+    },
+    {
+     "id": "ihw061",
+     "en": "advantage",
+     "ipa": "ədˈvæntɪdʒ",
+     "ko": "장점",
+     "cat": "의견",
+     "ex": "The biggest advantage is the location.",
+     "exKo": "가장 큰 장점은 위치예요."
+    },
+    {
+     "id": "ihw062",
+     "en": "disadvantage",
+     "ipa": "ˌdɪsədˈvæntɪdʒ",
+     "ko": "단점",
+     "cat": "의견",
+     "ex": "The disadvantage is the price.",
+     "exKo": "단점은 가격이에요."
+    },
+    {
+     "id": "ihw063",
+     "en": "drawback",
+     "ipa": "ˈdrɔːbæk",
+     "ko": "결점",
+     "cat": "의견",
+     "ex": "One drawback is the noise.",
+     "exKo": "한 가지 결점은 소음이에요."
+    },
+    {
+     "id": "ihw064",
+     "en": "strength",
+     "ipa": "streŋθ",
+     "ko": "강점",
+     "cat": "의견",
+     "ex": "Its strength is simplicity.",
+     "exKo": "그 강점은 단순함이에요."
+    },
+    {
+     "id": "ihw065",
+     "en": "weakness",
+     "ipa": "ˈwiːknəs",
+     "ko": "약점",
+     "cat": "의견",
+     "ex": "Every plan has a weakness.",
+     "exKo": "모든 계획에는 약점이 있어요."
+    },
+    {
+     "id": "ihw066",
+     "en": "positive",
+     "ipa": "ˈpɑːzətɪv",
+     "ko": "긍정적인",
+     "cat": "의견",
+     "ex": "There are many positive sides.",
+     "exKo": "긍정적인 면이 많아요."
+    },
+    {
+     "id": "ihw067",
+     "en": "negative",
+     "ipa": "ˈneɡətɪv",
+     "ko": "부정적인",
+     "cat": "의견",
+     "ex": "It has some negative effects.",
+     "exKo": "몇 가지 부정적인 영향이 있어요."
+    },
+    {
+     "id": "ihw068",
+     "en": "useful",
+     "ipa": "ˈjuːsfl",
+     "ko": "유용한",
+     "cat": "의견",
+     "ex": "It's useful for beginners.",
+     "exKo": "초보자에게 유용해요."
+    },
+    {
+     "id": "ihw069",
+     "en": "harmful",
+     "ipa": "ˈhɑːrmfl",
+     "ko": "해로운",
+     "cat": "의견",
+     "ex": "Too much noise is harmful.",
+     "exKo": "소음이 너무 많으면 해로워요."
+    },
+    {
+     "id": "ihw070",
+     "en": "costly",
+     "ipa": "ˈkɔːstli",
+     "ko": "비용이 많이 드는",
+     "cat": "쇼핑",
+     "ex": "That option is costly.",
+     "exKo": "그 선택지는 비용이 많이 들어요."
+    },
+    {
+     "id": "ihw071",
+     "en": "convenient",
+     "ipa": "kənˈviːniənt",
+     "ko": "편리한",
+     "cat": "일상",
+     "ex": "It's very convenient.",
+     "exKo": "아주 편리해요."
+    },
+    {
+     "id": "ihw072",
+     "en": "efficient",
+     "ipa": "ɪˈfɪʃnt",
+     "ko": "효율적인",
+     "cat": "업무",
+     "ex": "It's more efficient than the old way.",
+     "exKo": "예전 방식보다 효율적이에요."
+    },
+    {
+     "id": "ihw073",
+     "en": "risk",
+     "ipa": "rɪsk",
+     "ko": "위험",
+     "cat": "의견",
+     "ex": "There is a small risk.",
+     "exKo": "작은 위험이 있어요."
+    },
+    {
+     "id": "ihw074",
+     "en": "trade-off",
+     "ipa": "ˈtreɪd ɔːf",
+     "ko": "상충 관계",
+     "cat": "의견",
+     "ex": "It's a trade-off between time and money.",
+     "exKo": "시간과 돈의 상충 관계예요."
+    },
+    {
+     "id": "ihw075",
+     "en": "balance",
+     "ipa": "ˈbæləns",
+     "ko": "균형",
+     "cat": "의견",
+     "ex": "We need a good balance.",
+     "exKo": "좋은 균형이 필요해요."
+    },
+    {
+     "id": "ihw076",
+     "en": "future",
+     "ipa": "ˈfjuːtʃər",
+     "ko": "미래",
+     "cat": "시간",
+     "ex": "I'm hopeful about the future.",
+     "exKo": "미래가 기대돼요."
+    },
+    {
+     "id": "ihw077",
+     "en": "expect",
+     "ipa": "ɪkˈspekt",
+     "ko": "예상하다",
+     "cat": "의견",
+     "ex": "I expect it to be busy.",
+     "exKo": "붐빌 거라고 예상해요."
+    },
+    {
+     "id": "ihw078",
+     "en": "predict",
+     "ipa": "prɪˈdɪkt",
+     "ko": "예측하다",
+     "cat": "의견",
+     "ex": "It's hard to predict.",
+     "exKo": "예측하기 어려워요."
+    },
+    {
+     "id": "ihw079",
+     "en": "likely",
+     "ipa": "ˈlaɪkli",
+     "ko": "~할 것 같은",
+     "cat": "의견",
+     "ex": "It's likely to rain tomorrow.",
+     "exKo": "내일 비가 올 것 같아요."
+    },
+    {
+     "id": "ihw080",
+     "en": "probably",
+     "ipa": "ˈprɑːbəbli",
+     "ko": "아마",
+     "cat": "의견",
+     "ex": "It will probably take an hour.",
+     "exKo": "아마 한 시간 걸릴 거예요."
+    },
+    {
+     "id": "ihw081",
+     "en": "goal",
+     "ipa": "ɡoʊl",
+     "ko": "목표",
+     "cat": "업무",
+     "ex": "My goal is to speak naturally.",
+     "exKo": "제 목표는 자연스럽게 말하는 거예요."
+    },
+    {
+     "id": "ihw082",
+     "en": "achieve",
+     "ipa": "əˈtʃiːv",
+     "ko": "달성하다",
+     "cat": "업무",
+     "ex": "I can achieve it step by step.",
+     "exKo": "한 걸음씩 달성할 수 있어요."
+    },
+    {
+     "id": "ihw083",
+     "en": "prepare",
+     "ipa": "prɪˈper",
+     "ko": "준비하다",
+     "cat": "업무",
+     "ex": "We need to prepare early.",
+     "exKo": "일찍 준비해야 해요."
+    },
+    {
+     "id": "ihw084",
+     "en": "opportunity",
+     "ipa": "ˌɑːpərˈtuːnəti",
+     "ko": "기회",
+     "cat": "업무",
+     "ex": "This is a good opportunity.",
+     "exKo": "좋은 기회예요."
+    },
+    {
+     "id": "ihw085",
+     "en": "eventually",
+     "ipa": "ɪˈventʃuəli",
+     "ko": "결국",
+     "cat": "시간",
+     "ex": "It will eventually get easier.",
+     "exKo": "결국엔 쉬워질 거예요."
+    },
+    {
+     "id": "ihw086",
+     "en": "within",
+     "ipa": "wɪˈðɪn",
+     "ko": "~안에",
+     "cat": "시간",
+     "ex": "I'll finish within a week.",
+     "exKo": "일주일 안에 끝낼게요."
+    },
+    {
+     "id": "ihw087",
+     "en": "deadline",
+     "ipa": "ˈdedlaɪn",
+     "ko": "마감",
+     "cat": "업무",
+     "ex": "The deadline is Friday.",
+     "exKo": "마감은 금요일이에요."
+    },
+    {
+     "id": "ihw088",
+     "en": "continue",
+     "ipa": "kənˈtɪnjuː",
+     "ko": "계속하다",
+     "cat": "업무",
+     "ex": "Let's continue next week.",
+     "exKo": "다음 주에 계속해요."
+    },
+    {
+     "id": "ihw089",
+     "en": "timeline",
+     "ipa": "ˈtaɪmlaɪn",
+     "ko": "일정 계획",
+     "cat": "업무",
+     "ex": "The timeline is too tight.",
+     "exKo": "일정이 너무 빠듯해요."
+    },
+    {
+     "id": "ihw090",
+     "en": "hope",
+     "ipa": "hoʊp",
+     "ko": "바라다",
+     "cat": "감정",
+     "ex": "I hope it goes well.",
+     "exKo": "잘 되길 바라요."
+    },
+    {
+     "id": "ihw091",
+     "en": "important",
+     "ipa": "ɪmˈpɔːrtnt",
+     "ko": "중요한",
+     "cat": "의견",
+     "ex": "This is an important point.",
+     "exKo": "이건 중요한 점이에요."
+    },
+    {
+     "id": "ihw092",
+     "en": "necessary",
+     "ipa": "ˈnesəseri",
+     "ko": "필요한",
+     "cat": "의견",
+     "ex": "It's necessary for safety.",
+     "exKo": "안전을 위해 필요해요."
+    },
+    {
+     "id": "ihw093",
+     "en": "definitely",
+     "ipa": "ˈdefɪnətli",
+     "ko": "분명히",
+     "cat": "의견",
+     "ex": "It definitely helps.",
+     "exKo": "분명히 도움이 돼요."
+    },
+    {
+     "id": "ihw094",
+     "en": "absolutely",
+     "ipa": "ˈæbsəluːtli",
+     "ko": "절대적으로",
+     "cat": "의견",
+     "ex": "That's absolutely right.",
+     "exKo": "완전히 맞아요."
+    },
+    {
+     "id": "ihw095",
+     "en": "indeed",
+     "ipa": "ɪnˈdiːd",
+     "ko": "실로",
+     "cat": "의견",
+     "ex": "It is indeed a big change.",
+     "exKo": "정말 큰 변화예요."
+    },
+    {
+     "id": "ihw096",
+     "en": "crucial",
+     "ipa": "ˈkruːʃl",
+     "ko": "결정적인",
+     "cat": "의견",
+     "ex": "Clear rules are crucial.",
+     "exKo": "명확한 규칙이 결정적이에요."
+    },
+    {
+     "id": "ihw097",
+     "en": "clear",
+     "ipa": "klɪr",
+     "ko": "분명한",
+     "cat": "의견",
+     "ex": "Let me be clear about that.",
+     "exKo": "그 점은 분명히 할게요."
+    },
+    {
+     "id": "ihw098",
+     "en": "obvious",
+     "ipa": "ˈɑːbviəs",
+     "ko": "명백한",
+     "cat": "의견",
+     "ex": "The answer is obvious.",
+     "exKo": "답은 명백해요."
+    },
+    {
+     "id": "ihw099",
+     "en": "really",
+     "ipa": "ˈriːəli",
+     "ko": "정말",
+     "cat": "의견",
+     "ex": "I really mean it.",
+     "exKo": "진심이에요."
+    },
+    {
+     "id": "ihw100",
+     "en": "strongly",
+     "ipa": "ˈstrɔːŋli",
+     "ko": "강하게",
+     "cat": "의견",
+     "ex": "I strongly recommend it.",
+     "exKo": "강력히 추천해요."
+    },
+    {
+     "id": "ihw101",
+     "en": "urge",
+     "ipa": "ɜːrdʒ",
+     "ko": "촉구하다",
+     "cat": "의견",
+     "ex": "I urge you to try once.",
+     "exKo": "한 번 해 보시길 권해요."
+    },
+    {
+     "id": "ihw102",
+     "en": "persuade",
+     "ipa": "pərˈsweɪd",
+     "ko": "설득하다",
+     "cat": "의견",
+     "ex": "He persuaded me to join.",
+     "exKo": "그가 저를 설득해서 참여했어요."
+    },
+    {
+     "id": "ihw103",
+     "en": "deserve",
+     "ipa": "dɪˈzɜːrv",
+     "ko": "~할 자격이 있다",
+     "cat": "의견",
+     "ex": "You deserve a break.",
+     "exKo": "당신은 쉴 자격이 있어요."
+    },
+    {
+     "id": "ihw104",
+     "en": "valuable",
+     "ipa": "ˈvæljuəbl",
+     "ko": "가치 있는",
+     "cat": "의견",
+     "ex": "It was a valuable lesson.",
+     "exKo": "값진 교훈이었어요."
+    },
+    {
+     "id": "ihw105",
+     "en": "ensure",
+     "ipa": "ɪnˈʃʊr",
+     "ko": "보장하다",
+     "cat": "업무",
+     "ex": "We must ensure the quality.",
+     "exKo": "품질을 보장해야 해요."
+    },
+    {
+     "id": "ihw106",
+     "en": "conclusion",
+     "ipa": "kənˈkluːʒn",
+     "ko": "결론",
+     "cat": "의견",
+     "ex": "In conclusion, I support the plan.",
+     "exKo": "결론적으로 저는 그 계획을 지지해요."
+    },
+    {
+     "id": "ihw107",
+     "en": "summary",
+     "ipa": "ˈsʌməri",
+     "ko": "요약",
+     "cat": "의견",
+     "ex": "Here is a short summary.",
+     "exKo": "짧게 요약해 드릴게요."
+    },
+    {
+     "id": "ihw108",
+     "en": "finally",
+     "ipa": "ˈfaɪnəli",
+     "ko": "마지막으로",
+     "cat": "의견",
+     "ex": "Finally, thank you for listening.",
+     "exKo": "마지막으로 들어 주셔서 감사해요."
+    },
+    {
+     "id": "ihw109",
+     "en": "overall",
+     "ipa": "ˌoʊvərˈɔːl",
+     "ko": "전반적으로",
+     "cat": "의견",
+     "ex": "Overall, it was a good choice.",
+     "exKo": "전반적으로 좋은 선택이었어요."
+    },
+    {
+     "id": "ihw110",
+     "en": "basically",
+     "ipa": "ˈbeɪsɪkli",
+     "ko": "기본적으로",
+     "cat": "의견",
+     "ex": "Basically, we agree on the goal.",
+     "exKo": "기본적으로 목표에는 동의해요."
+    },
+    {
+     "id": "ihw111",
+     "en": "wrap up",
+     "ipa": "ræp ʌp",
+     "ko": "마무리하다",
+     "cat": "업무",
+     "ex": "Let's wrap up in five minutes.",
+     "exKo": "5분 안에 마무리해요."
+    },
+    {
+     "id": "ihw112",
+     "en": "mention",
+     "ipa": "ˈmenʃn",
+     "ko": "언급하다",
+     "cat": "의견",
+     "ex": "I should mention one more thing.",
+     "exKo": "한 가지 더 언급할게요."
+    },
+    {
+     "id": "ihw113",
+     "en": "remain",
+     "ipa": "rɪˈmeɪn",
+     "ko": "남다",
+     "cat": "의견",
+     "ex": "One question remains.",
+     "exKo": "질문이 하나 남아 있어요."
+    },
+    {
+     "id": "ihw114",
+     "en": "focus",
+     "ipa": "ˈfoʊkəs",
+     "ko": "집중하다",
+     "cat": "업무",
+     "ex": "Let's focus on the main point.",
+     "exKo": "핵심에 집중해요."
+    },
+    {
+     "id": "ihw115",
+     "en": "summarize",
+     "ipa": "ˈsʌməraɪz",
+     "ko": "요약하다",
+     "cat": "의견",
+     "ex": "Let me summarize the key points.",
+     "exKo": "핵심을 요약할게요."
+    },
+    {
+     "id": "ihw116",
+     "en": "conclude",
+     "ipa": "kənˈkluːd",
+     "ko": "끝맺다",
+     "cat": "의견",
+     "ex": "I'd like to conclude here.",
+     "exKo": "여기서 마무리하고 싶어요."
+    },
+    {
+     "id": "ihw117",
+     "en": "grateful",
+     "ipa": "ˈɡreɪtfl",
+     "ko": "감사하는",
+     "cat": "감정",
+     "ex": "I'm grateful for your time.",
+     "exKo": "시간 내 주셔서 감사해요."
+    },
+    {
+     "id": "ihw118",
+     "en": "key point",
+     "ipa": "kiː pɔɪnt",
+     "ko": "핵심 요점",
+     "cat": "의견",
+     "ex": "The key point is consistency.",
+     "exKo": "핵심 요점은 꾸준함이에요."
+    },
+    {
+     "id": "ihw119",
+     "en": "takeaway",
+     "ipa": "ˈteɪkəweɪ",
+     "ko": "핵심 정리",
+     "cat": "의견",
+     "ex": "My main takeaway is simple.",
+     "exKo": "제 핵심 정리는 간단해요."
+    },
+    {
+     "id": "ihw120",
+     "en": "next step",
+     "ipa": "nekst step",
+     "ko": "다음 단계",
+     "cat": "업무",
+     "ex": "Let's talk about the next step.",
+     "exKo": "다음 단계를 이야기해요."
+    }
+   ],
+   "grammar": [
+    {
+     "id": "ihg01",
+     "key": "In my opinion, ~",
+     "title": "의견 제시 시작",
+     "tag": "In my opinion, working from home is better.",
+     "sum": "의견을 말할 때 가장 안전하게 시작하는 표현입니다. Part 5 답변 첫 문장으로 쓰기 좋습니다.",
+     "ex": [
+      {
+       "en": "In my opinion, working from home is better.",
+       "chunk": "In my o-pin-ion, / work-ing from home / is bet-ter.",
+       "ko": "제 생각에는 재택근무가 더 나아요."
+      },
+      {
+       "en": "In my opinion, the price is reasonable.",
+       "chunk": "In my o-pin-ion, / the price / is rea-son-a-ble.",
+       "ko": "제 생각에는 가격이 합리적이에요."
+      }
+     ]
+    },
+    {
+     "id": "ihg02",
+     "key": "I think ~ because ~",
+     "title": "의견 + 이유",
+     "tag": "I think we should start early because the traffic is bad.",
+     "sum": "의견과 이유를 한 문장에 담는 틀입니다. 시험에서는 항상 이유를 붙이는 습관이 점수를 올립니다.",
+     "ex": [
+      {
+       "en": "I think we should start early because the traffic is bad.",
+       "chunk": "I think / we should start ear-ly / be-cause the traf-fic / is bad.",
+       "ko": "교통이 나빠서 일찍 시작해야 한다고 생각해요."
+      },
+      {
+       "en": "I think it's a good idea because it saves time.",
+       "chunk": "I think / it's a good i-dea / be-cause it saves time.",
+       "ko": "시간을 아껴 주니까 좋은 생각이에요."
+      }
+     ]
+    },
+    {
+     "id": "ihg03",
+     "key": "I agree with ~, but ~",
+     "title": "부분 동의",
+     "tag": "I agree with the goal, but the plan is too expensive.",
+     "sum": "먼저 동의하고 다른 의견을 덧붙이는 가장 자연스러운 방법입니다.",
+     "ex": [
+      {
+       "en": "I agree with the goal, but the plan is too expensive.",
+       "chunk": "I a-gree with the goal, / but the plan / is too ex-pen-sive.",
+       "ko": "목표에는 동의하지만 계획은 너무 비싸요."
+      },
+      {
+       "en": "I agree with you, but we need more time.",
+       "chunk": "I a-gree with you, / but we need / more time.",
+       "ko": "동의하지만 시간이 더 필요해요."
+      }
+     ]
+    },
+    {
+     "id": "ihg04",
+     "key": "I see your point, however ~",
+     "title": "반대 의견 말하기",
+     "tag": "I see your point, however the cost is too high.",
+     "sum": "상대를 인정한 뒤 however로 반대를 이어 갑니다. 토론에서 가장 부드러운 반대 방식입니다.",
+     "ex": [
+      {
+       "en": "I see your point, however the cost is too high.",
+       "chunk": "I see your point, / how-ev-er / the cost is too high.",
+       "ko": "무슨 말씀인지 알겠지만 비용이 너무 높아요."
+      },
+      {
+       "en": "I see your point, however there is a risk.",
+       "chunk": "I see your point, / how-ev-er / there is a risk.",
+       "ko": "이해하지만 위험이 있어요."
+      }
+     ]
+    },
+    {
+     "id": "ihg05",
+     "key": "One solution is to ~",
+     "title": "해결책 제시",
+     "tag": "One solution is to open earlier.",
+     "sum": "문제 해결을 묻는 질문에 답할 때 쓰는 틀입니다. 두세 가지를 이어 말하면 IH 답변이 됩니다.",
+     "ex": [
+      {
+       "en": "One solution is to open earlier.",
+       "chunk": "One so-lu-tion / is to / o-pen ear-li-er.",
+       "ko": "한 가지 해결책은 더 일찍 여는 거예요."
+      },
+      {
+       "en": "One solution is to add more buses.",
+       "chunk": "One so-lu-tion / is to add / more bus-es.",
+       "ko": "한 가지 해결책은 버스를 더 늘리는 거예요."
+      }
+     ]
+    },
+    {
+     "id": "ihg06",
+     "key": "We should ~ in order to ~",
+     "title": "목적과 함께 제안",
+     "tag": "We should plan ahead in order to save time.",
+     "sum": "제안과 목적을 함께 말합니다. in order to 뒤에는 동사원형이 옵니다.",
+     "ex": [
+      {
+       "en": "We should plan ahead in order to save time.",
+       "chunk": "We should plan a-head / in or-der to / save time.",
+       "ko": "시간을 아끼려면 미리 계획해야 해요."
+      },
+      {
+       "en": "We should check the list in order to avoid mistakes.",
+       "chunk": "We should check the list / in or-der to / a-void mis-takes.",
+       "ko": "실수를 피하려면 목록을 확인해야 해요."
+      }
+     ]
+    },
+    {
+     "id": "ihg07",
+     "key": "I remember when ~",
+     "title": "경험 이야기 시작",
+     "tag": "I remember when I first moved here.",
+     "sum": "과거 경험을 구체적으로 꺼낼 때 쓰는 틀입니다. 장면을 하나 떠올리듯 말하면 좋습니다.",
+     "ex": [
+      {
+       "en": "I remember when I first moved here.",
+       "chunk": "I re-mem-ber when / I first / moved here.",
+       "ko": "처음 이사 왔을 때가 기억나요."
+      },
+      {
+       "en": "I remember when we missed the last train.",
+       "chunk": "I re-mem-ber when / we missed / the last train.",
+       "ko": "막차를 놓쳤을 때가 기억나요."
+      }
+     ]
+    },
+    {
+     "id": "ihg08",
+     "key": "For example, ~",
+     "title": "사례 붙이기",
+     "tag": "For example, I studied abroad for a year.",
+     "sum": "주장을 구체적인 예로 받쳐 줍니다. 답변이 길어지고 설득력이 생깁니다.",
+     "ex": [
+      {
+       "en": "For example, I studied abroad for a year.",
+       "chunk": "For ex-am-ple, / I stud-ied a-broad / for a year.",
+       "ko": "예를 들어 저는 1년 동안 해외에서 공부했어요."
+      },
+      {
+       "en": "For example, my friend changed jobs last year.",
+       "chunk": "For ex-am-ple, / my friend changed jobs / last year.",
+       "ko": "예를 들어 제 친구는 작년에 이직했어요."
+      }
+     ]
+    },
+    {
+     "id": "ihg09",
+     "key": "The biggest advantage is ~",
+     "title": "장점 말하기",
+     "tag": "The biggest advantage is the location.",
+     "sum": "장단점을 묻는 질문에서 첫 번째 장점을 분명히 말할 때 씁니다.",
+     "ex": [
+      {
+       "en": "The biggest advantage is the location.",
+       "chunk": "The big-gest / ad-van-tage / is the lo-ca-tion.",
+       "ko": "가장 큰 장점은 위치예요."
+      },
+      {
+       "en": "The biggest advantage is that it's free.",
+       "chunk": "The big-gest ad-van-tage / is that / it's free.",
+       "ko": "가장 큰 장점은 무료라는 거예요."
+      }
+     ]
+    },
+    {
+     "id": "ihg10",
+     "key": "On the other hand, ~",
+     "title": "반대편 장단점",
+     "tag": "On the other hand, it takes more time.",
+     "sum": "장점을 말한 뒤 단점으로 넘어갈 때 씁니다. 답변에 균형이 생깁니다.",
+     "ex": [
+      {
+       "en": "On the other hand, it takes more time.",
+       "chunk": "On the oth-er hand, / it takes / more time.",
+       "ko": "반면에 시간이 더 걸려요."
+      },
+      {
+       "en": "On the other hand, the quality is lower.",
+       "chunk": "On the oth-er hand, / the qual-i-ty / is low-er.",
+       "ko": "반면에 품질은 낮아요."
+      }
+     ]
+    },
+    {
+     "id": "ihg11",
+     "key": "I'm planning to ~",
+     "title": "앞으로의 계획",
+     "tag": "I'm planning to take the test in March.",
+     "sum": "가까운 미래의 계획을 말합니다. 시험 답변에서 '앞으로 ~할 것'을 말할 때 유용합니다.",
+     "ex": [
+      {
+       "en": "I'm planning to take the test in March.",
+       "chunk": "I'm plan-ning to / take the test / in March.",
+       "ko": "3월에 시험을 볼 계획이에요."
+      },
+      {
+       "en": "I'm planning to practice every morning.",
+       "chunk": "I'm plan-ning to / prac-tice / ev-ery morn-ing.",
+       "ko": "매일 아침 연습할 계획이에요."
+      }
+     ]
+    },
+    {
+     "id": "ihg12",
+     "key": "It's likely that ~",
+     "title": "전망 말하기",
+     "tag": "It's likely that prices will go up.",
+     "sum": "'~할 것 같다'는 전망을 조심스럽게 말할 때 씁니다.",
+     "ex": [
+      {
+       "en": "It's likely that prices will go up.",
+       "chunk": "It's like-ly / that prices / will go up.",
+       "ko": "가격이 오를 것 같아요."
+      },
+      {
+       "en": "It's likely that we'll finish by Friday.",
+       "chunk": "It's like-ly / that we'll fin-ish / by Fri-day.",
+       "ko": "금요일까지 끝날 것 같아요."
+      }
+     ]
+    },
+    {
+     "id": "ihg13",
+     "key": "What's important is ~",
+     "title": "핵심 강조",
+     "tag": "What's important is to keep practicing.",
+     "sum": "핵심을 강조하며 말을 정리할 때 씁니다. 무엇이 중요한지 분명히 전달됩니다.",
+     "ex": [
+      {
+       "en": "What's important is to keep practicing.",
+       "chunk": "What's im-por-tant / is to keep / prac-tic-ing.",
+       "ko": "중요한 건 계속 연습하는 거예요."
+      },
+      {
+       "en": "What's important is clear communication.",
+       "chunk": "What's im-por-tant / is clear / com-mu-ni-ca-tion.",
+       "ko": "중요한 건 명확한 의사소통이에요."
+      }
+     ]
+    },
+    {
+     "id": "ihg14",
+     "key": "I strongly believe that ~",
+     "title": "강한 주장",
+     "tag": "I strongly believe that small habits work.",
+     "sum": "의견을 강하게 밀어붙일 때 씁니다. believe that 뒤에 완전한 문장이 옵니다.",
+     "ex": [
+      {
+       "en": "I strongly believe that small habits work.",
+       "chunk": "I strong-ly be-lieve / that small hab-its / work.",
+       "ko": "작은 습관이 효과가 있다고 굳게 믿어요."
+      },
+      {
+       "en": "I strongly believe that everyone can learn.",
+       "chunk": "I strong-ly be-lieve / that ev-ery-one / can learn.",
+       "ko": "누구나 배울 수 있다고 믿어요."
+      }
+     ]
+    },
+    {
+     "id": "ihg15",
+     "key": "To sum up, ~",
+     "title": "답변 정리",
+     "tag": "To sum up, it's a good plan with a small risk.",
+     "sum": "말한 내용을 한 문장으로 묶을 때 씁니다. 마무리 문장이 있으면 답변이 완성됩니다.",
+     "ex": [
+      {
+       "en": "To sum up, it's a good plan with a small risk.",
+       "chunk": "To sum up, / it's a good plan / with a small risk.",
+       "ko": "정리하면, 작은 위험이 있는 좋은 계획이에요."
+      },
+      {
+       "en": "To sum up, we need more time and people.",
+       "chunk": "To sum up, / we need more time / and peo-ple.",
+       "ko": "정리하면 시간과 사람이 더 필요해요."
+      }
+     ]
+    },
+    {
+     "id": "ihg16",
+     "key": "In short, ~",
+     "title": "짧게 마무리",
+     "tag": "In short, I agree with the idea.",
+     "sum": "길게 말한 내용을 짧게 줄일 때 씁니다. In short, + 결론 형태로 기억하세요.",
+     "ex": [
+      {
+       "en": "In short, I agree with the idea.",
+       "chunk": "In short, / I a-gree / with the i-dea.",
+       "ko": "짧게 말하면, 저는 그 생각에 동의해요."
+      },
+      {
+       "en": "In short, the answer is yes.",
+       "chunk": "In short, / the an-swer / is yes.",
+       "ko": "짧게 말해 답은 '네'예요."
+      }
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "ih-ihg01-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg01"
+     },
+     "prompt": "___ my opinion, the plan is good.",
+     "ipa": "",
+     "options": [
+      "In",
+      "On",
+      "At",
+      "For"
+     ],
+     "answer": 0,
+     "exp": "In my opinion이 굳어진 표현입니다.",
+     "day": 1
+    },
+    {
+     "id": "ih-ihg01-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg01"
+     },
+     "prompt": "(의견을 처음 꺼낼 때) 가장 자연스러운 시작은?",
+     "ipa": "",
+     "options": [
+      "In my opinion, we should start earlier.",
+      "My opinion is start earlier we should.",
+      "On my opinion, start earlier.",
+      "In my think, we start earlier."
+     ],
+     "answer": 0,
+     "exp": "In my opinion, + 문장이 표준입니다.",
+     "day": 1
+    },
+    {
+     "id": "ih-ihg02-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg02"
+     },
+     "prompt": "I think it's a good idea ___ it saves time.",
+     "ipa": "",
+     "options": [
+      "because",
+      "so",
+      "why",
+      "although"
+     ],
+     "answer": 0,
+     "exp": "이유를 붙일 때는 because를 씁니다.",
+     "day": 1
+    },
+    {
+     "id": "ih-ihg02-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg02"
+     },
+     "prompt": "(일찍 시작하자고 의견과 이유를 함께 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I think we should start early because it gets crowded.",
+      "I think start early is because crowded.",
+      "Because crowded, I think we start early should.",
+      "I think we start early so that crowded."
+     ],
+     "answer": 0,
+     "exp": "I think + 문장 + because + 이유 순서입니다.",
+     "day": 1
+    },
+    {
+     "id": "ih-ihg03-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg03"
+     },
+     "prompt": "I agree ___ the goal, but the plan is costly.",
+     "ipa": "",
+     "options": [
+      "with",
+      "to",
+      "on",
+      "for"
+     ],
+     "answer": 0,
+     "exp": "agree with + 의견/사람.",
+     "day": 2
+    },
+    {
+     "id": "ih-ihg03-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg03"
+     },
+     "prompt": "(목표는 좋지만 비용이 걱정될 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I agree with the goal, but the cost worries me.",
+      "I agree the goal, but cost worry me.",
+      "I'm agree with goal, but worrying cost.",
+      "I agree with goal, and but cost worry."
+     ],
+     "answer": 0,
+     "exp": "I agree with + but + 반대 이유 구조입니다.",
+     "day": 2
+    },
+    {
+     "id": "ih-ihg04-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg04"
+     },
+     "prompt": "I see your point, ___ the cost is too high.",
+     "ipa": "",
+     "options": [
+      "however",
+      "because",
+      "so that",
+      "therefore to"
+     ],
+     "answer": 0,
+     "exp": "반대를 이어 갈 때 however를 씁니다.",
+     "day": 2
+    },
+    {
+     "id": "ih-ihg04-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg04"
+     },
+     "prompt": "(상대 의견을 인정한 뒤 반대할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I see your point, however there is a risk.",
+      "I see your point, however is there a risk.",
+      "I see your point, but however risk there is.",
+      "I see your point, and however because risk."
+     ],
+     "answer": 0,
+     "exp": "however 뒤에는 완전한 문장이 옵니다.",
+     "day": 2
+    },
+    {
+     "id": "ih-ihg05-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg05"
+     },
+     "prompt": "One solution is ___ open earlier.",
+     "ipa": "",
+     "options": [
+      "to",
+      "for",
+      "that",
+      "-"
+     ],
+     "answer": 0,
+     "exp": "is to + 동사원형.",
+     "day": 3
+    },
+    {
+     "id": "ih-ihg05-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg05"
+     },
+     "prompt": "(버스를 늘리자는 해결책을 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "One solution is to add more buses.",
+      "One solution is add more buses.",
+      "One solution to add buses is.",
+      "One solution is adding more bus to."
+     ],
+     "answer": 0,
+     "exp": "One solution is to + 동사원형.",
+     "day": 3
+    },
+    {
+     "id": "ih-ihg06-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg06"
+     },
+     "prompt": "We should plan ahead ___ save time.",
+     "ipa": "",
+     "options": [
+      "in order to",
+      "in order",
+      "for to",
+      "so to"
+     ],
+     "answer": 0,
+     "exp": "in order to + 동사원형.",
+     "day": 3
+    },
+    {
+     "id": "ih-ihg06-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg06"
+     },
+     "prompt": "(실수를 피하려고 목록을 확인하자고 할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "We should check the list in order to avoid mistakes.",
+      "We should check list in order avoid mistakes.",
+      "We should checking list in order to avoid mistakes.",
+      "We should check list for in order avoid."
+     ],
+     "answer": 0,
+     "exp": "in order to + 동사원형이 정확합니다.",
+     "day": 3
+    },
+    {
+     "id": "ih-ihg07-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg07"
+     },
+     "prompt": "I remember ___ I first moved here.",
+     "ipa": "",
+     "options": [
+      "when",
+      "what",
+      "which",
+      "who"
+     ],
+     "answer": 0,
+     "exp": "때를 나타낼 때는 when을 씁니다.",
+     "day": 4
+    },
+    {
+     "id": "ih-ihg07-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg07"
+     },
+     "prompt": "(과거 경험을 꺼낼 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I remember when I worked at a cafe.",
+      "I remember when I work at a cafe yesterday.",
+      "I remember that when worked cafe.",
+      "I'm remember when I working cafe."
+     ],
+     "answer": 0,
+     "exp": "I remember when + 과거 문장.",
+     "day": 4
+    },
+    {
+     "id": "ih-ihg08-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg08"
+     },
+     "prompt": "___, I studied abroad for a year.",
+     "ipa": "",
+     "options": [
+      "For example",
+      "For examples",
+      "As example",
+      "In example"
+     ],
+     "answer": 0,
+     "exp": "For example이 굳어진 표현입니다.",
+     "day": 4
+    },
+    {
+     "id": "ih-ihg08-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg08"
+     },
+     "prompt": "(주장 뒤에 구체적인 예를 붙일 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "For example, my sister works from home.",
+      "For example, my sister work from home yesterday.",
+      "Example for, my sister is work home.",
+      "For the example, my sister working home."
+     ],
+     "answer": 0,
+     "exp": "For example, + 완전한 문장.",
+     "day": 4
+    },
+    {
+     "id": "ih-ihg09-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg09"
+     },
+     "prompt": "The biggest advantage ___ the location.",
+     "ipa": "",
+     "options": [
+      "is",
+      "are",
+      "be",
+      "has"
+     ],
+     "answer": 0,
+     "exp": "The biggest advantage is + 명사/that절.",
+     "day": 5
+    },
+    {
+     "id": "ih-ihg09-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg09"
+     },
+     "prompt": "(무료라는 점이 가장 큰 장점이라고 할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "The biggest advantage is that it's free.",
+      "The biggest advantage is free that it.",
+      "Biggest advantage that is free.",
+      "The biggest advantage is being free is."
+     ],
+     "answer": 0,
+     "exp": "is that + 문장 형태입니다.",
+     "day": 5
+    },
+    {
+     "id": "ih-ihg10-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg10"
+     },
+     "prompt": "___, it takes more time.",
+     "ipa": "",
+     "options": [
+      "On the other hand",
+      "In the other hand",
+      "On other hands",
+      "At the other hand"
+     ],
+     "answer": 0,
+     "exp": "On the other hand가 정확한 표현입니다.",
+     "day": 5
+    },
+    {
+     "id": "ih-ihg10-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg10"
+     },
+     "prompt": "(장점을 말한 뒤 단점으로 넘어갈 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "On the other hand, the quality is lower.",
+      "On the other hand, the quality lower is.",
+      "In the other hand, quality lower.",
+      "On other hand the quality is lower because."
+     ],
+     "answer": 0,
+     "exp": "On the other hand, + 문장.",
+     "day": 5
+    },
+    {
+     "id": "ih-ihg11-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg11"
+     },
+     "prompt": "I'm planning ___ practice every morning.",
+     "ipa": "",
+     "options": [
+      "to",
+      "for",
+      "of",
+      "that"
+     ],
+     "answer": 0,
+     "exp": "plan은 to부정사를 받습니다.",
+     "day": 6
+    },
+    {
+     "id": "ih-ihg11-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg11"
+     },
+     "prompt": "(3월에 시험 볼 계획이라고 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I'm planning to take the test in March.",
+      "I'm planning take test in March.",
+      "I'm plan to taking test March.",
+      "I planing to take the test on March."
+     ],
+     "answer": 0,
+     "exp": "in March(3월에)와 to부정사 형태를 함께 기억하세요.",
+     "day": 6
+    },
+    {
+     "id": "ih-ihg12-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg12"
+     },
+     "prompt": "It's ___ that prices will go up.",
+     "ipa": "",
+     "options": [
+      "likely",
+      "like",
+      "probably",
+      "possible to"
+     ],
+     "answer": 0,
+     "exp": "It's likely that + 문장.",
+     "day": 6
+    },
+    {
+     "id": "ih-ihg12-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg12"
+     },
+     "prompt": "(금요일까지 끝날 것 같다고 전망할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "It's likely that we'll finish by Friday.",
+      "It's likely we finish by Friday will.",
+      "It likely that we finishing Friday.",
+      "It's like that we'll finish by Friday."
+     ],
+     "answer": 0,
+     "exp": "likely와 like를 구분하세요.",
+     "day": 6
+    },
+    {
+     "id": "ih-ihg13-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg13"
+     },
+     "prompt": "___ important is to keep practicing.",
+     "ipa": "",
+     "options": [
+      "What's",
+      "That's",
+      "It's",
+      "Which"
+     ],
+     "answer": 0,
+     "exp": "What's important is ~ 형태입니다.",
+     "day": 7
+    },
+    {
+     "id": "ih-ihg13-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg13"
+     },
+     "prompt": "(핵심이 꾸준함이라고 강조할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "What's important is consistency.",
+      "What important is consistency.",
+      "That's important consistency is.",
+      "What's important consistency."
+     ],
+     "answer": 0,
+     "exp": "What's important is + 명사.",
+     "day": 7
+    },
+    {
+     "id": "ih-ihg14-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg14"
+     },
+     "prompt": "I strongly believe ___ small habits work.",
+     "ipa": "",
+     "options": [
+      "that",
+      "what",
+      "which",
+      "so"
+     ],
+     "answer": 0,
+     "exp": "believe that + 문장.",
+     "day": 7
+    },
+    {
+     "id": "ih-ihg14-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg14"
+     },
+     "prompt": "(누구나 배울 수 있다고 강하게 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "I strongly believe that everyone can learn.",
+      "I strongly believe everyone can learn is.",
+      "I believe strongly that everyone learning can.",
+      "I'm strongly believe that everyone can learn."
+     ],
+     "answer": 0,
+     "exp": "believe는 진행형으로 쓰지 않습니다.",
+     "day": 7
+    },
+    {
+     "id": "ih-ihg15-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg15"
+     },
+     "prompt": "___, it's a good plan.",
+     "ipa": "",
+     "options": [
+      "To sum up",
+      "To summary",
+      "For sum up",
+      "In summing"
+     ],
+     "answer": 0,
+     "exp": "To sum up이 굳어진 표현입니다.",
+     "day": 8
+    },
+    {
+     "id": "ih-ihg15-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg15"
+     },
+     "prompt": "(답변을 한 문장으로 정리할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "To sum up, we need more time and people.",
+      "To sum up, we needing more time and people.",
+      "Sum up to, more time people need.",
+      "To sum, up we need more time people."
+     ],
+     "answer": 0,
+     "exp": "To sum up, + 문장.",
+     "day": 8
+    },
+    {
+     "id": "ih-ihg16-q1",
+     "kind": "bunpo",
+     "sub": "빈칸에 알맞은 말을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg16"
+     },
+     "prompt": "___, I agree with the idea.",
+     "ipa": "",
+     "options": [
+      "In short",
+      "In shortly",
+      "On short",
+      "For short"
+     ],
+     "answer": 0,
+     "exp": "In short = 짧게 말하면.",
+     "day": 8
+    },
+    {
+     "id": "ih-ihg16-q2",
+     "kind": "bunsho",
+     "sub": "상황에 맞는 표현을 고르세요",
+     "target": {
+      "t": "g",
+      "id": "ihg16"
+     },
+     "prompt": "(결론이 '네'라고 짧게 말할 때) 고르세요.",
+     "ipa": "",
+     "options": [
+      "In short, the answer is yes.",
+      "In short, the answer yes is.",
+      "Shorts, answer is yes.",
+      "In short that answer yes."
+     ],
+     "answer": 0,
+     "exp": "In short, + 완전한 문장.",
+     "day": 8
+    }
+   ]
+  }
+ }
+}

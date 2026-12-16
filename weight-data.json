@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "updatedAt": "",
+  "seedDisabled": true,
+  "note": "공개 저장소에는 체중·인바디 기록과 신체 프로필을 두지 않습니다. 개인 기록은 비공개 저장소(task-private-data)의 kacchan/weight-data.json 에만 있고, 앱에서 비공개 데이터를 연결하면 그 파일을 읽습니다. profile: 키·시작/목표 체중·BMR·허리둘레. entries: 날짜별 체중·체지방률·골격근량. doses: 투약 기록.",
+  "profile": {},
+  "entries": [],
+  "doses": []
+}
