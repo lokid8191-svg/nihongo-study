@@ -755,8 +755,9 @@ input[type="text"].field:focus{outline:2px solid #FECACA;outline-offset:1px;bord
 .wt-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
 .wt-tools{display:flex;gap:6px;flex:none}
 .wt-dose{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
-.wt-dose span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
-.wt-dose span.hi{background:var(--primary-soft);border-color:#FECACA;color:var(--primary)}
+.wt-dose span,.wt-dose button{font:inherit;font-size:11px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.wt-dose button{cursor:pointer}
+.wt-dose span.hi,.wt-dose button.hi{background:var(--primary-soft);border-color:#FECACA;color:var(--primary)}
 .wt-row{display:flex;align-items:center;gap:7px;padding:8px 0;border-top:1px solid var(--surface-2);min-width:0}
 .wt-row:first-child{border-top:0}
 .wt-row .d{font-size:11px;color:var(--ink-3);width:56px;flex:none;font-variant-numeric:tabular-nums}
@@ -7204,10 +7205,26 @@ function weightViewHTML() {
   const synced = ws.syncedAt ? new Date(ws.syncedAt) : null;
   const rangeLabel = weightChartRange ? '최근 ' + weightChartRange + '주' : '전체';
   const wd = ['일', '월', '화', '수', '목', '금', '토'];
-  const dates = weightEntries().slice(-8).reverse();
+  const entryMap = {};
+  weightEntries().forEach(function (e) { entryMap[e.date] = e; });
+  const doseMap = {};
+  doses.forEach(function (d) { (doseMap[d.date] = doseMap[d.date] || []).push(d); });
+  const recentDates = Object.keys(Object.assign({}, doseMap, entryMap)).sort();
+  const dates = recentDates.slice(-8).reverse();
 
-  const rows = dates.map(function (e) {
-    const d = parseDkey(e.date);
+  const rows = dates.map(function (date) {
+    const e = entryMap[date];
+    const d = parseDkey(date);
+    if (!e) {
+      const ds = doseMap[date] || [];
+      return '<div class="wt-row">' +
+        '<span class="d">' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + wd[d.getDay()] + ')</span>' +
+        '<span class="k">' + ds.map(function (x) { return x.mg + 'mg'; }).join(' · ') + '</span>' +
+        '<span class="bi">투약 기록</span>' +
+        '<span class="sp"></span>' +
+        '<button class="mini-btn" data-wedit="' + date + '" aria-label="' + date + ' 기록 수정">✎</button>' +
+      '</div>';
+    }
     const inbody = [];
     if (e.bodyFat != null) inbody.push('체지방 ' + e.bodyFat + '%');
     if (e.muscle != null) inbody.push('근육 ' + e.muscle + 'kg');
@@ -7223,8 +7240,8 @@ function weightViewHTML() {
 
   const doseChips = doses.slice(-8).map(function (d) {
     const dt = parseDkey(d.date);
-    return '<span class="' + (lastDose && lastDose.date === d.date && lastDose.mg === d.mg ? 'hi' : '') + '">' +
-      (dt.getMonth() + 1) + '/' + dt.getDate() + ' · ' + d.mg + 'mg</span>';
+    return '<button type="button" class="' + (lastDose && lastDose.date === d.date && lastDose.mg === d.mg ? 'hi' : '') + '" data-wedit="' + d.date + '" aria-label="' + d.date + ' 투약 기록 수정">' +
+      (dt.getMonth() + 1) + '/' + dt.getDate() + ' · ' + d.mg + 'mg</button>';
   }).join('');
 
   return '<div class="view-inner">' +
@@ -7277,12 +7294,12 @@ function weightViewHTML() {
     '<div class="card">' +
       (doses.length
         ? '<div class="wt-dose">' + doseChips + '</div>' +
-          '<p class="menu-eff">용량·투약일은 <b>＋ 기록 추가</b>에서 남길 수 있어요. 기록은 이 기기에 저장됩니다.</p>'
+          '<p class="menu-eff">용량·투약일은 <b>＋ 기록 추가</b>에서 남길 수 있고, 기록을 누르면 수정·삭제할 수 있어요. 기록은 이 기기에 저장됩니다.</p>'
         : '<div class="empty">투약 기록이 아직 없어요.<br><b>＋ 기록 추가</b>에 오늘 용량을 넣어 주세요.</div>') +
     '</div>' +
     '</div></div>' +
 
-    '<div class="section-title"><h2>최근 기록</h2><span class="hint">' + weightEntries().length + '일</span></div>' +
+    '<div class="section-title"><h2>최근 기록</h2><span class="hint">' + recentDates.length + '일</span></div>' +
     '<div class="card tight">' +
       (rows || '<div class="empty">아직 체중 기록이 없어요.</div>') +
       '<p class="menu-eff">' + (synced
@@ -7402,14 +7419,15 @@ function syncWeightNow(force) {
 function openWeightEntry(date) {
   const k = date || dkey();
   const e = weightState().entries[k];
+  const dose = weightDoses().filter(function (d) { return d.date === k; }).pop();
   weightDraft = {
     date: k,
     kg: e ? String(e.kg) : '',
     bodyFat: e && e.bodyFat != null ? String(e.bodyFat) : '',
     muscle: e && e.muscle != null ? String(e.muscle) : '',
     waist: e && e.waist != null ? String(e.waist) : '',
-    mg: '',
-    memo: ''
+    mg: dose ? String(dose.mg) : '',
+    memo: dose ? String(dose.memo || '') : ''
   };
   weightDelAsk = false;
   renderWeightSheet();
@@ -7427,12 +7445,16 @@ function syncWeightInputs() {
 }
 function renderWeightSheet() {
   if (!weightDraft) return;
-  const edit = !!weightState().entries[weightDraft.date];
+  const ws = weightState();
+  const hasEntry = !!ws.entries[weightDraft.date];
+  const hasDose = ws.doses.some(function (d) { return d.date === weightDraft.date; });
+  const hasUserDose = ws.doses.some(function (d) { return d.date === weightDraft.date && d.src === 'user'; });
+  const edit = hasEntry || hasDose;
   openSheet(
-    '<div class="quiz-head"><b>⚖️ ' + (edit ? '체중 기록 수정' : '체중 기록 추가') + '</b><button class="mini-btn" data-close="1">닫기</button></div>' +
+    '<div class="quiz-head"><b>⚖️ ' + (edit ? '체중·투약 기록 수정' : '체중·투약 기록 추가') + '</b><button class="mini-btn" data-close="1">닫기</button></div>' +
     '<label class="field-label" for="wDate">날짜</label>' +
     '<input class="field" type="date" id="wDate" value="' + esc(weightDraft.date) + '">' +
-    '<label class="field-label" for="wKg">체중<span>kg · 필수</span></label>' +
+    '<label class="field-label" for="wKg">체중<span>kg · 투약만 입력할 땐 비워도 됨</span></label>' +
     '<input class="field" type="number" id="wKg" inputmode="decimal" min="20" max="300" step="0.01" value="' + esc(weightDraft.kg) + '" placeholder="예: 65.5">' +
     '<label class="field-label">인바디 · 허리둘레<span>모르면 비워두세요</span></label>' +
     '<div class="dmac">' +
@@ -7445,7 +7467,7 @@ function renderWeightSheet() {
     '<label class="field-label" for="wMemo">메모<span>선택</span></label>' +
     '<input class="field" type="text" id="wMemo" value="' + esc(weightDraft.memo) + '" placeholder="예: 제주 여행 이후" maxlength="30">' +
     '<div class="q-foot">' +
-      (edit ? (weightDelAsk
+      (edit && (hasEntry || hasUserDose) ? (weightDelAsk
         ? '<button class="btn btn-danger" data-wdelok="1">정말 삭제</button><button class="btn" data-wdelno="1">취소</button>'
         : '<button class="btn btn-danger" data-wdel="1">삭제</button>') : '') +
       '<button class="btn btn-primary" data-wsave="1">저장</button>' +
@@ -7457,36 +7479,51 @@ function saveWeightEntry() {
   syncWeightInputs();
   const date = wtDateStr(weightDraft.date);
   if (!date) { toast('날짜를 골라 주세요'); return; }
-  const kg = wtNum(weightDraft.kg);
-  if (kg === null || kg < 20 || kg > 300) { toast('체중을 숫자로 적어 주세요 (kg)'); return; }
+  const kgRaw = String(weightDraft.kg == null ? '' : weightDraft.kg).trim();
+  const mgRaw = String(weightDraft.mg == null ? '' : weightDraft.mg).trim();
+  const kg = kgRaw === '' ? null : wtNum(kgRaw);
+  if (kgRaw !== '' && (kg === null || kg < 20 || kg > 300)) { toast('체중을 숫자로 적어 주세요 (kg)'); return; }
+  let mg = mgRaw === '' ? null : wtNum(mgRaw);
+  if (mgRaw !== '' && (mg === null || mg < 0)) { toast('투약 용량을 숫자로 적어 주세요 (mg)'); return; }
+  if (mg === 0) mg = null;
+  if (kg === null && mg === null) { toast('체중이나 투약 기록 중 하나 이상 입력해 주세요'); return; }
   const ws = weightState();
   const prev = ws.entries[date];
-  const e = {
-    date: date, kg: Math.round(kg * 100) / 100, src: 'user', edited: true
-  };
-  [['bodyFat', 'bodyFat'], ['muscle', 'muscle'], ['waist', 'waist']].forEach(function (pair) {
-    const v = wtNum(weightDraft[pair[0]]);
-    if (v !== null && v > 0) e[pair[1]] = Math.round(v * 100) / 100;
-  });
-  if (prev && prev.fatMass != null && e.bodyFat == null) e.fatMass = prev.fatMass;
-  if (prev && prev.visceral != null && e.bodyFat == null) e.visceral = prev.visceral;
-  ws.entries[date] = e;
-  const mg = wtNum(weightDraft.mg);
-  if (mg !== null && mg > 0) {
+  const hadUserDose = ws.doses.some(function (d) { return d.date === date && d.src === 'user'; });
+  if (kg !== null) {
+    const e = {
+      date: date, kg: Math.round(kg * 100) / 100, src: 'user', edited: true
+    };
+    [['bodyFat', 'bodyFat'], ['muscle', 'muscle'], ['waist', 'waist']].forEach(function (pair) {
+      const v = wtNum(weightDraft[pair[0]]);
+      if (v !== null && v > 0) e[pair[1]] = Math.round(v * 100) / 100;
+    });
+    if (prev && prev.fatMass != null && e.bodyFat == null) e.fatMass = prev.fatMass;
+    if (prev && prev.visceral != null && e.bodyFat == null) e.visceral = prev.visceral;
+    ws.entries[date] = e;
+  }
+  if (mg !== null) {
     ws.doses = ws.doses.filter(function (d) { return d.date !== date; });
     ws.doses.push({ date: date, mg: mg, memo: String(weightDraft.memo || '').slice(0, 30), src: 'user' });
     ws.doses.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  } else if (hadUserDose) {
+    ws.doses = ws.doses.filter(function (d) { return !(d.date === date && d.src === 'user'); });
   }
   weightDelAsk = false;
   save();
   closeSheet();
   renderRoutine();
-  toast('체중 기록 저장 · ' + date.slice(5).replace('-', '/') + ' ' + e.kg.toFixed(2) + 'kg' + (mg ? ' · ' + mg + 'mg' : ''));
+  const day = date.slice(5).replace('-', '/');
+  if (kg !== null && mg !== null) toast('체중·투약 기록 저장 · ' + day + ' ' + ws.entries[date].kg.toFixed(2) + 'kg · ' + mg + 'mg');
+  else if (kg !== null) toast('체중 기록 저장 · ' + day + ' ' + ws.entries[date].kg.toFixed(2) + 'kg');
+  else toast('투약 기록 저장 · ' + day + ' ' + mg + 'mg');
 }
 function deleteWeightEntry(date) {
   const ws = weightState();
-  if (!ws.entries[date]) return;
-  delete ws.entries[date];
+  const hasEntry = !!ws.entries[date];
+  const hasUserDose = ws.doses.some(function (d) { return d.date === date && d.src === 'user'; });
+  if (!hasEntry && !hasUserDose) return;
+  if (hasEntry) delete ws.entries[date];
   ws.doses = ws.doses.filter(function (d) { return !(d.date === date && d.src === 'user'); });
   weightDelAsk = false;
   save();
