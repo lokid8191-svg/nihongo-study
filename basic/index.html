@@ -6517,6 +6517,20 @@ function menuFoodByName(name) {
   if (/새우/.test(s)) return MENU_FOODS['frozen-shrimp'];
   if (/오징어/.test(s)) return MENU_FOODS['frozen-squid'];
   if (/양꼬치/.test(s)) return MENU_FOODS['frozen-lamb-skewer'];
+  /* 직접 넣은 범용 재료 — 이름으로 1회분 영양성분을 짐작합니다(추정 배지 표시). */
+  if (/볶음밥|비빔밥/.test(s)) return { label: s.slice(0, 20), serving: '1그릇 250g', unit: '그릇', kcal: 380, carb: 58, protein: 11, fat: 11, role: '주탄수화물', est: true };
+  if (/현미밥|잡곡밥|쌀밥|흰밥|햇반|공깃밥|밥/.test(s)) return { label: s.slice(0, 20), serving: '1공기 210g', unit: '공기', kcal: 300, carb: 65, protein: 6, fat: 1, role: '주탄수화물', est: true };
+  if (/피타/.test(s)) return { label: s.slice(0, 20), serving: '1개 120g', unit: '개', kcal: 250, carb: 37, protein: 10, fat: 8, role: '주탄수화물', est: true };
+  if (/고구마/.test(s)) return { label: s.slice(0, 20), serving: '1개 150g', unit: '개', kcal: 190, carb: 44, protein: 2, fat: 0.3, role: '주탄수화물', est: true };
+  if (/감자/.test(s)) return { label: s.slice(0, 20), serving: '1개 150g', unit: '개', kcal: 115, carb: 26, protein: 3, fat: 0.2, role: '주탄수화물', est: true };
+  if (/바나나|사과|귤|딸기|블루베리|오렌지|포도/.test(s)) return { label: s.slice(0, 20), serving: '1개', unit: '개', kcal: 90, carb: 22, protein: 1, fat: 0.3, role: '주탄수화물', est: true };
+  if (/우유/.test(s)) return { label: s.slice(0, 20), serving: '1컵 200mL', unit: '컵', kcal: 130, carb: 10, protein: 6, fat: 7, role: '음료', est: true };
+  if (/치즈/.test(s)) return { label: s.slice(0, 20), serving: '1장 20g', unit: '장', kcal: 70, carb: 0.5, protein: 4, fat: 6, role: '단백질', est: true };
+  if (/참치|연어|소고기|돼지고기|목살|삼겹살|부채살|스테이크|고기/.test(s)) return { label: s.slice(0, 20), serving: '1회분 100g', unit: '회분', kcal: 220, carb: 1, protein: 20, fat: 15, role: '고기·해산물', est: true };
+  if (/양배추|배추|상추|오이|토마토|브로콜리|파프리카|버섯|시금치|샐러드/.test(s)) return { label: s.slice(0, 20), serving: '1회분 100g', unit: '회분', kcal: 30, carb: 5, protein: 2, fat: 0.3, role: '채소', est: true };
+  if (/김치|깍두기/.test(s)) return { label: s.slice(0, 20), serving: '1접시 50g', unit: '접시', kcal: 15, carb: 2, protein: 1, fat: 0.2, role: '곁들임', est: true };
+  if (/조미김|광천김|^\s*김\s*$/.test(s)) return { label: s.slice(0, 20), serving: '1봉 5g', unit: '봉', kcal: 25, carb: 1, protein: 1, fat: 2, role: '곁들임', est: true };
+  if (/단백한끼|쉐이크|프로틴/.test(s)) return { label: s.slice(0, 20), serving: '1개 25g', unit: '개', kcal: 95, carb: 5, protein: 17, fat: 1, role: '단백질', est: true };
   return null;
 }
 function fridgeNutri(it) {
@@ -6623,7 +6637,7 @@ function menuDishOf(id, name) {
   if (/피타|핏따|ピタ|pita/i.test(s)) return 'pita';
   if (/발아현미밥|현미밥|잡곡밥|쌀밥|흰밥|햇반|공깃밥|ごはん|白米/.test(s)) return 'rice';
   if (/단백한끼|쉐이크|프로틴|プロテイン/.test(s)) return 'shake';
-  if (/두유|豆乳/.test(s)) return 'drink';
+  if (/두유|우유|豆乳|牛乳/.test(s)) return 'drink';
   if (/치즈|チーズ/.test(s)) return 'cheese';
   if (/고구마|감자|과일|바나나|사과|귤|딸기|블루베리|오렌지|토마토|떡/.test(s)) return 'light-carb';
   if (/아보카도|양배추|샐러드|오이|상추|나물|야채|채소|버섯|팽이|파프리카|브로콜리|アボカド|キャベツ|パプリカ|ブロッコリー/.test(s)) return 'veg';
