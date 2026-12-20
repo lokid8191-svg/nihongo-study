@@ -12,7 +12,7 @@
   var SPR = ART.SPR = ART.SPR || {};
 
   function S(id, w, h, extra, rows) {
-    rows = rows.map(function (r) { return r.length < w ? (r + '................................................').slice(0, w) : r; });
+    rows = rows.map(function (r) { return (r + '................................................').slice(0, w); });
     SPR[id] = { w: w, h: h, pal: pal(extra), rows: rows };
   }
 
@@ -168,8 +168,8 @@
     '......KKKKKKKKKKKK......',
     '....KKCCCCCCCCCCCCKK....',
     '...KCCCCAAAAAAAACCCCK...',
-    '..KCCCCCAAAAAAAAAACCCCCK..',
-    '..KCCCAAAAAAAAAAAAAACCCK..',
+    '..KCCCCCAAAAAAAACCCCCK..',
+    '..KCCAAAAAAAAAAAAAACCK..',
     '.KAAAAAAAAAAAAAAAAAAAAK.',
     '.KAAAAAAAAAAAAAAAAAAAAK.',
     '.KAAAAAAAAAAAAAAAAAAAAK.',
