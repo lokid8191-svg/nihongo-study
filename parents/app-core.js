@@ -79,6 +79,9 @@
     if (!P.getAvatarItem(out.avatar.hair)) out.avatar.hair = d.avatar.hair;
     if (!P.getAvatarItem(out.avatar.face)) out.avatar.face = d.avatar.face;
     if (!P.getAvatarItem(out.avatar.outfit)) out.avatar.outfit = d.avatar.outfit;
+    if (out.avatar.hat && !P.getAvatarItem(out.avatar.hat)) out.avatar.hat = '';
+    if (out.avatar.glasses && !P.getAvatarItem(out.avatar.glasses)) out.avatar.glasses = '';
+    if (out.avatar.prop && !P.getAvatarItem(out.avatar.prop)) out.avatar.prop = '';
     out.avatarOwned = Array.isArray(u.avatarOwned) ? u.avatarOwned.filter(function (x) { return typeof x === 'string'; }) : [];
     out.stars = Math.max(0, Number(u.stars) || 0);
     out.dailyStars = {};

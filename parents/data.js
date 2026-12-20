@@ -12,11 +12,11 @@ PARENTS.AVATAR_CATS = [
 
 PARENTS.AVATAR_ITEMS = [
   /* 머리 */
-  { id: 'hair_short', cat: 'hair', name: '스마트 쇼트', price: 0, desc: '아빠의 기본 머리 · 단정한 숏컷' },
-  { id: 'hair_bob', cat: 'hair', name: '단정한 단발', price: 0, desc: '엄마의 기본 머리 · 부드러운 단발' },
-  { id: 'hair_wave', cat: 'hair', name: '곱슬 웨이브', price: 35, desc: '우아한 물결 웨이브' },
-  { id: 'hair_bun', cat: 'hair', name: '동그란 쪽머리', price: 35, desc: '깔끔하게 올린 쪽머리' },
-  { id: 'hair_curl', cat: 'hair', name: '실버 펌', price: 40, desc: '복슬복슬 은발 펌' },
+  { id: 'hair_short', cat: 'hair', name: '단정한 댄디 컷', price: 0, desc: '아빠의 기본 머리 · 가르마 숏컷' },
+  { id: 'hair_bob', cat: 'hair', name: '사랑스러운 단발', price: 0, desc: '엄마의 기본 머리 · 둥근 시스루 단발' },
+  { id: 'hair_wave', cat: 'hair', name: '포근한 내추럴 웨이브', price: 35, desc: '찰랑찰랑 굽이치는 웨이브' },
+  { id: 'hair_bun', cat: 'hair', name: '귀여운 반묶음 번', price: 35, desc: '동그랗게 올린 반묶음 헤어' },
+  { id: 'hair_curl', cat: 'hair', name: '부드러운 가르마 펌', price: 40, desc: '가르마 볼륨 펌 · 아빠·엄마 공용' },
   /* 표정 */
   { id: 'face_smile', cat: 'face', name: '방긋 미소', price: 0, desc: '기본 표정 · 다정한 미소' },
   { id: 'face_happy', cat: 'face', name: '환한 웃음', price: 25, desc: '눈이 접혀지는 활짝 웃음' },
@@ -32,7 +32,7 @@ PARENTS.AVATAR_ITEMS = [
   /* 모자 */
   { id: 'hat_none', cat: 'hat', name: '안 쓰기', price: 0, desc: '모자를 쓰지 않아요' },
   { id: 'hat_straw', cat: 'hat', name: '밀짚모자', price: 40, desc: '정원에 잘 어울리는 밀짚모자' },
-  { id: 'hat_sun', cat: 'hat', name: '햇빛 가리개 모자', price: 45, desc: '챙이 넓어 햇볕을 가려 줘요' },
+  { id: 'hat_hood', cat: 'hat', name: '곰돌이 후드', price: 45, desc: '포근한 곰돌이 후드 모자' },
   { id: 'hat_beret', cat: 'hat', name: '베레모', price: 40, desc: '멋쟁이 베리색 베레모' },
   { id: 'hat_flower', cat: 'hat', name: '꽃 머리핀', price: 30, desc: '귀여운 꽃 세 송이' },
   /* 안경 */

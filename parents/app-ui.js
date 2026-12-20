@@ -66,12 +66,6 @@
         '</div>' +
         '<button class="hud-gear" data-action="openSettings" aria-label="설정"><span>⚙️</span></button>' +
       '</div>' +
-      '<button class="hud-week" data-action="openCompete" aria-label="이번 주 비교 보기">' +
-        '<span class="hw-badge">🏆 이번 주</span>' +
-        '<span class="hw-days"><b class="' + (key === 'mom' ? 'me' : '') + '">👩 ' + m + '일</b><i>:</i><b class="' + (key === 'dad' ? 'me' : '') + '">👨 ' + d + '일</b></span>' +
-        '<span class="hw-msg">' + esc(weekShort(mom, dad, key)) + '</span>' +
-        '<span class="hw-arrow">›</span>' +
-      '</button>' +
     '</header>';
   }
 
@@ -82,8 +76,6 @@
       '<div class="welcome-card">' +
         '<div class="welcome-art">' +
           '<div class="wa-scene">' + ART.bg('bg_morning') + '</div>' +
-          '<span class="wa-av l">' + ART.avatar('mom', mom.avatar) + '</span>' +
-          '<span class="wa-av r">' + ART.avatar('dad', dad.avatar) + '</span>' +
         '</div>' +
         '<h1>정원 산책</h1>' +
         '<p class="w-sub">영어 한 모금, 루틴 한 조각<br>우리 가족 작은 정원</p>' +
@@ -601,10 +593,11 @@
 
   /* ── 정원 산책 애니메이션 (여러 장면 동시 지원) ── */
   var roamRaf = 0, roamStore = {};
+  /* 아이소메트릭 마름모 바닥 안쪽에서만 걷도록 — 장면 % 기준 마름모 중심·반폭·반높이 */
   var ZONES = {
-    avatar: { x1: 3, x2: 64, y1: 40, y2: 52 },
-    pet: { x1: 6, x2: 70, y1: 62, y2: 75 },
-    fly: { x1: 8, x2: 68, y1: 22, y2: 38 }
+    avatar: { cx: 50, cy: 61.5, hw: 21, hh: 12.5 },
+    pet: { cx: 50, cy: 63.5, hw: 23, hh: 13.5 },
+    fly: { cx: 50, cy: 47, hw: 25, hh: 15 }
   };
   var ROAM_PHRASES = {
     mom: ['♡', '🎵', '꽃이 참 예뻐~', '산책 좋아!', '오늘도 화이팅!', '🍀', '바람이 좋다~'],
@@ -618,6 +611,22 @@
   };
   function randIn(a, b) { return a + Math.random() * (b - a); }
   function phrasesFor(st) { return (st.kind === 'avatar' ? ROAM_PHRASES[st.key] : ROAM_PHRASES[st.petId]) || ['♡', '♪', '✨']; }
+  function diamondPoint(z) {
+    /* |a|+|b| <= 1 인 마름모 안 임의의 점 */
+    var a = randIn(-1, 1), b = randIn(-1, 1), guard = 0;
+    while (Math.abs(a) + Math.abs(b) > 1 && guard++ < 40) { a = randIn(-1, 1); b = randIn(-1, 1); }
+    if (Math.abs(a) + Math.abs(b) > 1) { a *= 0.5; b *= 0.5; }
+    return { x: z.cx + a * z.hw, y: z.cy + b * z.hh };
+  }
+  function placeRoamer(st, W, H) {
+    if (!st.el) return;
+    var w = st.el.offsetWidth || 0, h = st.el.offsetHeight || 0;
+    var px = st.x * W / 100 - w / 2, py = st.y * H / 100 - h;   /* 발끝 기준 앵커 */
+    st.el.style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px)';
+    st.el.style.setProperty('--dir', String(st.dir));
+    /* 깊이 정렬: 화면 아래쪽(앞)일수록 위 z-index (앞줄 소품 z=9 보다 낮게) */
+    st.el.style.zIndex = String(Math.max(4, Math.min(8, Math.round(st.y / 9))));
+  }
   function newRoamState(sceneKey, el) {
     var key = el.getAttribute('data-roamer'), petId = el.getAttribute('data-pet') || '';
     var item = petId ? P.getGardenItem(petId) : null;
@@ -626,8 +635,8 @@
     var storeKey = sceneKey + '|' + key + '|' + petId;
     var st = roamStore[storeKey];
     if (!st) {
-      var x = kind === 'avatar' ? z.x1 + (key === 'dad' ? 0.55 : 0.25) * (z.x2 - z.x1) : randIn(z.x1, z.x2);
-      var y = kind === 'avatar' ? z.y1 + 0.5 * (z.y2 - z.y1) : randIn(z.y1, z.y2);
+      var side = key === 'dad' ? 0.28 : -0.28;
+      var x = z.cx + side * z.hw, y = z.cy + (key === 'dad' ? -0.22 : 0.18) * z.hh;
       st = roamStore[storeKey] = { sceneKey: sceneKey, key: key, petId: petId, kind: kind, x: x, y: y, tx: x, ty: y, dir: 1, pauseUntil: 0, bubbleUntil: 0 };
     }
     st.zone = z; st.el = el; st.bubble = el.querySelector('.g-bubble');
@@ -640,15 +649,14 @@
     var W = scene.clientWidth || 1, H = scene.clientHeight || 1;
     for (var i = 0; i < els.length; i++) {
       var st = newRoamState(sceneKey, els[i]);
-      els[i].style.transform = 'translate(' + (st.x * W / 100).toFixed(2) + 'px,' + (st.y * H / 100).toFixed(2) + 'px)';
-      els[i].style.setProperty('--dir', String(st.dir));
+      placeRoamer(st, W, H);
       list.push(st);
     }
     scene.__roam = list;
   }
   function pickTarget(st) {
-    st.tx = randIn(st.zone.x1, st.zone.x2);
-    st.ty = randIn(st.zone.y1, st.zone.y2);
+    var p = diamondPoint(st.zone);
+    st.tx = p.x; st.ty = p.y;
   }
   function showBubble(st, text, now, ms) {
     if (!st.bubble) return;
@@ -680,8 +688,7 @@
     }
     if (st.kind === 'fly' && walking) st.y += Math.sin(now / 240 + st.x) * 0.05;
     if (st.el) {
-      st.el.style.transform = 'translate(' + (st.x * W / 100).toFixed(2) + 'px,' + (st.y * H / 100).toFixed(2) + 'px)';
-      st.el.style.setProperty('--dir', String(st.dir));
+      placeRoamer(st, W, H);
       st.el.classList.toggle('walking', walking);
     }
   }

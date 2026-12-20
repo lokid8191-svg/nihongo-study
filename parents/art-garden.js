@@ -2,7 +2,7 @@
 (function () {
   var P = window.PARENTS = window.PARENTS || {};
   var ART = P.ART = P.ART || {};
-  var BASE = { K: '#4A3428', W: '#FFFFFF', Y: '#FFE27A', G: '#8CC892', g: '#5E9A62' };
+  var BASE = { K: '#382117', W: '#FFFFFF', Y: '#FFE27A', G: '#8CC892', g: '#5E9A62' };
   function pal(extra) {
     var o = {}, k;
     for (k in BASE) o[k] = BASE[k];
@@ -225,7 +225,7 @@
     '....KKKKKK....'
   ]);
 
-  S('prop_mailbox', 16, 22, { R: '#D9534F', r: '#B53A37', Y: '#F2C14E', P: '#8A6A4A', K: '#3B2F2A' }, [
+  S('prop_mailbox', 16, 22, { R: '#D9534F', r: '#B53A37', Y: '#F2C14E', P: '#8A6A4A', K: '#382117' }, [
     '......KKKK......',
     '....KKRRRRKK....',
     '...KRRRRRRRRK...',
@@ -250,7 +250,7 @@
     '.....KKKKKK.....'
   ]);
 
-  S('prop_lamp', 12, 24, { A: '#F2C14E', a: '#D99A2B', W: '#FFF6C9', P: '#3F4A44', K: '#3B2F2A' }, [
+  S('prop_lamp', 12, 24, { A: '#F2C14E', a: '#D99A2B', W: '#FFF6C9', P: '#3F4A44', K: '#382117' }, [
     '.....KK.....',
     '....KAAK....',
     '...KAAAAK...',
@@ -277,7 +277,7 @@
     '....KKKK....'
   ]);
 
-  S('prop_bench', 24, 14, { A: '#B9814F', a: '#98653A', P: '#8A6A4A', K: '#3B2F2A' }, [
+  S('prop_bench', 24, 14, { A: '#B9814F', a: '#98653A', P: '#8A6A4A', K: '#382117' }, [
     '..KKKKKKKKKKKKKKKKKKKK..',
     '..KAAAAAAAAAAAAAAAAAAK..',
     '..KaaaaaaaaaaaaaaaaaaK..',
@@ -294,7 +294,7 @@
     '..KKK..............KKK..'
   ]);
 
-  S('prop_fountain', 24, 20, { S: '#C9CFD2', s: '#A2AAAF', W: '#BFE6F5', w: '#8FD0EA', K: '#3B2F2A' }, [
+  S('prop_fountain', 24, 20, { S: '#C9CFD2', s: '#A2AAAF', W: '#BFE6F5', w: '#8FD0EA', K: '#382117' }, [
     '...........WW...........',
     '..........KWWK..........',
     '.....KK...KWWK...KK.....',
@@ -318,7 +318,7 @@
   ]);
 
   /* ── 인테리어 ─────────────────────────────────────── */
-  S('int_fence', 28, 14, { A: '#F7F3EA', a: '#D8D0BF', K: '#3B2F2A' }, [
+  S('int_fence', 28, 14, { A: '#F7F3EA', a: '#D8D0BF', K: '#382117' }, [
     '...KK....KK....KK....KK....K',
     '..KAAK..KAAK..KAAK..KAAK..KA',
     '..KAAK..KAAK..KAAK..KAAK..KA',
@@ -335,20 +335,30 @@
     '............................'
   ]);
 
-  S('int_path', 48, 10, { S: '#DCD6C8', s: '#B8B0A0', W: '#F2EDE2', K: '#7A7466' }, [
-    '................................................',
-    '.....KKKKKK..........................KKKKKK.....',
-    '....KSSSSSSK.........KKKKKK.........KSSSSSSK....',
-    '...KSWWSSSSSK.......KSSSSSSK.......KSWWSSSSSK...',
-    '...KSSSSSSSSK......KSWWSSSSSK......KSSSSSSSSK...',
-    '...KSSSSSSSSK......KSSSSSSSSK......KSSSSSSSSK...',
-    '....KSSSSSSK.......KSSSSSSSSK.......KSSSSSSK....',
-    '.....KKKKKK.........KSSSSSSK.........KKKKKK.....',
-    '.....................KKKKKK.....................',
-    '................................................'
+  S('int_path', 84, 20, { S: '#E8DFCB', W: '#F7F1E3', s: '#C9BCA2', K: '#6B5B45' }, [
+    '....................................................................................',
+    '....................................................................................',
+    '....................................................................................',
+    '....................................................................................',
+    '....................................................................................',
+    '........KK..............KK..............KK..............KK..............KK..........',
+    '......KKSSKK..........KKSSKK..........KKSSKK..........KKSSKK..........KKSSKK........',
+    '.....KSSSSSSK........KSSSSSSK........KSSSSSSK........KSSSSSSK........KSSSSSSK.......',
+    '...KKSSSSSSSSKK....KKSSSSSSSSKK....KKSSSSSSSSKK....KKSSSSSSSSKK....KKSSSSSSSSKK.....',
+    '..KSSSSWWSSSSSSK..KSSSSWWSSSSSSK..KSSSSWWSSSSSSK..KSSSSWWSSSSSSK..KSSSSWWSSSSSSK....',
+    '..KSSSWWWSSSSSSK..KSSSWWWSSSSSSK..KSSSWWWSSSSSSK..KSSSWWWSSSSSSK..KSSSWWWSSSSSSK....',
+    '...KKssssssssKK....KKssssssssKK....KKssssssssKK....KKssssssssKK....KKssssssssKK.....',
+    '.....KssssssK........KssssssK........KssssssK........KssssssK........KssssssK.......',
+    '......KKssKK..........KKssKK..........KKssKK..........KKssKK..........KKssKK........',
+    '........KK..............KK..............KK..............KK..............KK..........',
+    '....................................................................................',
+    '....................................................................................',
+    '....................................................................................',
+    '....................................................................................',
+    '....................................................................................'
   ]);
 
-  S('int_arch', 24, 26, { A: '#F7F3EA', a: '#D8D0BF', R: '#F0718A', Y: '#F7D34E', L: '#4E9A5C', l: '#3B7C49', K: '#3B2F2A' }, [
+  S('int_arch', 24, 26, { A: '#F7F3EA', a: '#D8D0BF', R: '#F0718A', Y: '#F7D34E', L: '#4E9A5C', l: '#3B7C49', K: '#382117' }, [
     '.......KKKKKKKKKK.......',
     '.....KKRRLLRRLLRRKK.....',
     '....KRRLLRRYYRRLLRRK....',
@@ -377,7 +387,7 @@
     'KKKKKKKKKKKKKKKKKKKKKKKK'
   ]);
 
-  S('int_greenhouse', 24, 26, { F: '#F5F0E4', f: '#CFC6B4', G: '#BFE6EE', g: '#9CD3DE', L: '#4E9A5C', R: '#F0718A', Y: '#F7D34E', K: '#3B2F2A' }, [
+  S('int_greenhouse', 24, 26, { F: '#F5F0E4', f: '#CFC6B4', G: '#BFE6EE', g: '#9CD3DE', L: '#4E9A5C', R: '#F0718A', Y: '#F7D34E', K: '#382117' }, [
     '...........KK...........',
     '..........KFFK..........',
     '.........KFFFFK.........',
@@ -406,7 +416,7 @@
     '....GGGGGGGGGGGGGGGG....'
   ]);
 
-  S('int_gazebo', 24, 26, { A: '#C98652', a: '#A66A3D', B: '#8E5630', C: '#F2D7AE', P: '#F7F3EA', K: '#3B2F2A' }, [
+  S('int_gazebo', 24, 26, { A: '#C98652', a: '#A66A3D', B: '#8E5630', C: '#F2D7AE', P: '#F7F3EA', K: '#382117' }, [
     '...........KK...........',
     '..........KAAK..........',
     '.........KAAAAK.........',
