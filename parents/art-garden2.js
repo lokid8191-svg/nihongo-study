@@ -1,4 +1,4 @@
-/* 정원 산책 — 도트(픽셀아트) 미니룸 배경 5종 + 코지 펫 + 도트 로고 (v6) */
+/* 정원 산책 — 도트(픽셀아트) 야외 정원 배경 5종 + 코지 펫 + 도트 로고 (v7) */
 (function () {
   var P = window.PARENTS = window.PARENTS || {};
   var ART = P.ART = P.ART || {};
@@ -142,414 +142,812 @@
 
 
 
-  /* ── 도트 아이소메트릭 미니룸 배경 5종 (125×100 픽셀 격자) ─────────
+
+  /* ── 도트 아이소메트릭 '야외 정원(테라스)' 배경 5종 (125×100 픽셀 격자) ─────────
      선명한 1px #382117 도트 아웃라인 + 2~3톤 픽셀 셀 셰이딩
-     · 왼쪽 벽: 세로 줄무늬 벽지 + 아치형 창문(커튼·창살·창밖 풍경·하얀 울타리) + 창턱
-     · 오른쪽 벽: 벽지 + 액자(보태니컬) + 책 선반 + 화분
-     · 바닥: 나무결 마름모 + 앞면 두께 + 가운데 러그 / 천장 가랜드 현수막 / 계절 반짝이 */
-  var RW = 125, RH = 100;
+     · 바닥: 푸른 잔디밭(부드러운 투톤 픽셀 질감) + 앞쪽 두툼한 잔디 립·흙 단면
+     · 뒤쪽 ㄱ자 두 면: 높은 실내 벽 대신 낮고 아기자기한 정원 울타리
+       아침=우드 울타리+생울타리 덤불+전구 가랜드 / 봄꽃=흰 격자 울타리+아치 게이트+분홍 꽃덤불
+       노을=테라코타 낮은 벽돌담+담쟁이 덩굴 / 가을=단풍 덩굴 나무 울타리 / 별빛=흰 트렐리스+반딧불이+별밤 */
+  var RW = 125, RH = 100, LX = 12, BX = 62, RXc = 112, BY = 42, LY = 67, RY = 67, FY = 92;
+  /* 플로팅 UI(TODAY 카드·+ 버튼·빈 정원 알약)가 덮는 영역 — 장식을 이 안에 두지 않는다 */
+  var SAFE_BOXES = [[0, 0, 57, 35], [104, 0, 125, 25], [10, 72, 115, 88]];
   var THEMES = {
  "bg_morning": {
   "out": "#382117",
-  "wallL": "#FBF1DC",
-  "wallL2": "#F2E2C6",
-  "wallR": "#F7E8CE",
-  "wallR2": "#EDD9B8",
-  "base": "#FFFDF7",
-  "baseD": "#DCC49C",
-  "floor": "#D9A56C",
-  "floor2": "#CF9A60",
-  "seam": "#B9834F",
-  "edge": "#A87346",
-  "edgeD": "#8A5B35",
-  "rug": "#FBF2E2",
-  "rug2": "#EAD8BA",
-  "rugA": "#E7A6A0",
-  "rugB": "#9BBE9A",
-  "rugD": "#D7C3A2",
-  "sky1": "#B4E2F6",
-  "sky2": "#F0FAFF",
-  "hill": "#A6D29E",
-  "hill2": "#8CC088",
-  "cloud": "#FFFFFF",
-  "sun": "#FFE9A8",
-  "frame": "#BC9362",
-  "frameD": "#9A7448",
-  "canvas": "#FFF9EB",
-  "leaf": "#6FA173",
-  "leaf2": "#8FBF8C",
-  "pot": "#D0876B",
-  "curt": "#FFFDF6",
-  "curtD": "#E7D8BE",
-  "fence": "#F9F5EC",
-  "fenceD": "#CDBFa8",
-  "flag1": "#E88C96",
-  "flag2": "#9DC2A3",
-  "flag3": "#F3CE72",
-  "flag4": "#FFF8EC",
-  "accent": null,
-  "outline2": "#6B4A33",
-  "moon": null
+  "out2": "#6B4A33",
+  "grass1": "#B2DC90",
+  "grass2": "#A3CF82",
+  "grassHi": "#C9E9A6",
+  "grassSh": "#8FBC74",
+  "lip": "#CDED9F",
+  "lip2": "#84BA68",
+  "soil": "#B07A4C",
+  "soilD": "#8E603A",
+  "pebble": "#D3A376",
+  "woodL": "#EFC791",
+  "wood": "#D6A268",
+  "woodD": "#B17C4B",
+  "post": "#C58F58",
+  "rail": "#B5804F",
+  "railHi": "#E2B47C",
+  "lf1": "#8FC283",
+  "lf2": "#6FA36B",
+  "lf3": "#557F58",
+  "lfHi": "#B8DC9A",
+  "lfWarm": "#A6D18F",
+  "fl1": "#FFF2D6",
+  "fl2": "#F5C96A",
+  "fl3": "#F0A0A8",
+  "bulb": "#FFD35C",
+  "bulbCore": "#FFF4C0",
+  "wire": "#6B4A33",
+  "accent": [
+   [
+    18,
+    26,
+    "#FFFFFF"
+   ],
+   [
+    64,
+    8,
+    "#FFFFFF"
+   ],
+   [
+    84,
+    12,
+    "#FFFFFF"
+   ],
+   [
+    116,
+    46,
+    "#FFFFFF"
+   ],
+   [
+    4,
+    50,
+    "#FFFFFF"
+   ]
+  ],
+  "accentHi": "#E9F3D8"
  },
  "bg_spring": {
   "out": "#382117",
-  "wallL": "#FEF3EF",
-  "wallL2": "#F6DEDD",
-  "wallR": "#FBE9E7",
-  "wallR2": "#EFD2D2",
-  "base": "#FFF9F7",
-  "baseD": "#E0BFC0",
-  "floor": "#E2BC92",
-  "floor2": "#D9B186",
-  "seam": "#C4996E",
-  "edge": "#B58A5F",
-  "edgeD": "#97704A",
-  "rug": "#FFF7F3",
-  "rug2": "#F7DEE4",
-  "rugA": "#F0A5B5",
-  "rugB": "#F7C6D0",
-  "rugD": "#EAC7CF",
-  "sky1": "#C6E9F7",
-  "sky2": "#F7FBF7",
-  "hill": "#B4DDA6",
-  "hill2": "#9AD091",
-  "cloud": "#FFFFFF",
-  "sun": "#FFE9A8",
-  "frame": "#C49A6C",
-  "frameD": "#A27A50",
-  "canvas": "#FFFBEF",
-  "leaf": "#77A87A",
-  "leaf2": "#98C894",
-  "pot": "#DA8E8E",
-  "curt": "#FFFFFF",
-  "curtD": "#F2E0E6",
-  "fence": "#FFFDF9",
-  "fenceD": "#D8C4C4",
-  "flag1": "#F29FB0",
-  "flag2": "#B4D8B6",
-  "flag3": "#F8D98A",
-  "flag4": "#FFFBF4",
-  "accent": "petal",
-  "outline2": "#6B4A33",
-  "moon": null
+  "out2": "#8A6A5E",
+  "grass1": "#BDE5A0",
+  "grass2": "#AEDA92",
+  "grassHi": "#D4F0B8",
+  "grassSh": "#97C682",
+  "lip": "#D8F2B4",
+  "lip2": "#8EC172",
+  "soil": "#B37D50",
+  "soilD": "#90623C",
+  "pebble": "#D6A87C",
+  "woodL": "#FFFFFF",
+  "wood": "#FFF9F5",
+  "woodD": "#DCC8C4",
+  "post": "#FFFDF9",
+  "rail": "#EADAD6",
+  "railHi": "#FFFFFF",
+  "lf1": "#9ACE92",
+  "lf2": "#79B07A",
+  "lf3": "#5E9263",
+  "lfHi": "#C5E6B2",
+  "lfWarm": "#B4DDA6",
+  "fl1": "#F9B3C4",
+  "fl2": "#FCD6DF",
+  "fl3": "#F27E9C",
+  "blossom": "#F7A7BC",
+  "blossom2": "#FFE2EA",
+  "archFl": "#F58CA6",
+  "accent": [
+   [
+    8,
+    44,
+    "#F8B8C8"
+   ],
+   [
+    16,
+    30,
+    "#F8B8C8"
+   ],
+   [
+    72,
+    10,
+    "#F8B8C8"
+   ],
+   [
+    96,
+    28,
+    "#F8B8C8"
+   ],
+   [
+    116,
+    40,
+    "#F8B8C8"
+   ],
+   [
+    6,
+    64,
+    "#F8B8C8"
+   ],
+   [
+    120,
+    72,
+    "#F8B8C8"
+   ],
+   [
+    62,
+    30,
+    "#F8B8C8"
+   ]
+  ],
+  "accentHi": "#FFFFFF"
  },
  "bg_sunset": {
   "out": "#382117",
-  "wallL": "#FADFC4",
-  "wallL2": "#F0C8A2",
-  "wallR": "#F3D0AF",
-  "wallR2": "#E6BB95",
-  "base": "#FFF3E4",
-  "baseD": "#D9A980",
-  "floor": "#CB9063",
-  "floor2": "#C08559",
-  "seam": "#A76D45",
-  "edge": "#9E6841",
-  "edgeD": "#825433",
-  "rug": "#FAE4CC",
-  "rug2": "#F0CDAA",
-  "rugA": "#DE8F6B",
-  "rugB": "#E7B58E",
-  "rugD": "#DDB68F",
-  "sky1": "#F3A15C",
-  "sky2": "#FDE4BC",
-  "hill": "#C99868",
-  "hill2": "#B07F54",
-  "cloud": "#FFE2C0",
-  "sun": "#FFD27A",
-  "frame": "#A9774C",
-  "frameD": "#875C38",
-  "canvas": "#FFF4E2",
-  "leaf": "#8B7A4C",
-  "leaf2": "#A8925C",
-  "pot": "#C47A58",
-  "curt": "#FFF3E2",
-  "curtD": "#E9CFB0",
-  "fence": "#FFF6EA",
-  "fenceD": "#CDA98C",
-  "flag1": "#E58F6A",
-  "flag2": "#C9B77A",
-  "flag3": "#F5C869",
-  "flag4": "#FFF1DC",
-  "accent": "bird",
-  "outline2": "#6B4A33",
-  "moon": null
+  "out2": "#6B4A33",
+  "grass1": "#B3CE86",
+  "grass2": "#A4BF76",
+  "grassHi": "#C7DC96",
+  "grassSh": "#90AA66",
+  "lip": "#C6DD98",
+  "lip2": "#8AA662",
+  "soil": "#A87048",
+  "soilD": "#865636",
+  "pebble": "#C9946A",
+  "brickL": "#DD976E",
+  "brick": "#CC8259",
+  "brickD": "#B56C48",
+  "mortar": "#F0C7A2",
+  "coping": "#EDB58D",
+  "copingD": "#D39468",
+  "vine": "#86994F",
+  "vineHi": "#AEBB6C",
+  "vineD": "#5F7239",
+  "vineMid": "#9BAB60",
+  "fl1": "#F2B37E",
+  "fl2": "#E07F55",
+  "accent": [
+   [
+    10,
+    34,
+    "#E8935E"
+   ],
+   [
+    64,
+    8,
+    "#E8935E"
+   ],
+   [
+    98,
+    18,
+    "#E8935E"
+   ],
+   [
+    116,
+    34,
+    "#E8935E"
+   ],
+   [
+    6,
+    52,
+    "#E8935E"
+   ],
+   [
+    120,
+    56,
+    "#E8935E"
+   ]
+  ],
+  "accentHi": "#F5CB8E"
  },
  "bg_autumn": {
   "out": "#382117",
-  "wallL": "#F6E7CB",
-  "wallL2": "#E9D1AA",
-  "wallR": "#EFDBBB",
-  "wallR2": "#DFC6A0",
-  "base": "#FFF6E7",
-  "baseD": "#D3B488",
-  "floor": "#CB9C65",
-  "floor2": "#BF8F5A",
-  "seam": "#A17244",
-  "edge": "#996B41",
-  "edgeD": "#7E5332",
-  "rug": "#F6E5C8",
-  "rug2": "#E7CEA2",
-  "rugA": "#D08B4A",
-  "rugB": "#DDA877",
-  "rugD": "#D9BD93",
-  "sky1": "#EAD6AE",
-  "sky2": "#F8EFD9",
-  "hill": "#B69C60",
-  "hill2": "#9E8550",
-  "cloud": "#FFF3DC",
-  "sun": "#FFE0A0",
-  "frame": "#9C6C42",
-  "frameD": "#7D5330",
-  "canvas": "#FFF6E6",
-  "leaf": "#B5713C",
-  "leaf2": "#D19650",
-  "pot": "#B96F4E",
-  "curt": "#FBF0DC",
-  "curtD": "#E4CFAC",
-  "fence": "#FDF4E6",
-  "fenceD": "#C6AE8C",
-  "flag1": "#D6854E",
-  "flag2": "#A7A867",
-  "flag3": "#E6BA55",
-  "flag4": "#FFF3E0",
-  "accent": "leaves",
-  "outline2": "#6B4A33",
-  "moon": null
+  "out2": "#5E3D25",
+  "grass1": "#B5CC86",
+  "grass2": "#A6BD75",
+  "grassHi": "#CBDF9A",
+  "grassSh": "#90A865",
+  "lip": "#C9DF99",
+  "lip2": "#8DA962",
+  "soil": "#A66F46",
+  "soilD": "#835434",
+  "pebble": "#C79268",
+  "woodL": "#DFB27A",
+  "wood": "#BE8C55",
+  "woodD": "#986A3E",
+  "post": "#AB7948",
+  "rail": "#986A3E",
+  "railHi": "#CFA067",
+  "lf1": "#D9823F",
+  "lf2": "#C45A3A",
+  "lf3": "#E7B24E",
+  "lfHi": "#F3CE74",
+  "lfDeep": "#A8482F",
+  "lfWarm": "#E59A46",
+  "trunk": "#8A5B3B",
+  "trunkD": "#6A432B",
+  "vine": "#C45A3A",
+  "vineHi": "#E7B24E",
+  "vineD": "#A8482F",
+  "fl1": "#F1C15C",
+  "fl2": "#D9813F",
+  "accent": [
+   [
+    8,
+    42,
+    "#D9823F"
+   ],
+   [
+    16,
+    28,
+    "#E7B24E"
+   ],
+   [
+    30,
+    16,
+    "#C45A3A"
+   ],
+   [
+    58,
+    12,
+    "#E7B24E"
+   ],
+   [
+    92,
+    16,
+    "#D9823F"
+   ],
+   [
+    110,
+    30,
+    "#C45A3A"
+   ],
+   [
+    118,
+    50,
+    "#E7B24E"
+   ],
+   [
+    6,
+    62,
+    "#C45A3A"
+   ],
+   [
+    118,
+    70,
+    "#D9823F"
+   ],
+   [
+    88,
+    42,
+    "#E7B24E"
+   ]
+  ],
+  "accentHi": "#F3CE74"
  },
  "bg_night": {
   "out": "#221723",
-  "wallL": "#3A4462",
-  "wallL2": "#333C58",
-  "wallR": "#313A57",
-  "wallR2": "#2B334E",
-  "base": "#3C486C",
-  "baseD": "#252C46",
-  "floor": "#434862",
-  "floor2": "#3B4058",
-  "seam": "#2D3146",
-  "edge": "#2A2E42",
-  "edgeD": "#1E2233",
-  "rug": "#4C5674",
-  "rug2": "#3E4866",
-  "rugA": "#8E96C8",
-  "rugB": "#69739A",
-  "rugD": "#5C6688",
-  "sky1": "#16213F",
-  "sky2": "#3C4F84",
-  "hill": "#2C3B58",
-  "hill2": "#243149",
-  "cloud": "#5C6C9E",
-  "sun": "#FFF0BE",
-  "frame": "#7A654E",
-  "frameD": "#5C4A38",
-  "canvas": "#3E4A6C",
-  "leaf": "#4F7C70",
-  "leaf2": "#6B9C8C",
-  "pot": "#7A5A6E",
-  "curt": "#5D6A92",
-  "curtD": "#45517A",
-  "fence": "#7C88AC",
-  "fenceD": "#4A567A",
-  "flag1": "#9A6E86",
-  "flag2": "#5E8C84",
-  "flag3": "#B9A46E",
-  "flag4": "#AAB4D6",
-  "accent": "stars",
-  "outline2": "#14111E",
-  "moon": "#FFF0BE"
+  "out2": "#3A3350",
+  "grass1": "#4E7D6C",
+  "grass2": "#426F60",
+  "grassHi": "#5F8F7A",
+  "grassSh": "#35594F",
+  "lip": "#63967F",
+  "lip2": "#426B5C",
+  "soil": "#453B4C",
+  "soilD": "#2F2838",
+  "pebble": "#6C5F78",
+  "woodL": "#E4EAFB",
+  "wood": "#C5CEEA",
+  "woodD": "#8F9CC4",
+  "post": "#D2DAF2",
+  "rail": "#A9B4D8",
+  "railHi": "#EDF1FF",
+  "lf1": "#4F7C6C",
+  "lf2": "#3D6659",
+  "lf3": "#2E4F47",
+  "lfHi": "#6E9E88",
+  "lfWarm": "#5A8977",
+  "star1": "#FFF6D8",
+  "star2": "#C9D4F2",
+  "moon": "#FFF0BE",
+  "accent": [],
+  "accentHi": "#FFFFFF"
  }
 };
 
-  function buildRoom(theme) {
-    var T = THEMES[theme] || THEMES.bg_morning;
-    var g = [], y, x, i;
-    for (y = 0; y < RH; y++) { g.push(new Array(RW)); for (x = 0; x < RW; x++) g[y][x] = null; }
-    function px(x, y, c) { if (x >= 0 && x < RW && y >= 0 && y < RH) g[y][x] = c; }
-    function fl(n) { return Math.floor(n); }
-
-    var LX = 12, BX = 62, RXc = 112;
-    var BY = 42, LY = 67, RY = 67, FY = 92, WH = 31;
-    function wallBottom(x) {
-      if (x <= BX) return LY - fl((x - LX) / 2);
-      return BY + fl((x - BX) / 2);
+  function safe(x, y) {
+    for (var i = 0; i < SAFE_BOXES.length; i++) {
+      var b = SAFE_BOXES[i];
+      if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return false;
     }
+    return true;
+  }
+  function mod(a, b) { return ((a % b) + b) % b; }
+  function ytop(x) { if (x <= BX) return BY + Math.floor((63 - x) / 2); return BY + Math.floor((x - 61) / 2); }
+  function yfront(x) { if (x <= BX) return LY + Math.floor((x - LX) / 2); return RY + Math.floor((RXc - x) / 2); }
+  function rnd(v) { return Math.floor(v + 0.5); }
+  var HSH_A = BigInt(73856093), HSH_B = BigInt(19349663), HSH_M = BigInt(1274126177), HSH_K = BigInt(13), HSH_MASK = BigInt(0x7fffffff);
+  function hsh(x, y, m) {
+    var v = (BigInt(x) * HSH_A) ^ (BigInt(y) * HSH_B);
+    v = ((v ^ (v >> HSH_K)) * HSH_M) & HSH_MASK;
+    return Number(v % BigInt(m));
+  }
 
-    /* 1. 벽 (줄무늬 벽지 + 걸레받이 + 윗선 외곽선) */
-    for (x = LX; x <= RXc; x++) {
-      var wb = wallBottom(x), wt = wb - WH;
-      var u = x <= BX ? x - LX : x - BX;
-      for (y = wt; y < wb; y++) {
-        var v = wb - 1 - y, c;
-        if (v < 3) c = v < 2 ? T.base : T.baseD;
-        else {
-          var stripe = (fl(u / 3) % 2) === 0;
-          c = x <= BX ? (stripe ? T.wallL : T.wallL2) : (stripe ? T.wallR : T.wallR2);
-          if (x <= BX && x > 56) c = T.wallL2;
-          if (x > BX && x < 68) c = T.wallR2;
-        }
-        px(x, y, c);
-      }
-      px(x, wt, T.out);
-    }
-    for (y = LY - WH; y <= LY; y++) px(LX, y, T.out);
-    for (y = RY - WH; y <= RY; y++) px(RXc, y, T.out);
-    for (y = BY - WH; y <= BY; y++) px(BX, y, theme === 'bg_night' ? T.out : T.outline2);
+  function Canvas() {
+    this.g = [];
+    for (var y = 0; y < RH; y++) { var row = new Array(RW); for (var x = 0; x < RW; x++) row[x] = null; this.g.push(row); }
+  }
+  Canvas.prototype.px = function (x, y, c) { if (x >= 0 && x < RW && y >= 0 && y < RH) this.g[y][x] = c; };
 
-    /* 2. 바닥 마름모 (나무결 플랭크) */
+  function fk(x, y) { return x + ',' + y; }
+  function fhas(fd, x, y) { return Object.prototype.hasOwnProperty.call(fd, fk(x, y)); }
+  function fset(fd, x, y, c) { fd[fk(x, y)] = c; }
+  function eachFd(fd, fn) {
+    for (var k in fd) { var p = k.split(','); fn(+p[0], +p[1], fd[k]); }
+  }
+
+  /* ── 공통: 잔디 바닥 + 잔디 립·흙 단면 ── */
+  function drawFloor(cv, T, theme) {
+    var y, x;
     for (y = BY; y <= FY; y++) {
       var half = y <= LY ? (y - BY) * 2 : (FY - y) * 2;
       for (x = BX - half; x <= BX + half; x++) {
         var k = x + 2 * y;
-        var band = fl(k / 6) % 2;
-        var fc = band === 0 ? T.floor : T.floor2;
-        if (k % 6 === 0) fc = T.seam;
-        if (y < BY + 5) fc = band === 0 ? T.floor2 : T.seam;
-        px(x, y, fc);
+        var band = Math.floor(k / 9) % 2;
+        var c = band ? T.grass2 : T.grass1;
+        var kk = mod(k, 9);
+        if (kk === 0 && mod(x + y, 2) === 0) c = band ? T.grass1 : T.grass2;
+        else if (kk === 1 && mod(x + y, 2) === 1) c = band ? T.grass1 : T.grass2;
+        var h = hsh(x, y, 71);
+        if (h === 0) c = T.grassHi;
+        else if (h === 1 && band === 0) c = T.grass2;
+        cv.px(x, y, c);
       }
     }
-
-    /* 3. 바닥 단면(앞쪽 두께) + 아랫선 외곽선 */
-    for (x = LX; x <= BX; x++) {
-      var yfL = LY + fl((x - LX) / 2);
-      for (i = 1; i <= 4; i++) px(x, yfL + i, i < 3 ? T.edge : T.edgeD);
-      px(x, yfL + 5, T.out);
+    for (x = LX; x <= RXc; x++) {
+      var yt = ytop(x);
+      cv.px(x, yt, T.grassSh);
+      if (x % 2 === 0) cv.px(x, yt + 1, T.grassSh);
     }
-    for (x = BX; x <= RXc; x++) {
-      var yfR = RY + fl((RXc - x) / 2);
-      for (i = 1; i <= 4; i++) px(x, yfR + i, i < 3 ? T.edge : T.edgeD);
-      px(x, yfR + 5, T.out);
-    }
-
-    /* 4. 창문 (왼쪽 벽 · 벽면 좌표 u,v) */
-    function wallPx(side, uu, vv, c) {
-      var xx = side === 'L' ? LX + uu : BX + uu;
-      var wbb = side === 'L' ? LY - fl(uu / 2) : BY + fl(uu / 2);
-      px(xx, wbb - 1 - vv, c);
-    }
-    var wu0 = 7, wu1 = 30, wv0 = 5, wv1 = 25, uu, vv;
-    for (uu = wu0 - 4; uu < wu1 + 4; uu++) wallPx('L', uu, wv1 + 2, T.frameD);   /* 커튼봉 */
-    for (uu = wu0 - 4; uu <= wu1 + 4; uu++) {
-      for (vv = wv0 - 1; vv <= wv1 + 2; vv++) {
-        if (uu < wu0 + 3 || uu > wu1 - 3) wallPx('L', uu, vv, ((uu + vv) % 4 === 0) ? T.curtD : T.curt);
+    if (theme === 'bg_spring') {
+      for (y = BY + 1; y <= FY; y++) for (x = BX - 55; x <= BX + 55; x++) {
+        if (hsh(x, y, 173) === 0) {
+          cv.px(x, y, hsh(x, y, 7) % 2 ? T.fl1 : T.fl3);
+          if (hsh(x, y, 5) % 3 === 0) cv.px(x + 1, y, T.fl2);
+        }
+      }
+    } else if (theme === 'bg_morning') {
+      for (y = BY + 1; y <= FY; y++) for (x = BX - 55; x <= BX + 55; x++) {
+        if (hsh(x, y, 197) === 0) {
+          cv.px(x, y, T.fl1);
+          if (hsh(x, y, 3) % 2 === 0) cv.px(x, y - 1, T.fl2);
+        }
+      }
+    } else if (theme === 'bg_sunset') {
+      for (y = BY + 1; y <= FY; y++) for (x = BX - 55; x <= BX + 55; x++) {
+        if (hsh(x, y, 211) === 0) cv.px(x, y, T.fl1);
+        else if (hsh(x, y, 223) === 0) cv.px(x, y, T.fl2);
+      }
+    } else if (theme === 'bg_autumn') {
+      var cols = [T.lf1, T.lf2, T.lf3];
+      for (y = BY + 1; y <= FY; y++) for (x = BX - 55; x <= BX + 55; x++) {
+        if (hsh(x, y, 191) === 0) {
+          cv.px(x, y, cols[hsh(x, y, 5) % 3]);
+          if (hsh(x, y, 11) % 3 === 0) cv.px(x + 1, y, cols[hsh(x, y, 13) % 3]);
+        }
       }
     }
-    for (uu = wu0; uu <= wu1; uu++) {
-      for (vv = wv0; vv <= wv1; vv++) {
-        var edge = (uu <= wu0 + 1 || uu >= wu1 - 1 || vv <= wv0 + 1 || vv >= wv1 - 1);
-        var gc;
-        if (edge) gc = T.curt;
+  }
+
+  function drawFront(cv, T) {
+    for (var x = LX; x <= RXc; x++) {
+      var yf = yfront(x);
+      var over = (x % 5 === 0 || x % 5 === 1 || x % 5 === 2);
+      var peb = (hsh(x, 7, 23) === 0);
+      cv.px(x, yf + 1, T.lip);
+      cv.px(x, yf + 2, T.lip2);
+      if (over) {
+        cv.px(x, yf + 3, T.lip2);
+        cv.px(x, yf + 4, T.soil);
+      } else {
+        cv.px(x, yf + 3, T.soil);
+        cv.px(x, yf + 4, peb ? T.pebble : T.soilD);
+      }
+      cv.px(x, yf + 5, T.soilD);
+      cv.px(x, yf + 6, T.out);
+    }
+  }
+
+  /* ── 요소 그리기 도우미 ── */
+  function paint(cv, fd, out, sides, top) {
+    eachFd(fd, function (x, y, c) { cv.px(x, y, c); });
+    if (top !== false) {
+      eachFd(fd, function (x, y) { if (!fhas(fd, x, y - 1)) cv.px(x, y - 1, out); });
+    }
+    if (sides) {
+      var x0 = 1e9, x1 = -1e9;
+      eachFd(fd, function (x) { if (x < x0) x0 = x; if (x > x1) x1 = x; });
+      eachFd(fd, function (x, y) {
+        if (x === x0 && !fhas(fd, x - 1, y)) cv.px(x - 1, y, out);
+        if (x === x1 && !fhas(fd, x + 1, y)) cv.px(x + 1, y, out);
+      });
+    }
+  }
+  function paintOutlineAll(cv, fd, out) {
+    var dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    eachFd(fd, function (x, y) {
+      for (var i = 0; i < 4; i++) {
+        var nx = x + dirs[i][0], ny = y + dirs[i][1];
+        if (!fhas(fd, nx, ny)) cv.px(nx, ny, out);
+      }
+    });
+    eachFd(fd, function (x, y, c) { cv.px(x, y, c); });
+  }
+  function blob(fd, cx, cy, rx, ry, cols, hi, warm, dots, dotMod, hiMod) {
+    dotMod = dotMod || 11; hiMod = hiMod || 11;
+    var dx, dy;
+    for (dy = -ry; dy <= ry; dy++) for (dx = -rx; dx <= rx; dx++) {
+      var ex = dx / rx, ey = dy / ry, e = ex * ex + ey * ey;
+      if (e > 1.0) continue;
+      var c = cols[0];
+      if (dy > ry * 0.28 || e > 0.86) c = cols[1];
+      if (dy > ry * 0.64) c = cols[2];
+      var a = mod((cx + dx) * 3 + (cy + dy) * 5, hiMod);
+      if (hi && dy < -ry * 0.15 && e < 0.62) {
+        if (a === 0) c = hi; else if (a === 5 && warm) c = warm;
+      }
+      if (dots && dy > -ry * 0.25 && e < 0.80 && hsh(cx + dx, cy + dy, 17) % dotMod === 0) {
+        c = dots[hsh(cx + dx, cy + dy, 3) % dots.length];
+      }
+      fset(fd, cx + dx, cy + dy, c);
+    }
+  }
+
+  /* ── 울타리: 우드 피켓 (아침 / 가을) ── */
+  function woodPiece(f, x, base, d, T, H) {
+    var rails = [2, 3, 6, 7];
+    for (var i = 0; i < rails.length; i++) {
+      var r = rails[i];
+      var c = (r === 3 || r === 7) ? T.railHi : T.rail;
+      fset(f, x, base - r, c);
+    }
+    if ((d >= 4 && d <= 6) || (d >= 9 && d <= 11)) {
+      var c0 = d < 8 ? 5 : 10;
+      for (var rr = 0; rr < H; rr++) {
+        var yy = base - rr;
+        if (rr === H - 1) { if (d === c0) fset(f, x, yy, T.wood); continue; }
+        fset(f, x, yy, d === c0 - 1 ? T.woodL : (d === c0 + 1 ? T.woodD : T.wood));
+      }
+    }
+    if (d >= 0 && d <= 2) {
+      for (var r2 = 0; r2 < H + 2; r2++) {
+        if (r2 === H + 1 && d !== 1) continue;
+        var c2 = d === 0 ? T.woodL : (d === 2 ? T.woodD : T.post);
+        if (r2 === H) c2 = T.woodL;
+        fset(f, x, base - r2, c2);
+      }
+    }
+  }
+  function fenceWood(cv, T, H, skip) {
+    var f = {}; H = H || 11;
+    for (var x = LX; x <= RXc; x++) {
+      if (skip && x >= skip[0] && x <= skip[1]) continue;
+      woodPiece(f, x, ytop(x) - 1, mod(x - BX, 12), T, H);
+    }
+    paint(cv, f, T.out, true, true);
+    return f;
+  }
+
+  /* ── 울타리: 흰 격자 / 트렐리스 (봄 / 별빛) ── */
+  function fenceLattice(cv, T, H, P, step, skip, night) {
+    var f = {}, topPts = {}; H = H || 11; P = P || 14; step = step || 5;
+    for (var x = LX; x <= RXc; x++) {
+      if (skip && x >= skip[0] && x <= skip[1]) continue;
+      var base = ytop(x) - 1;
+      var d = mod(x - BX, P);
+      if (d >= 0 && d <= 2) {
+        for (var r = 0; r < H + 2; r++) {
+          if (r === H + 1 && d !== 1) continue;
+          var c = d === 0 ? T.woodL : (d === 2 ? T.woodD : T.post);
+          if (r === H + 1) c = T.woodL;
+          fset(f, x, base - r, c);
+        }
+        if (d === 1) {
+          fset(f, x, base - H - 2, T.wood);
+          fset(f, x, base - H - 3, T.woodL);
+          fset(topPts, x, base - H - 3, 1);
+        }
+        continue;
+      }
+      fset(f, x, base - (H - 1), T.railHi);
+      fset(f, x, base - (H - 2), T.rail);
+      fset(f, x, base, T.rail);
+      fset(f, x, base - 1, T.rail);
+      fset(topPts, x, base - (H - 1), 1);
+      for (var r2 = 2; r2 < H - 2; r2++) {
+        if (night) {
+          if (r2 % step === 0 || mod(x - BX, step) === 0) fset(f, x, base - r2, (r2 % step === 0) ? T.rail : T.wood);
+        } else {
+          var a = mod(x + r2, step) === 0, b = mod(x - r2, step) === 0;
+          if (a && b) fset(f, x, base - r2, T.woodD);
+          else if (a) fset(f, x, base - r2, T.woodL);
+          else if (b) fset(f, x, base - r2, T.woodD);
+        }
+      }
+    }
+    eachFd(topPts, function (x, y) { if (!fhas(f, x, y - 1)) cv.px(x, y - 1, T.out); });
+    eachFd(f, function (x, y, c) { cv.px(x, y, c); });
+    var x0 = 1e9, x1 = -1e9;
+    eachFd(f, function (x) { if (x < x0) x0 = x; if (x > x1) x1 = x; });
+    eachFd(f, function (x, y) {
+      if (x === x0 && !fhas(f, x - 1, y)) cv.px(x - 1, y, T.out);
+      if (x === x1 && !fhas(f, x + 1, y)) cv.px(x + 1, y, T.out);
+    });
+    return f;
+  }
+
+  /* ── 울타리: 테라코타 벽돌담 (노을) ── */
+  function wallBrick(cv, T, H) {
+    var f = {}; H = H || 10;
+    for (var x = LX; x <= RXc; x++) {
+      var base = ytop(x) - 1;
+      for (var r = 0; r < H; r++) {
+        var yy = base - r;
+        if (r >= H - 2) { fset(f, x, yy, r === H - 1 ? T.coping : T.copingD); continue; }
+        var course = Math.floor(r / 3), rr = r % 3, off = (course * 3) % 6;
+        var c;
+        if (rr === 0 || mod(x + off, 6) === 0) c = T.mortar;
         else {
-          var tt = (vv - wv0 - 2) / Math.max(1, (wv1 - wv0 - 4));
-          if (vv < wv0 + 7) gc = (vv > wv0 + 4) ? T.hill : T.hill2;
-          else gc = tt > 0.55 ? T.sky1 : T.sky2;
+          var bi = Math.floor((x + off) / 6) % 2;
+          c = bi === 0 ? T.brickL : T.brick;
+          if (rr === 2) c = bi ? T.brickD : T.brick;
         }
-        wallPx('L', uu, vv, gc);
+        fset(f, x, yy, c);
       }
     }
-    var midU = fl((wu0 + wu1) / 2);
-    for (vv = wv0 + 2; vv <= wv1 - 2; vv++) wallPx('L', midU, vv, T.curt);
-    for (uu = wu0 + 2; uu <= wu1 - 2; uu++) wallPx('L', uu, wv0 + 11, T.curt);
-    for (uu = wu0 + 4; uu < wu0 + 10; uu++) wallPx('L', uu, wv1 - 6, T.cloud);
-    for (uu = wu0 + 5; uu < wu0 + 8; uu++) wallPx('L', uu, wv1 - 7, T.cloud);
-    if (T.moon) {
-      for (uu = wu1 - 10; uu <= wu1 - 7; uu++) for (vv = wv1 - 11; vv <= wv1 - 8; vv++) wallPx('L', uu, vv, T.moon);
-      wallPx('L', wu1 - 11, wv1 - 10, T.moon); wallPx('L', wu1 - 7, wv1 - 6, T.sky1); wallPx('L', wu1 - 8, wv1 - 6, T.sky1);
-    } else {
-      var cu = wu1 - 9, cv = wv1 - 10;
-      for (uu = cu - 2; uu <= cu + 2; uu++) for (vv = cv - 1; vv <= cv + 2; vv++) {
-        if ((uu - cu) * (uu - cu) + (vv - cv) * (vv - cv) <= 5) wallPx('L', uu, vv, T.sun);
+    paint(cv, f, T.out, true, true);
+    return f;
+  }
+
+  /* ── 뒤쪽 장식 ── */
+  function bushes(cv, T, baseH, clusters, dots, dotMod) {
+    var fd = {}, cols = [T.lf1, T.lf2, T.lf3];
+    for (var i = 0; i < clusters.length; i++) {
+      var cl = clusters[i];
+      blob(fd, cl[0], ytop(cl[0]) - baseH + 1, cl[1], cl[2], cols, T.lfHi, T.lfWarm, dots, dotMod || 11);
+    }
+    paint(cv, fd, T.out);
+  }
+
+  function garlandMorning(cv, T, H) {
+    var poles = [14, 38, 62, 86, 110], topOf = {}, f = {}, i, y;
+    for (i = 0; i < poles.length; i++) {
+      var x0 = poles[i];
+      var top = ytop(x0) - 1 - (H + 3);
+      for (y = top; y < ytop(x0); y++) {
+        fset(f, x0, y, T.post);
+        fset(f, x0 + 1, y, T.woodD);
+        if (y === top) { fset(f, x0, y, T.woodL); fset(f, x0 + 1, y, T.wood); }
       }
+      topOf[x0 + 1] = top - 1;
     }
-    /* 창밖 정원의 하얀 삐죽 울타리 */
-    for (uu = wu0 + 3; uu <= wu1 - 3; uu++) {
-      if (uu % 3 !== 0) { wallPx('L', uu, wv0 + 4, T.fence); wallPx('L', uu, wv0 + 5, T.fence); wallPx('L', uu, wv0 + 7, T.fence); }
-      else wallPx('L', uu, wv0 + 5, T.fenceD);
-      wallPx('L', uu, wv0 + 6, T.fenceD);
-    }
-    /* 창턱 */
-    for (uu = wu0 - 2; uu <= wu1 + 2; uu++) { wallPx('L', uu, wv0 - 2, T.curt); wallPx('L', uu, wv0 - 1, T.curtD); }
-
-    /* 5. 오른쪽 벽: 액자 + 책 선반 + 화분 */
-    var fu0 = 12, fu1 = 28, fv0 = 12, fv1 = 26;
-    for (uu = fu0; uu <= fu1; uu++) for (vv = fv0; vv <= fv1; vv++) {
-      if (uu <= fu0 + 1 || uu >= fu1 - 1 || vv <= fv0 + 1 || vv >= fv1 - 1) wallPx('R', uu, vv, T.frame);
-      else wallPx('R', uu, vv, T.canvas);
-    }
-    var fmU = fl((fu0 + fu1) / 2);
-    for (vv = fv0 + 5; vv <= fv1 - 3; vv++) wallPx('R', fmU, vv, T.leaf);
-    var leaves = [[-4, 0], [-5, 1], [-3, 1], [4, 2], [5, 3], [3, 3], [-3, 4], [-4, 5], [4, 5], [3, 6]];
-    for (i = 0; i < leaves.length; i++) wallPx('R', fmU + leaves[i][0], fv1 - 7 + leaves[i][1], T.leaf2);
-    wallPx('R', fmU + 2, fv1 - 5, T.flag1); wallPx('R', fmU - 2, fv1 - 6, T.flag3);
-    for (uu = 32; uu <= 50; uu++) { wallPx('R', uu, 13, T.frame); wallPx('R', uu, 12, T.frameD); }
-    for (uu = 36; uu <= 46; uu++) { wallPx('R', uu, 10, '#C96A6A'); wallPx('R', uu, 11, '#C96A6A'); }
-    for (uu = 41; uu <= 43; uu++) { wallPx('R', uu, 7, '#8C9C74'); wallPx('R', uu, 8, '#8C9C74'); wallPx('R', uu, 9, '#8C9C74'); }
-    for (uu = 47; uu <= 49; uu++) { wallPx('R', uu, 9, T.pot); wallPx('R', uu, 10, T.pot); wallPx('R', uu, 11, T.pot); }
-
-    /* 6. 러그 (가운데 타원 · 로즈/세이지 픽셀 문양) */
-    var cx = 62, cy = 66;
-    for (y = cy - 14; y <= cy + 14; y++) {
-      for (x = cx - 30; x <= cx + 30; x++) {
-        var e = ((x - cx) / 28.0) * ((x - cx) / 28.0) + ((y - cy) / 11.5) * ((y - cy) / 11.5);
-        if (e <= 1.0) {
-          var rc = ((x + 2 * y) % 7 === 0 && e > 0.80) ? T.rug2 : T.rug;
-          if (e > 0.55 && e <= 0.66) rc = T.rug2;
-          if (e > 0.38 && e <= 0.46) rc = T.rug2;
-          if (Math.abs(x - cx) + Math.abs(y - cy) * 2.4 <= 10) rc = T.rugA;
-          if (Math.abs(x - cx) + Math.abs(y - cy) * 2.4 <= 4) rc = T.rug;
-          rc = pxRugDots(x, y, cx, cy, rc, T);
-          px(x, y, rc);
+    paint(cv, f, T.out);
+    var wire = {}, bulbs = {};
+    for (i = 0; i < poles.length - 1; i++) {
+      var xa = poles[i] + 1, xb = poles[i + 1] + 1;
+      var ya = topOf[xa], yb = topOf[xb], span = xb - xa;
+      for (var x = xa; x <= xb; x++) {
+        var t = (x - xa) / span;
+        var baseY = ya + (yb - ya) * t;
+        var sag = 3.2 * Math.sin(Math.PI * t);
+        var y2 = rnd(baseY + sag);
+        fset(wire, x, y2, T.wire);
+        if ((x - xa) % 6 === 3 && x < xb - 1) {
+          fset(bulbs, x, y2 + 1, T.bulb); fset(bulbs, x + 1, y2 + 1, T.bulb);
+          fset(bulbs, x, y2 + 2, T.bulbCore); fset(bulbs, x + 1, y2 + 2, T.bulbCore);
         }
       }
     }
-    function pxRugDots(x, y, cx, cy, rc, T) {
-      var dots = [[-16, 0], [16, 0], [0, -6], [0, 6]];
-      for (var d = 0; d < dots.length; d++) {
-        var dx = x - cx - dots[d][0], dy = y - cy - dots[d][1];
-        if (dx * dx + dy * dy * 4.84 <= 4) return T.rugB;
-      }
-      return rc;
-    }
+    eachFd(bulbs, function (x, y, c) { cv.px(x, y, c); });
+    eachFd(wire, function (x, y, c) { cv.px(x, y, c); });
+    eachFd(bulbs, function (x, y) {
+      if (!fhas(bulbs, x, y - 1) && !fhas(wire, x, y - 1)) cv.px(x, y - 1, T.out);
+    });
+  }
 
-    /* 7. 가랜드 (벽 위쪽 현수막) */
-    var flagcols = [T.flag1, T.flag2, T.flag3, T.flag4];
-    function garland(side, u0, u1, baseV, sag, amp) {
-      var fi = 0;
-      for (var uu2 = u0; uu2 <= u1; uu2++) {
-        var v2 = baseV - Math.round(amp * Math.sin(Math.PI * (((uu2 - u0) % sag) / sag)));
-        wallPx(side, uu2, v2, theme === 'bg_night' ? T.flag4 : T.outline2);
-        if ((uu2 - u0) % 6 === 0) {
-          var colF = flagcols[fi % 4];
-          for (var dd = 1; dd <= 3; dd++) for (var du = 0; du < 4 - dd; du++) wallPx(side, uu2 + du, v2 - dd, colF);
-          fi++;
+  function archSpring(cv, T, cx, half) {
+    var f = {}, top = 29, y, dx, i;
+    var sxs = [cx - half, cx + half];
+    for (var si = 0; si < 2; si++) {
+      var sx = sxs[si], base = ytop(sx) - 1;
+      for (y = top; y <= base; y++) for (dx = -1; dx <= 1; dx++) {
+        var c = dx === -1 ? T.woodL : (dx === 1 ? T.woodD : T.wood);
+        if (dx === 1 && y % 3 === 0) c = T.woodD;
+        fset(f, sx + dx, y, c);
+      }
+    }
+    var rxO = half + 1.5, ryO = 9.0, rxI = half - 3.5, ryI = 4.6;
+    for (var x = cx - half - 2; x <= cx + half + 2; x++) {
+      for (y = top - 11; y <= top; y++) {
+        var nx = (x - cx) / rxO, ny = (top - y) / ryO;
+        var eo = nx * nx + ny * ny;
+        var ix = (x - cx) / rxI, iy = (top - y) / ryI;
+        var di = ix * ix + iy * iy;
+        if (eo <= 1.0 && di > 1.0) {
+          var c2 = T.wood;
+          if (y % 3 === 0 && x % 2 === 0) c2 = T.woodD;
+          if ((x + y) % 5 === 0) c2 = T.woodL;
+          fset(f, x, y, c2);
         }
       }
     }
-    garland('L', 6, 54, 26, 22, 2);
-    garland('R', 6, 56, 26, 24, 2);
+    var blooms = [[cx - 10, top - 3], [cx - 9, top - 7], [cx - 5, top - 10], [cx - 1, top - 11],
+      [cx + 4, top - 10], [cx + 8, top - 8], [cx + 11, top - 4],
+      [cx - 11, top + 3], [cx + 12, top + 2], [cx - 10, top - 8], [cx + 10, top - 7]];
+    for (i = 0; i < blooms.length; i++) {
+      var bx = blooms[i][0], by = blooms[i][1];
+      fset(f, bx, by, T.archFl);
+      fset(f, bx + 1, by, T.blossom2);
+      fset(f, bx, by + 1, T.archFl);
+      if (i % 2 === 0) fset(f, bx + 1, by + 1, T.lf2); else fset(f, bx - 1, by, T.lf2);
+    }
+    paintOutlineAll(cv, f, T.out);
+  }
 
-    /* 8. 반짝이·꽃잎·낙엽·별 (방 바깥 여백) */
-    var ac = T.accent, pts, j;
-    function putPts(list, c) { for (j = 0; j < list.length; j++) px(list[j][0], list[j][1], c); }
-    if (ac === 'stars') {
-      putPts([[6, 14], [20, 8], [40, 6], [84, 8], [100, 14], [118, 30], [4, 42], [120, 52], [6, 78], [118, 82]], '#FFF6D8');
-      putPts([[10, 22], [30, 12], [96, 20], [114, 40], [116, 72], [4, 58]], '#C9D4F2');
-    } else if (ac === 'petal') {
-      pts = [[4, 22, '#F7B3C4'], [22, 6, '#F9C6D2'], [44, 4, '#F7B3C4'], [78, 5, '#F9C6D2'], [98, 10, '#F7B3C4'], [118, 24, '#F9C6D2'], [4, 46, '#F9C6D2'], [120, 44, '#F7B3C4'], [4, 88, '#F7B3C4'], [120, 90, '#F9C6D2']];
-      for (j = 0; j < pts.length; j++) { px(pts[j][0], pts[j][1], pts[j][2]); px(pts[j][0] + 1, pts[j][1], pts[j][2]); }
-    } else if (ac === 'leaves') {
-      pts = [[6, 20, '#D9944C'], [24, 8, '#C9763A'], [46, 5, '#D9944C'], [80, 6, '#C9763A'], [100, 12, '#D9944C'], [119, 26, '#C9763A'], [4, 48, '#C9763A'], [120, 48, '#D9944C'], [5, 88, '#D9944C'], [119, 88, '#C9763A']];
-      for (j = 0; j < pts.length; j++) { px(pts[j][0], pts[j][1], pts[j][2]); px(pts[j][0] + 2, pts[j][1], pts[j][2]); }
-    } else if (ac === 'bird') {
-      var birds = [[14, 16], [34, 8], [88, 10], [114, 22], [6, 40], [118, 40]];
-      for (j = 0; j < birds.length; j++) {
-        for (var bd = -2; bd <= 2; bd++) px(birds[j][0] + bd, birds[j][1] + (Math.abs(bd) > 0 ? Math.abs(bd) - 1 : 0), '#8A5C40');
-        px(birds[j][0], birds[j][1] + 1, '#8A5C40');
+  function ivyCascade(cv, T, clusters, holes, H) {
+    var fd = {}, ci, i;
+    for (ci = 0; ci < clusters.length; ci++) {
+      var cx = clusters[ci][0], rx = clusters[ci][1], maxd = clusters[ci][2];
+      var cols = clusters[ci][3], hi = clusters[ci][4], warm = clusters[ci][5];
+      for (var dx = -rx; dx <= rx; dx++) {
+        var x = cx + dx;
+        if (x < LX || x > RXc) continue;
+        var ex = dx / (rx + 0.5);
+        var e = 1.0 - ex * ex;
+        if (e < 0) continue;
+        var depth = rnd(maxd * Math.pow(e, 0.5));
+        var wob = (depth > 1 && e > 0.25) ? (hsh(x, 3, 3) % 2) : 0;
+        var bump = (hsh(x, 7, 4) === 0 && e > 0.35) ? 1 : 0;
+        var top = ytop(x) - H - 1 - bump;
+        var last = depth + wob + bump;
+        for (i = 0; i <= last; i++) {
+          var y = top + i;
+          var c = cols[0];
+          if (i >= last) c = cols[1];
+          else if (i >= last - 1) c = (x % 2 === 0) ? cols[1] : cols[0];
+          var a = mod(x * 3 + y * 5, 9);
+          if (i <= 1 && a === 0) c = hi;
+          else if (i <= 1 && a === 4 && warm) c = warm;
+          fset(fd, x, y, c);
+        }
       }
     }
+    if (holes) {
+      for (ci = 0; ci < holes.length; ci++) {
+        var hx = holes[ci][0], ln = holes[ci][1];
+        for (i = 0; i < ln; i++) {
+          var xx = hx + (i % 4 === 3 ? 1 : 0);
+          var yy = ytop(hx) - H + i;
+          if (!fhas(fd, xx, yy)) fset(fd, xx, yy, i % 2 === 0 ? T.vine : T.vineHi);
+          if (i % 3 === 1 && !fhas(fd, xx + 1, yy)) fset(fd, xx + 1, yy, T.vineD);
+        }
+      }
+    }
+    paint(cv, fd, T.out);
+  }
 
-    /* 9. 그리디 사각형 병합 → SVG rect (crispEdges) */
-    var used = [], out = [];
+  function autumnTree(cv, T, cx) {
+    var f = {}, y;
+    var base = ytop(cx) + 2, trunkTop = 30;
+    for (y = trunkTop; y <= base; y++) {
+      fset(f, cx - 1, y, T.trunkD); fset(f, cx, y, T.trunk); fset(f, cx + 1, y, T.trunkD);
+      if (y > base - 6) { fset(f, cx - 2, y, T.trunkD); fset(f, cx + 2, y, T.trunkD); }
+    }
+    fset(f, cx - 4, trunkTop + 1, T.trunk); fset(f, cx - 5, trunkTop, T.trunk);
+    fset(f, cx + 4, trunkTop + 1, T.trunk); fset(f, cx + 5, trunkTop, T.trunk);
+    paint(cv, f, T.out);
+    var fd = {}, cols = [T.lf1, T.lf2, T.lfDeep];
+    var dots = [T.lf2, T.lf3];
+    blob(fd, cx, 22, 11, 8, cols, T.lfHi, T.lf3, dots, 13);
+    blob(fd, cx - 7, 27, 5, 4, cols, T.lfHi, T.lf3, dots, 13);
+    blob(fd, cx + 7, 27, 5, 4, cols, T.lfHi, T.lf3, dots, 13);
+    paint(cv, fd, T.out);
+  }
+
+  function nightSky(cv, T) {
+    var stars = [[60, 8], [70, 14], [82, 6], [94, 14], [102, 26], [66, 26], [88, 26], [76, 36],
+      [108, 40], [60, 40], [4, 40], [8, 52], [120, 52], [3, 28], [120, 30], [96, 44], [48, 44]];
+    for (var i = 0; i < stars.length; i++) {
+      var x = stars[i][0], y = stars[i][1];
+      if (!safe(x, y)) continue;
+      cv.px(x, y, i % 3 ? T.star1 : T.star2);
+      if (i % 4 === 0) { cv.px(x + 1, y, T.star1); cv.px(x, y - 1, T.star1); }
+    }
+    var cx = 96, cy = 10, r = 5;
+    for (var yy = cy - 6; yy <= cy + 6; yy++) for (var xx = cx - 6; xx <= cx + 6; xx++) {
+      var d1 = (xx - cx) * (xx - cx) + (yy - cy) * (yy - cy);
+      var d2 = (xx - cx - 2) * (xx - cx - 2) + (yy - cy + 1) * (yy - cy + 1);
+      if (d1 <= r * r && d2 > (r - 1) * (r - 1)) cv.px(xx, yy, T.moon);
+    }
+  }
+
+  function nightFireflies(cv, T) {
+    var pts = [[26, 52, 1], [40, 46, 0], [52, 36, 0], [64, 40, 1], [74, 52, 0], [86, 42, 0], [100, 50, 1],
+      [110, 58, 0], [20, 60, 0], [34, 64, 1], [48, 58, 0], [58, 74, 0], [72, 68, 1], [88, 76, 0],
+      [104, 66, 0], [44, 80, 0], [80, 58, 0]];
+    for (var i = 0; i < pts.length; i++) {
+      var x = pts[i][0], y = pts[i][1], big = pts[i][2];
+      cv.px(x, y, '#FFF8C4');
+      cv.px(x - 1, y, '#D9E688'); cv.px(x + 1, y, '#D9E688');
+      cv.px(x, y - 1, '#D9E688'); cv.px(x, y + 1, '#B7CB72');
+      if (big) {
+        cv.px(x - 1, y - 1, '#9EB562'); cv.px(x + 1, y - 1, '#9EB562');
+        cv.px(x - 1, y + 1, '#8AA257'); cv.px(x + 1, y + 1, '#8AA257');
+      }
+    }
+  }
+
+  function accents(cv, T, theme) {
+    if (theme === 'bg_night') return;
+    var hi = T.accentHi;
+    for (var i = 0; i < T.accent.length; i++) {
+      var x = T.accent[i][0], y = T.accent[i][1], c = T.accent[i][2];
+      if (!safe(x, y)) continue;
+      if (theme === 'bg_spring') { cv.px(x, y, c); cv.px(x + 1, y, c); cv.px(x, y + 1, hi); }
+      else if (theme === 'bg_autumn') { cv.px(x, y, c); cv.px(x + 1, y, c); cv.px(x, y + 1, i % 2 ? hi : T.lfDeep); }
+      else if (theme === 'bg_sunset') { cv.px(x - 1, y - 1, '#8A5C40'); cv.px(x, y, '#8A5C40'); cv.px(x + 1, y - 1, '#8A5C40'); }
+      else if (theme === 'bg_morning') { cv.px(x, y, c); cv.px(x, y - 1, hi); }
+    }
+  }
+
+  function buildRoom(theme) {
+    var T = THEMES[theme] || THEMES.bg_morning;
+    var cv = new Canvas();
+    var x;
+
+    if (theme === 'bg_night') nightSky(cv, T);
+    accents(cv, T, theme);
+
+    if (theme === 'bg_morning') {
+      bushes(cv, T, 11, [[24, 8, 7], [40, 7, 6], [78, 8, 7], [96, 9, 8], [108, 6, 6]], [T.fl1, T.fl2], 11);
+      fenceWood(cv, T, 11, null);
+      garlandMorning(cv, T, 11);
+    } else if (theme === 'bg_spring') {
+      bushes(cv, T, 10, [[22, 8, 7], [36, 7, 6], [98, 9, 8], [110, 6, 6]], [T.blossom, T.blossom2, T.fl3], 7);
+      archSpring(cv, T, 78, 9);
+      fenceLattice(cv, T, 10, 14, 5, [68, 88], false);
+    } else if (theme === 'bg_sunset') {
+      wallBrick(cv, T, 10);
+      ivyCascade(cv, T, [
+        [24, 8, 8, [T.vine, T.vineD, T.vineD], T.vineHi, T.vineMid],
+        [44, 6, 7, [T.vine, T.vineD, T.vineD], T.vineHi, T.vineMid],
+        [72, 7, 9, [T.vine, T.vineD, T.vineD], T.vineHi, T.vineMid],
+        [94, 8, 8, [T.vine, T.vineD, T.vineD], T.vineHi, T.vineMid],
+        [109, 5, 6, [T.vine, T.vineD, T.vineD], T.vineHi, T.vineMid]
+      ], [[22, 7], [74, 8], [96, 6]], 10);
+    } else if (theme === 'bg_autumn') {
+      autumnTree(cv, T, 76);
+      fenceWood(cv, T, 11, null);
+      ivyCascade(cv, T, [
+        [26, 8, 6, [T.lf1, T.lf2, T.lfDeep], T.lfHi, T.lf3],
+        [47, 6, 5, [T.lf1, T.lf2, T.lfDeep], T.lfHi, T.lf3],
+        [98, 8, 6, [T.lf1, T.lf2, T.lfDeep], T.lfHi, T.lf3],
+        [110, 4, 4, [T.lf1, T.lf2, T.lfDeep], T.lfHi, T.lf3]
+      ], [[24, 5], [100, 5]], 11);
+    } else if (theme === 'bg_night') {
+      fenceLattice(cv, T, 10, 14, 4, null, true);
+    }
+
+    drawFloor(cv, T, theme);
+    for (x = LX; x <= RXc; x++) cv.px(x, ytop(x), T.grassSh);
+    drawFront(cv, T);
+    if (theme === 'bg_night') nightFireflies(cv, T);
+
+    /* 그리디 사각형 병합 → SVG rect (crispEdges) */
+    var g = cv.g, used = [], out = [], y;
     for (y = 0; y < RH; y++) { used.push(new Array(RW)); for (x = 0; x < RW; x++) used[y][x] = false; }
     for (y = 0; y < RH; y++) {
       x = 0;
