@@ -142,9 +142,9 @@ body.modal-open { overflow: hidden; }
 .g-bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #FFFDF8; filter: drop-shadow(0 1px 0 rgba(120, 88, 50, .35)); }
 .g-roam.say .g-bubble { opacity: 1; transform: translate(-50%, -4px); }
 .garden-empty {
-  position: absolute; left: 50%; top: 4%; transform: translateX(-50%); z-index: 9;
-  background: rgba(255, 253, 248, .94); border: 1px solid rgba(120, 88, 50, .22); border-radius: 999px; padding: 7px 15px;
-  font-size: 16px; font-weight: 700; color: var(--wood-ink); white-space: nowrap; pointer-events: none;
+  position: absolute; left: 50%; top: 1.8%; transform: translateX(-50%); z-index: 9;
+  background: rgba(255, 253, 248, .94); border: 1px solid rgba(120, 88, 50, .22); border-radius: 999px; padding: 6px 14px;
+  font-size: 15px; font-weight: 700; color: var(--wood-ink); white-space: nowrap; pointer-events: none;
   box-shadow: var(--shadow-sm);
 }
 .stage-foot { display: flex; gap: 8px; margin-top: 10px; }
