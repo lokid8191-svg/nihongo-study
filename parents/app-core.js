@@ -1,4 +1,4 @@
-/* 정원 산책 v2 — 상태·계산·동작·동기화 (엄마·아빠 정원 분리 / 역할 고정) */
+/* 정원 산책 v2 — 상태·계산·동작·동기화 (미미·두두 정원 분리 / 역할 고정) */
 (function () {
   var P = window.PARENTS;
   var CUR = window.PARENTS_CURRICULUM || [];
@@ -47,14 +47,14 @@
   APP.withObj = withObj;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   APP.esc = esc;
-  APP.ownerName = function (key) { return key === 'dad' ? '아빠' : '엄마'; };
+  APP.ownerName = function (key) { return key === 'dad' ? '두두' : '미미'; };
   APP.otherKey = function (k) { return k === 'mom' ? 'dad' : 'mom'; };
 
   /* ── 기본값·정규화 ────────────────────────── */
   function defaultUser(key) {
     var av = P.DEFAULT_AVATAR(key);
     return {
-      name: key === 'dad' ? '아빠' : '엄마', avatar: av, avatarOwned: [], stars: 0, dailyStars: {},
+      name: key === 'dad' ? '두두' : '미미', avatar: av, avatarOwned: [], stars: 0, dailyStars: {},
       study: { done: {} }, routines: P.DEFAULT_ROUTINES(), routineLog: {},
       streak: { count: 0, best: 0, last: '', awarded: [] }, updatedAt: 0
     };
@@ -81,7 +81,7 @@
     out.name = d.name;
     out.avatar = {};
     for (var k in d.avatar) out.avatar[k] = (u.avatar && typeof u.avatar[k] === 'string') ? u.avatar[k] : d.avatar[k];
-    // 예전(v4 이하) 아바타 ID는 역할별 기본 헤어·의상으로 정규화 (엄마 머리·옷 / 아빠 머리·옷 완전 분리)
+    // 예전(v4 이하) 아바타 ID는 역할별 기본 헤어·의상으로 정규화 (미미 머리·옷 / 두두 머리·옷 완전 분리)
     ['hair', 'outfit'].forEach(function (cat) {
       var v = out.avatar[cat];
       var legacy = P.LEGACY_AVATAR_MAP ? P.LEGACY_AVATAR_MAP[v] : null;
@@ -132,7 +132,7 @@
     if (theme && P.getGardenItem(theme.id).slot !== 'theme') theme = null;
     return { theme: theme, placed: placed, inventory: inv, updatedAt: Number(g.updatedAt) || 0 };
   }
-  /* 예전 공용 garden 하나뿐이던 자료는 by 를 보고 엄마·아빠 정원으로 나눠 옮김 */
+  /* 예전 공용 garden 하나뿐이던 자료는 by 를 보고 미미·두두 정원으로 나눠 옮김 */
   function migrateLegacyGarden(legacy) {
     legacy = (legacy && typeof legacy === 'object') ? legacy : {};
     var out = { mom: defaultGarden(), dad: defaultGarden() };
@@ -399,7 +399,7 @@
     local = normalizeDoc(local); remote = normalizeDoc(remote);
     var out = { version: Math.max(local.version, remote.version), updatedAt: Math.max(local.updatedAt, remote.updatedAt), gardens: {}, users: {} };
     ['mom', 'dad'].forEach(function (k) {
-      /* 엄마 정원과 아빠 정원은 따로따로 최신것을 고름 — 서로 덮어쓰지 않음 */
+      /* 미미 정원과 두두 정원은 따로따로 최신것을 고름 — 서로 덮어쓰지 않음 */
       var g = (remote.gardens[k].updatedAt > local.gardens[k].updatedAt) ? remote.gardens[k] : local.gardens[k];
       out.gardens[k] = g;
       out.gardens[k].updatedAt = Math.max(local.gardens[k].updatedAt, remote.gardens[k].updatedAt);

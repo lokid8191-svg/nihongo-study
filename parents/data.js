@@ -11,14 +11,14 @@ PARENTS.AVATAR_CATS = [
 ];
 
 PARENTS.AVATAR_ITEMS = [
-  /* ── 머리 — 엄마 전용 5종 ── */
-  { id: 'hair_m_cbob', cat: 'hair', role: 'mom', name: '우아한 C컬 단발', price: 0, desc: '엄마의 기본 머리 · 단정한 C컬 단발' },
+  /* ── 머리 — 미미 전용 5종 ── */
+  { id: 'hair_m_cbob', cat: 'hair', role: 'mom', name: '우아한 C컬 단발', price: 0, desc: '미미의 기본 머리 · 단정한 C컬 단발' },
   { id: 'hair_m_wave', cat: 'hair', role: 'mom', name: '포근한 긴 웨이브', price: 35, desc: '어깨 아래로 잔잔하게 흐르는 긴 웨이브' },
   { id: 'hair_m_bun', cat: 'hair', role: 'mom', name: '사랑스러운 로우 번', price: 35, desc: '목덜미에 동그랗게 모은 로우 번' },
   { id: 'hair_m_bob', cat: 'hair', role: 'mom', name: '산뜻한 레이어드 보브', price: 40, desc: '가볍게 층을 낸 산뜻한 보브' },
   { id: 'hair_m_perm', cat: 'hair', role: 'mom', name: '부드러운 펌 단발', price: 40, desc: '잔잔한 웨이브가 둥글게 도는 펌 단발' },
-  /* ── 머리 — 아빠 전용 5종 ── */
-  { id: 'hair_d_dandy', cat: 'hair', role: 'dad', name: '깔끔한 댄디 컷', price: 0, desc: '아빠의 기본 머리 · 깔끔한 옆가르마' },
+  /* ── 머리 — 두두 전용 5종 ── */
+  { id: 'hair_d_dandy', cat: 'hair', role: 'dad', name: '깔끔한 댄디 컷', price: 0, desc: '두두의 기본 머리 · 깔끔한 옆가르마' },
   { id: 'hair_d_part', cat: 'hair', role: 'dad', name: '부드러운 가르마 펌', price: 35, desc: '볼륨을 살린 6:4 가르마 펌' },
   { id: 'hair_d_regent', cat: 'hair', role: 'dad', name: '젠틀 리젠트 컷', price: 40, desc: '앞머리를 단정하게 올린 리젠트 컷' },
   { id: 'hair_d_silver', cat: 'hair', role: 'dad', name: '포근한 실버 웨이브', price: 40, desc: '은은한 실버빛의 포근한 웨이브' },
@@ -28,15 +28,15 @@ PARENTS.AVATAR_ITEMS = [
   { id: 'face_happy', cat: 'face', name: '환한 웃음', price: 25, desc: '눈이 접혀지는 활짝 웃음' },
   { id: 'face_wink', cat: 'face', name: '윙크', price: 30, desc: '한쪽 눈을 찡긋' },
   { id: 'face_heart', cat: 'face', name: '하트 눈', price: 35, desc: '눈에 하트가 반짝반짝' },
-  /* ── 옷 — 엄마 전용 6종 ── */
-  { id: 'outfit_m_cardigan', cat: 'outfit', role: 'mom', name: '플라워 가디건&스커트', price: 0, desc: '엄마의 기본 옷 · 꽃 자수 가디건과 플리츠 스커트' },
+  /* ── 옷 — 미미 전용 6종 ── */
+  { id: 'outfit_m_cardigan', cat: 'outfit', role: 'mom', name: '플라워 가디건&스커트', price: 0, desc: '미미의 기본 옷 · 꽃 자수 가디건과 플리츠 스커트' },
   { id: 'outfit_m_dress', cat: 'outfit', role: 'mom', name: '라벤더 원피스', price: 40, desc: '보랏빛이 은은한 봄날 원피스' },
   { id: 'outfit_m_apron', cat: 'outfit', role: 'mom', name: '정원사 린넨 앞치마', price: 45, desc: '정원 가꾸기 좋은 린넨 앞치마' },
   { id: 'outfit_m_knit', cat: 'outfit', role: 'mom', name: '아이보리 케이블 니트', price: 40, desc: '보드라운 케이블 무늬 니트' },
   { id: 'outfit_m_trench', cat: 'outfit', role: 'mom', name: '봄날 트렌치 코트', price: 50, desc: '산뜻한 봄날의 베이지 트렌치' },
   { id: 'outfit_m_home', cat: 'outfit', role: 'mom', name: '포근한 홈웨어 세트', price: 40, desc: '집에서 입기 편한 분홍 맨투맨 세트' },
-  /* ── 옷 — 아빠 전용 6종 ── */
-  { id: 'outfit_d_vest', cat: 'outfit', role: 'dad', name: '네이비 니트 조끼 셔츠', price: 0, desc: '아빠의 기본 옷 · 셔츠 위 네이비 니트 조끼' },
+  /* ── 옷 — 두두 전용 6종 ── */
+  { id: 'outfit_d_vest', cat: 'outfit', role: 'dad', name: '네이비 니트 조끼 셔츠', price: 0, desc: '두두의 기본 옷 · 셔츠 위 네이비 니트 조끼' },
   { id: 'outfit_d_flannel', cat: 'outfit', role: 'dad', name: '체크 플란넬 셔츠', price: 40, desc: '따뜻한 붉은 체크 플란넬 셔츠' },
   { id: 'outfit_d_garden', cat: 'outfit', role: 'dad', name: '카키 정원사 조끼', price: 45, desc: '주머니가 넉넉한 카키 정원사 조끼' },
   { id: 'outfit_d_polo', cat: 'outfit', role: 'dad', name: '클래식 카라 폴로', price: 40, desc: '단정한 하늘색 카라 폴로 셔츠' },
@@ -62,7 +62,7 @@ PARENTS.AVATAR_ITEMS = [
   { id: 'prop_teacup', cat: 'prop', name: '따뜻한 차', price: 30, desc: '김이 모락모락 따뜻한 차' }
 ];
 
-/* 역할별로 보여 줄 아바타 아이템 (엄마 화면에는 엄마 머리·옷만, 아빠 화면에는 아빠 머리·옷만) */
+/* 역할별로 보여 줄 아바타 아이템 (미미 화면에는 미미 머리·옷만, 두두 화면에는 두두 머리·옷만) */
 PARENTS.avatarItemsFor = function (key, cat) {
   var role = key === 'dad' ? 'dad' : 'mom';
   return PARENTS.AVATAR_ITEMS.filter(function (it) {

@@ -26,10 +26,10 @@
     if (m === 0 && d === 0) return '이번 주 첫 걸음이에요. 오늘 한 입부터 시작해 볼까요? 🌱';
     if (m === d) return '이번 주는 나란히 ' + m + '일! 서로 박수 쳐 주세요 👏';
     var leadKey = m > d ? 'mom' : 'dad';
-    var gap = Math.abs(m - d), lead = leadKey === 'mom' ? '엄마' : '아빠';
+    var gap = Math.abs(m - d), lead = leadKey === 'mom' ? '미미' : '두두';
     var tail = '';
     if (me === leadKey) tail = ' ' + lead + '가 앞서고 있어요. 오늘도 화이팅! 🌟';
-    else if (me) tail = ' ' + (me === 'mom' ? '엄마' : '아빠') + '도 조금만 더 하면 따라잡아요! 🌟';
+    else if (me) tail = ' ' + (me === 'mom' ? '미미' : '두두') + '도 조금만 더 하면 따라잡아요! 🌟';
     return '이번 주는 ' + lead + '가 ' + gap + '일 앞서고 있어요.' + tail;
   }
   function weekShort(mom, dad, me) {
@@ -37,7 +37,7 @@
     if (m === 0 && d === 0) return '첫 걸음! 오늘 한 입부터 🌱';
     if (m === d) return '나란히 ' + m + '일! 서로 박수 👏';
     var leadKey = m > d ? 'mom' : 'dad';
-    var lead = leadKey === 'mom' ? '엄마' : '아빠';
+    var lead = leadKey === 'mom' ? '미미' : '두두';
     var gap = Math.abs(m - d);
     if (me === leadKey) return lead + ' ' + gap + '일 앞서요 🌟';
     return lead + ' ' + gap + '일 앞서요 · 따라잡아요!';
@@ -92,8 +92,8 @@
         '<p class="w-sub">영어 한 모금, 루틴 한 조각<br>우리 가족 작은 정원</p>' +
         '<p class="w-q">누구세요?</p>' +
         '<div class="pick-row">' +
-          '<button class="pick-btn mom" data-action="pickProfile" data-user="mom"><span class="pick-art">' + ART.avatar('mom', mom.avatar) + '</span><b>👩 엄마</b></button>' +
-          '<button class="pick-btn dad" data-action="pickProfile" data-user="dad"><span class="pick-art">' + ART.avatar('dad', dad.avatar) + '</span><b>👨 아빠</b></button>' +
+          '<button class="pick-btn mom" data-action="pickProfile" data-user="mom"><span class="pick-art">' + ART.avatar('mom', mom.avatar) + '</span><b>👩 미미</b></button>' +
+          '<button class="pick-btn dad" data-action="pickProfile" data-user="dad"><span class="pick-art">' + ART.avatar('dad', dad.avatar) + '</span><b>👨 두두</b></button>' +
         '</div>' +
         '<button class="pick-btn admin-link" data-action="pickProfile" data-user="admin">👀 자녀 확인 (세온)</button>' +
         '<p class="w-note">한 번 고르면 이 폰에서는 그 화면만 보여요.<br>바꿀 때는 ⚙️ 설정 맨 아래에서 다시 고를 수 있어요.</p>' +
@@ -224,7 +224,7 @@
   /* ── 자녀 확인(관리) 화면 ────────────────── */
   function adminHeaderHTML() {
     return '<header class="hud admin-hud"><div class="hud-row">' +
-      '<div class="hud-who admin-who"><b>👀 자녀 확인</b><small>엄마·아빠의 오늘 기록과 정원</small></div>' +
+      '<div class="hud-who admin-who"><b>👀 자녀 확인</b><small>미미·두두의 오늘 기록과 정원</small></div>' +
       '<button class="hud-gear" data-action="openSettings" aria-label="세온 설정"><span>⚙️</span></button>' +
     '</div></header>';
   }
@@ -278,7 +278,7 @@
     var mom = APP.state.users.mom, dad = APP.state.users.dad;
     var conn = Sync.isConnected();
     var syncInfo = conn ? ('🔄 ' + esc(APP.syncStatusText())) : '이 기기의 기록만 보고 있어요. ⚙️ 세온 설정에서 연결하면 두 분의 최신 기록을 받아요.';
-    var html = '<section class="card admin-intro"><h2>오늘의 우리 가족</h2><p>엄마·아빠의 영어 공부와 루틴, 각자의 정원을 한눈에 볼 수 있어요.</p>' +
+    var html = '<section class="card admin-intro"><h2>오늘의 우리 가족</h2><p>미미·두두의 영어 공부와 루틴, 각자의 정원을 한눈에 볼 수 있어요.</p>' +
       '<div class="sync-line">' + syncInfo + '</div>' +
       '<div class="btn-row" style="margin-top:10px">' +
         (conn ? '<button class="btn btn-ghost btn-sm" data-action="settingsSync">🔄 지금 맞추기</button>' : '') +
@@ -309,8 +309,8 @@
     rows += '<div class="wk-row"><span class="wk-label">오늘 루틴</span>' + cells(function (u) { var s = APP.todayRoutineStats(u); return s.total ? (s.done + '/' + s.total) : '없음'; }) + '</div>';
     return '<div class="wk-board">' +
         '<div class="wk-row wk-head"><span class="wk-label"></span>' +
-          '<b class="wk-val' + (me === 'mom' ? ' me' : '') + '">👩 엄마</b>' +
-          '<b class="wk-val' + (me === 'dad' ? ' me' : '') + '">👨 아빠</b></div>' +
+          '<b class="wk-val' + (me === 'mom' ? ' me' : '') + '">👩 미미</b>' +
+          '<b class="wk-val' + (me === 'dad' ? ' me' : '') + '">👨 두두</b></div>' +
         rows +
       '</div>';
   }
@@ -531,7 +531,7 @@
     return popHead('🧺 보관함') + '<div class="rt-manage">' + rows + '</div>' + footClose();
   }
 
-  /* ── 꾸미기(옷장) 팝업 — 엄마 화면엔 엄마 헤어·옷만, 아빠 화면엔 아빠 헤어·옷만 ── */
+  /* ── 꾸미기(옷장) 팝업 — 미미 화면엔 미미 헤어·옷만, 두두 화면엔 두두 헤어·옷만 ── */
   function sheetClosetHTML() {
     var u = APP.activeUser(), key = APP.profile, cat = APP.avCat;
     var items = P.avatarItemsFor(key, cat);
@@ -556,9 +556,9 @@
       return '<button class="cat-tab' + (c.id === cat ? ' on' : '') + '" data-action="avCat" data-cat="' + c.id + '">' + c.icon + ' ' + c.label + '</button>';
     }).join('');
     var isMom = key === 'mom';
-    return popHead('👗 ' + esc(u.name) + '의 미니미 꾸미기', isMom ? '엄마 헤어·의상' : '아빠 헤어·의상') +
+    return popHead('👗 ' + esc(u.name) + '의 미니미 꾸미기', isMom ? '미미 헤어·의상' : '두두 헤어·의상') +
       '<section class="av-stage"><div class="av-stage-art">' + ART.avatar(key, u.avatar) + '</div>' +
-        '<div class="av-stage-info"><h4>' + esc(u.name) + '의 미니미</h4><p>별 <b>⭐ ' + u.stars + '</b>개로 ' + (isMom ? '엄마 취향 헤어·옷' : '아빠 취향 헤어·옷') + '과 표정·모자·안경·소품을 바꿔 보세요.</p>' +
+        '<div class="av-stage-info"><h4>' + esc(u.name) + '의 미니미</h4><p>별 <b>⭐ ' + u.stars + '</b>개로 ' + (isMom ? '미미 취향 헤어·옷' : '두두 취향 헤어·옷') + '과 표정·모자·안경·소품을 바꿔 보세요.</p>' +
         '<div class="av-stage-links"><button class="chip-btn" data-action="openShop">🛍️ 정원 상점</button><button class="chip-btn" data-action="openInventory">🧺 보관함</button></div></div></section>' +
       '<div class="cat-tabs">' + tabs + '</div>' +
       '<div class="av-grid">' + cards + '</div>' +
@@ -587,7 +587,7 @@
       (conn ? '<div class="set-row"><span>마지막 확인</span><b>' + (last ? esc(APP.timeAgo(last)) : '–') + '</b></div>' : '') +
       (err ? '<div class="set-row"><span>최근 오류</span><b class="err">' + esc(err) + '</b></div>' : '');
     return popHead('⚙️ 세온 설정') +
-      '<p class="sheet-note">세온 님이 쓰는 비밀 연결 설정이에요. 부모님 기록은 엄마·아빠 정원이 따로 저장돼요.</p>' +
+      '<p class="sheet-note">세온 님이 쓰는 비밀 연결 설정이에요. 부모님 기록은 미미·두두 정원이 따로 저장돼요.</p>' +
       '<div class="set-status">' + rows + '</div>' +
       '<label class="field-label" for="setToken">' + (conn ? '토큰 바꾸기' : 'GitHub 토큰') + ' <span>이 기기에만 저장돼요</span></label>' +
       '<input class="field" id="setToken" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + (conn ? '바꿀 때만 새 토큰을 붙여넣어요' : 'github_pat_…') + '">' +
