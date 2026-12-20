@@ -1,4 +1,4 @@
-/* 정원 산책 — 상태·계산·동작·동기화 */
+/* 정원 산책 v2 — 상태·계산·동작·동기화 (엄마·아빠 정원 분리 / 역할 고정) */
 (function () {
   var P = window.PARENTS;
   var CUR = window.PARENTS_CURRICULUM || [];
@@ -7,7 +7,7 @@
 
   var APP = window.APP = {
     LS_DATA: LS_DATA, LS_PROFILE: LS_PROFILE,
-    state: null, profile: null, tab: 'home', sheet: null, confirm: null,
+    state: null, profile: null, sheet: null, confirm: null,
     celebrate: null, reviewDay: null,
     study: { day: null, profile: null, answers: [null, null], firstTry: [false, false] },
     shopCat: 'flower', avCat: 'hair', routineForm: null,
@@ -41,6 +41,8 @@
   APP.timeAgo = timeAgo;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   APP.esc = esc;
+  APP.ownerName = function (key) { return key === 'dad' ? '아빠' : '엄마'; };
+  APP.otherKey = function (k) { return k === 'mom' ? 'dad' : 'mom'; };
 
   /* ── 기본값·정규화 ────────────────────────── */
   function defaultUser(key) {
@@ -51,8 +53,13 @@
       streak: { count: 0, best: 0, last: '', awarded: [] }, updatedAt: 0
     };
   }
+  function defaultGarden() { return { theme: null, placed: {}, inventory: [], updatedAt: 0 }; }
   function defaultState() {
-    return { version: 0, updatedAt: 0, garden: { theme: null, placed: {}, inventory: [], updatedAt: 0 }, users: { mom: defaultUser('mom'), dad: defaultUser('dad') } };
+    return {
+      version: 2, updatedAt: 0,
+      gardens: { mom: defaultGarden(), dad: defaultGarden() },
+      users: { mom: defaultUser('mom'), dad: defaultUser('dad') }
+    };
   }
   function normalizeDays(arr) {
     if (!Array.isArray(arr)) return [];
@@ -68,6 +75,10 @@
     out.name = d.name;
     out.avatar = {};
     for (var k in d.avatar) out.avatar[k] = (u.avatar && typeof u.avatar[k] === 'string') ? u.avatar[k] : d.avatar[k];
+    // 예전 아바타 키가 남아 있으면 기본값으로 되돌림
+    if (!P.getAvatarItem(out.avatar.hair)) out.avatar.hair = d.avatar.hair;
+    if (!P.getAvatarItem(out.avatar.face)) out.avatar.face = d.avatar.face;
+    if (!P.getAvatarItem(out.avatar.outfit)) out.avatar.outfit = d.avatar.outfit;
     out.avatarOwned = Array.isArray(u.avatarOwned) ? u.avatarOwned.filter(function (x) { return typeof x === 'string'; }) : [];
     out.stars = Math.max(0, Number(u.stars) || 0);
     out.dailyStars = {};
@@ -92,24 +103,55 @@
     return out;
   }
   var PLACE_SLOTS = ['big1', 'big2', 'mid1', 'mid2', 'mid3', 'front1', 'front2', 'pet1', 'pet2', 'path'];
-  function normEntry(e, fallbackBy) {
-    if (e && typeof e === 'object' && typeof e.id === 'string' && P.getGardenItem(e.id)) return { id: e.id, by: e.by === 'dad' ? 'dad' : (e.by === 'mom' ? 'mom' : fallbackBy) };
+  /* 정원의 모든 아이템은 그 정원 주인(owner)의 것 */
+  function normEntry(e, owner) {
+    if (e && typeof e === 'object' && typeof e.id === 'string' && P.getGardenItem(e.id)) return { id: e.id, by: owner };
     return null;
   }
-  function normalizeGarden(g) {
+  function normalizeGarden(g, owner) {
     g = (g && typeof g === 'object') ? g : {};
     var placed = {}, src = (g.placed && typeof g.placed === 'object') ? g.placed : {};
-    PLACE_SLOTS.forEach(function (s) { var e = normEntry(src[s], 'mom'); if (e) placed[s] = e; });
+    PLACE_SLOTS.forEach(function (s) { var e = normEntry(src[s], owner); if (e) placed[s] = e; });
     var inv = [];
-    if (Array.isArray(g.inventory)) g.inventory.forEach(function (e) { var n = normEntry(e, 'mom'); if (n) inv.push(n); });
-    var theme = normEntry(g.theme, 'mom');
+    if (Array.isArray(g.inventory)) g.inventory.forEach(function (e) { var n = normEntry(e, owner); if (n) inv.push(n); });
+    var theme = normEntry(g.theme, owner);
     if (theme && P.getGardenItem(theme.id).slot !== 'theme') theme = null;
     return { theme: theme, placed: placed, inventory: inv, updatedAt: Number(g.updatedAt) || 0 };
+  }
+  /* 예전 공용 garden 하나뿐이던 자료는 by 를 보고 엄마·아빠 정원으로 나눠 옮김 */
+  function migrateLegacyGarden(legacy) {
+    legacy = (legacy && typeof legacy === 'object') ? legacy : {};
+    var out = { mom: defaultGarden(), dad: defaultGarden() };
+    var ts = Number(legacy.updatedAt) || 0;
+    var src = (legacy.placed && typeof legacy.placed === 'object') ? legacy.placed : {};
+    PLACE_SLOTS.forEach(function (s) {
+      var e = normEntry(src[s], (src[s] && src[s].by === 'dad') ? 'dad' : 'mom'); if (!e) return;
+      var owner = e.by === 'dad' ? 'dad' : 'mom';
+      if (out[owner].placed[s]) out[owner].inventory.push({ id: e.id, by: owner });
+      else out[owner].placed[s] = e;
+    });
+    if (Array.isArray(legacy.inventory)) legacy.inventory.forEach(function (e) {
+      var n = normEntry(e, (e && e.by === 'dad') ? 'dad' : 'mom'); if (n) out[n.by === 'dad' ? 'dad' : 'mom'].inventory.push(n);
+    });
+    var lt = normEntry(legacy.theme, (legacy.theme && legacy.theme.by === 'dad') ? 'dad' : 'mom');
+    if (lt && P.getGardenItem(lt.id).slot === 'theme') out[lt.by === 'dad' ? 'dad' : 'mom'].theme = lt;
+    out.mom.updatedAt = ts; out.dad.updatedAt = ts;
+    return out;
   }
   function normalizeDoc(doc) {
     doc = (doc && typeof doc === 'object') ? doc : {};
     var users = (doc.users && typeof doc.users === 'object') ? doc.users : {};
-    return { version: Number(doc.version) || 0, updatedAt: Number(doc.updatedAt) || 0, garden: normalizeGarden(doc.garden), users: { mom: normalizeUser(users.mom, 'mom'), dad: normalizeUser(users.dad, 'dad') } };
+    var gardens;
+    if (doc.gardens && typeof doc.gardens === 'object') {
+      gardens = { mom: normalizeGarden(doc.gardens.mom, 'mom'), dad: normalizeGarden(doc.gardens.dad, 'dad') };
+    } else {
+      gardens = migrateLegacyGarden(doc.garden);
+    }
+    return {
+      version: Number(doc.version) || 0, updatedAt: Number(doc.updatedAt) || 0,
+      gardens: gardens,
+      users: { mom: normalizeUser(users.mom, 'mom'), dad: normalizeUser(users.dad, 'dad') }
+    };
   }
   APP.normalizeDoc = normalizeDoc;
 
@@ -123,11 +165,14 @@
     return defaultState();
   };
   APP.defaultState = defaultState;
+  APP.defaultGarden = defaultGarden;
 
-  /* ── 활성 사용자 & 계산 ───────────────────── */
+  /* ── 역할·정원 접근 ───────────────────────── */
   APP.isParent = function () { return APP.profile === 'mom' || APP.profile === 'dad'; };
   APP.activeUser = function () { return APP.isParent() ? APP.state.users[APP.profile] : null; };
-  APP.otherKey = function (k) { return k === 'mom' ? 'dad' : 'mom'; };
+  APP.gardenOf = function (key) { return APP.state.gardens[key === 'dad' ? 'dad' : 'mom']; };
+  APP.activeGarden = function () { return APP.isParent() ? APP.gardenOf(APP.profile) : null; };
+  APP.gardenOwner = function () { return APP.profile === 'dad' ? 'dad' : 'mom'; };
   APP.studiedToday = function (u) { var t = todayKey(), done = u.study.done; for (var k in done) if (done[k] && done[k].date === t) return true; return false; };
   APP.doneCount = function (u) { return Object.keys(u.study.done).length; };
   APP.allDone = function (u) { return APP.doneCount(u) >= CUR.length; };
@@ -199,26 +244,45 @@
     list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     return list.slice(0, 5);
   };
-  APP.activeTheme = function () { var t = APP.state.garden.theme; return (t && t.id) || 'bg_morning'; };
-  APP.placedOf = function (id) { var out = [], p = APP.state.garden.placed; for (var s in p) if (p[s] && p[s].id === id) out.push(s); return out; };
-  APP.inventoryOf = function (id) { return APP.state.garden.inventory.filter(function (e) { return e.id === id; }); };
-  APP.itemState = function (item) {
-    var g = APP.state.garden;
+
+  /* ── 정원 아이템 상태·계산 (정원 주인 key 기준) ── */
+  APP.activeTheme = function (key) {
+    var g = key ? APP.gardenOf(key) : APP.activeGarden();
+    var t = g && g.theme; return (t && t.id) || 'bg_morning';
+  };
+  APP.themeName = function (key) {
+    var it = P.getGardenItem(APP.activeTheme(key)); return it ? it.name : '아침 정원';
+  };
+  APP.placedOf = function (id, key) {
+    var g = key ? APP.gardenOf(key) : APP.activeGarden(); if (!g) return [];
+    var out = [], p = g.placed; for (var s in p) if (p[s] && p[s].id === id) out.push(s); return out;
+  };
+  APP.inventoryOf = function (id, key) {
+    var g = key ? APP.gardenOf(key) : APP.activeGarden(); if (!g) return [];
+    return g.inventory.filter(function (e) { return e.id === id; });
+  };
+  APP.itemState = function (item, key) {
+    var g = key ? APP.gardenOf(key) : APP.activeGarden(); if (!g) return { owned: false, where: null, count: 0 };
     if (item.slot === 'theme') {
       if (g.theme && g.theme.id === item.id) return { owned: true, where: 'theme', count: 1 };
-      var inv = APP.inventoryOf(item.id);
+      var inv = APP.inventoryOf(item.id, key);
       return inv.length ? { owned: true, where: 'inventory', count: inv.length } : { owned: false, where: null, count: 0 };
     }
-    var pl = APP.placedOf(item.id), iv = APP.inventoryOf(item.id), n = pl.length + iv.length;
+    var pl = APP.placedOf(item.id, key), iv = APP.inventoryOf(item.id, key), n = pl.length + iv.length;
     if (!n) return { owned: false, where: null, count: 0 };
     return { owned: true, where: pl.length ? 'placed' : 'inventory', count: n, slots: pl };
   };
   APP.userGardenOwnedCount = function (key) {
-    var n = 0, p = APP.state.garden.placed;
-    for (var s in p) if (p[s] && p[s].by === key) n++;
-    if (APP.state.garden.theme && APP.state.garden.theme.by === key) n++;
-    APP.state.garden.inventory.forEach(function (e) { if (e.by === key) n++; });
+    var g = APP.gardenOf(key), n = 0;
+    for (var s in g.placed) if (g.placed[s]) n++;
+    if (g.theme) n++;
+    g.inventory.forEach(function () { n++; });
     return n;
+  };
+  APP.gardenSummary = function (key) {
+    var g = APP.gardenOf(key), placed = 0, pets = 0;
+    for (var s in g.placed) { if (!g.placed[s]) continue; placed++; if (s.indexOf('pet') === 0) pets++; }
+    return { placed: placed, pets: pets, inventory: g.inventory.length, owned: APP.userGardenOwnedCount(key) };
   };
   APP.isAvatarOwned = function (u, item) { return item.price === 0 || u.avatarOwned.indexOf(item.id) >= 0; };
   APP.userAvatarOwnedCount = function (key) {
@@ -293,7 +357,7 @@
     } catch (e) { APP.toast && APP.toast('소리를 재생하지 못했어요'); }
   };
 
-  /* ── 동기화 ──────────────────────────────── */
+  /* ── 동기화 (정원·사용자 각각 최신 updatedAt 기준 병합) ── */
   var Sync = window.Sync;
   var syncState = { busy: false, again: false, timer: null };
 
@@ -302,9 +366,14 @@
     if (Array.isArray(x)) return '[' + x.map(stableStr).join(',') + ']';
     return '{' + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ':' + stableStr(x[k]); }).join(',') + '}';
   }
+  function canonGarden(g) {
+    var out = { theme: g.theme || null, placed: {}, inventory: g.inventory || [], updatedAt: g.updatedAt || 0 };
+    PLACE_SLOTS.forEach(function (s) { if (g.placed && g.placed[s]) out.placed[s] = g.placed[s]; });
+    return out;
+  }
   function canonDoc(doc) {
-    var g = doc.garden || {}, out = { version: doc.version || 0, updatedAt: doc.updatedAt || 0, garden: { theme: g.theme || null, placed: {}, inventory: g.inventory || [], updatedAt: g.updatedAt || 0 }, users: {} };
-    PLACE_SLOTS.forEach(function (s) { if (g.placed && g.placed[s]) out.garden.placed[s] = g.placed[s]; });
+    var out = { version: doc.version || 0, updatedAt: doc.updatedAt || 0, gardens: {}, users: {} };
+    ['mom', 'dad'].forEach(function (k) { out.gardens[k] = canonGarden(doc.gardens[k]); });
     ['mom', 'dad'].forEach(function (k) {
       var u = doc.users[k];
       out.users[k] = { name: u.name, avatar: u.avatar, avatarOwned: u.avatarOwned, stars: u.stars, dailyStars: u.dailyStars, study: u.study, routines: u.routines, routineLog: u.routineLog, streak: u.streak, updatedAt: u.updatedAt };
@@ -314,10 +383,14 @@
   APP.sameContent = function (a, b) { return stableStr(canonDoc(a)) === stableStr(canonDoc(b)); };
   APP.mergeDoc = function (local, remote) {
     local = normalizeDoc(local); remote = normalizeDoc(remote);
-    var out = { version: Math.max(local.version, remote.version), updatedAt: Math.max(local.updatedAt, remote.updatedAt), garden: null, users: {} };
-    out.garden = (remote.garden.updatedAt > local.garden.updatedAt) ? remote.garden : local.garden;
-    out.garden.updatedAt = Math.max(local.garden.updatedAt, remote.garden.updatedAt);
-    ['mom', 'dad'].forEach(function (k) { out.users[k] = (remote.users[k].updatedAt > local.users[k].updatedAt) ? remote.users[k] : local.users[k]; });
+    var out = { version: Math.max(local.version, remote.version), updatedAt: Math.max(local.updatedAt, remote.updatedAt), gardens: {}, users: {} };
+    ['mom', 'dad'].forEach(function (k) {
+      /* 엄마 정원과 아빠 정원은 따로따로 최신것을 고름 — 서로 덮어쓰지 않음 */
+      var g = (remote.gardens[k].updatedAt > local.gardens[k].updatedAt) ? remote.gardens[k] : local.gardens[k];
+      out.gardens[k] = g;
+      out.gardens[k].updatedAt = Math.max(local.gardens[k].updatedAt, remote.gardens[k].updatedAt);
+      out.users[k] = (remote.users[k].updatedAt > local.users[k].updatedAt) ? remote.users[k] : local.users[k];
+    });
     return out;
   };
 
@@ -369,11 +442,19 @@
   APP.afterChange = function (opts) {
     APP.persistLocal();
     if (APP.renderApp) APP.renderApp({ keepScroll: true });
-    if (APP.renderSheet) APP.renderSheet({ quiet: true });
+    if (APP.renderSheet) APP.renderSheet({ quiet: true, keepScroll: true });
     APP.schedulePush();
   };
   APP.bumpUser = function (key) { APP.state.users[key].updatedAt = Date.now(); APP.state.updatedAt = Date.now(); };
-  APP.bumpGarden = function () { APP.state.garden.updatedAt = Date.now(); APP.state.updatedAt = Date.now(); };
+  APP.bumpGarden = function (key) {
+    var k = key || APP.gardenOwner();
+    APP.state.gardens[k].updatedAt = Date.now();
+    APP.state.updatedAt = Date.now();
+  };
+  APP.bumpBothGardens = function () {
+    var t = Date.now();
+    APP.state.gardens.mom.updatedAt = t; APP.state.gardens.dad.updatedAt = t; APP.state.updatedAt = t;
+  };
 
   APP.syncStatusText = function () {
     if (!Sync.isConnected()) return '이 기기에만 저장하는 중';
@@ -383,21 +464,41 @@
     return '마지막 확인 ' + timeAgo(last);
   };
 
-  /* ── 프로필 ──────────────────────────────── */
+  /* ── 역할(프로필) — 한 번 정하면 그 화면에 고정 ── */
+  function clearTransient() {
+    APP.sheet = null; APP.confirm = null; APP.celebrate = null; APP.reviewDay = null; APP.routineForm = null;
+    APP.study = { day: null, profile: null, answers: [null, null], firstTry: [false, false] };
+  }
   APP.setProfile = function (key) {
     if (['mom', 'dad', 'admin'].indexOf(key) < 0) return;
     APP.profile = key;
     try { localStorage.setItem(LS_PROFILE, key); } catch (e) {}
-    APP.tab = 'home'; APP.sheet = null; APP.confirm = null; APP.celebrate = null; APP.reviewDay = null; APP.routineForm = null;
-    APP.study = { day: null, profile: null, answers: [null, null], firstTry: [false, false] };
+    clearTransient();
     if (APP.renderApp) APP.renderApp();
+    if (APP.renderSheet) APP.renderSheet();
     if (key === 'admin' && Sync.isConnected()) APP.syncRound(false);
     window.scrollTo(0, 0);
   };
-  APP.setTab = function (tab) {
-    APP.tab = tab;
+  APP.resetProfile = function () {
+    APP.profile = null;
+    try { localStorage.removeItem(LS_PROFILE); } catch (e) {}
+    clearTransient();
     if (APP.renderApp) APP.renderApp();
+    if (APP.renderSheet) APP.renderSheet();
     window.scrollTo(0, 0);
+  };
+
+  /* ── 팝업(코지 패널) 열기·닫기 ─────────────── */
+  APP.openSheet = function (type, extra) {
+    var sh = { type: type };
+    if (extra) for (var k in extra) sh[k] = extra[k];
+    APP.sheet = sh;
+    if (APP.renderSheet) APP.renderSheet();
+  };
+  APP.closeSheet = function () {
+    if (APP.sheet && APP.sheet.type === 'study') APP.celebrate = null;
+    APP.sheet = null; APP.confirm = null; APP.routineForm = null;
+    if (APP.renderSheet) APP.renderSheet();
   };
 
   /* ── 출석(연속) ──────────────────────────── */
@@ -451,8 +552,7 @@
     } else {
       APP.routineForm = { id: null, name: '', icon: '🌱', days: [1, 2, 3, 4, 5, 6, 0] };
     }
-    APP.sheet = { type: 'routineForm' };
-    if (APP.renderSheet) APP.renderSheet();
+    APP.openSheet('routineForm');
   };
   APP.saveRoutineForm = function () {
     var u = APP.activeUser(); if (!u || !APP.routineForm) return;
@@ -509,6 +609,7 @@
     var q = APP.buildQuiz(entry, day)[qIdx];
     APP.study.answers[qIdx] = optIdx;
     APP.study.firstTry[qIdx] = (optIdx === q.answer);
+    if (APP.renderSheet) APP.renderSheet({ quiet: true, keepScroll: true });
     if (APP.renderApp) APP.renderApp({ keepScroll: true });
   };
   APP.finishStudy = function () {
@@ -521,7 +622,7 @@
       APP.toast('오늘의 영어로 돌아와서 마쳐요');
       APP.reviewDay = null;
       APP.study = { day: null, profile: null, answers: [null, null], firstTry: [false, false] };
-      if (APP.renderApp) APP.renderApp({ keepScroll: true });
+      if (APP.renderSheet) APP.renderSheet();
       return;
     }
     if (APP.study.answers[0] === null || APP.study.answers[1] === null) {
@@ -542,7 +643,7 @@
     APP.reviewDay = null;
     APP.bumpUser(APP.profile);
     APP.afterChange();
-    window.scrollTo(0, 0);
+    var panel = document.querySelector('.pop-panel'); if (panel) panel.scrollTop = 0;
     APP.toast('오늘의 영어 완료! ⭐ +' + stars);
   };
   APP.setReviewDay = function (day) {
@@ -551,43 +652,44 @@
     APP.reviewDay = (n && n !== APP.todayStudyDay(u)) ? n : null;
     APP.celebrate = null;
     APP.study = { day: null, profile: null, answers: [null, null], firstTry: [false, false] };
-    if (APP.renderApp) APP.renderApp();
-    window.scrollTo(0, 0);
+    if (APP.renderApp) APP.renderApp({ keepScroll: true });
+    if (APP.renderSheet) APP.renderSheet();
   };
 
-  /* ── 정원 상점·배치 ──────────────────────── */
-  function firstFreeSlot(slotType) {
+  /* ── 정원 상점·배치 (내 정원에서만) ────────── */
+  function firstFreeSlot(slotType, g) {
     var ids = P.SLOT_IDS[slotType] || [];
-    for (var i = 0; i < ids.length; i++) if (!APP.state.garden.placed[ids[i]]) return ids[i];
+    for (var i = 0; i < ids.length; i++) if (!g.placed[ids[i]]) return ids[i];
     return null;
   }
   APP.buyGardenItem = function (itemId) {
     var u = APP.activeUser(); if (!u) return;
+    var g = APP.activeGarden(); if (!g) return;
+    var owner = APP.gardenOwner();
     var item = P.getGardenItem(itemId); if (!item) return;
     if (u.stars < item.price) { APP.toast('별이 ' + (item.price - u.stars) + '개 더 필요해요'); return; }
     u.stars -= item.price;
-    var entry = { id: itemId, by: APP.profile };
-    APP.bumpUser(APP.profile);
-    var g = APP.state.garden;
+    var entry = { id: itemId, by: owner };
+    APP.bumpUser(owner);
     if (item.slot === 'theme') {
       if (g.theme) g.inventory.push(g.theme);
       g.theme = entry;
-      APP.bumpGarden();
+      APP.bumpGarden(owner);
       APP.sheet = null;
       APP.afterChange();
-      APP.toast('정원 배경이 ‘' + item.name + '’(으)로 바뀌었어요!');
+      APP.toast(APP.ownerName(owner) + ' 정원 배경이 ‘' + item.name + '’(으)로 바뀌었어요!');
       return;
     }
-    var free = firstFreeSlot(item.slot);
+    var free = firstFreeSlot(item.slot, g);
     if (free) {
       g.placed[free] = entry;
-      APP.bumpGarden();
+      APP.bumpGarden(owner);
       APP.sheet = null;
       APP.afterChange();
       APP.toast(item.name + '을(를) ' + P.SLOT_LABEL[free] + '에 놓았어요!');
     } else {
       g.inventory.push(entry);
-      APP.bumpGarden();
+      APP.bumpGarden(owner);
       APP.persistLocal();
       APP.sheet = { type: 'spotpick', entry: entry, itemId: itemId, fromInv: g.inventory.length - 1 };
       if (APP.renderApp) APP.renderApp({ keepScroll: true });
@@ -601,52 +703,59 @@
   };
   APP.placeAt = function (slot) {
     var sh = APP.sheet; if (!sh || sh.type !== 'spotpick') return;
+    var g = APP.activeGarden(); if (!g) return;
+    var owner = APP.gardenOwner();
     var item = P.getGardenItem(sh.entry.id); if (!item) return;
     if (item.slot !== 'theme' && (P.SLOT_IDS[item.slot] || []).indexOf(slot) < 0) return;
-    var g = APP.state.garden;
-    var entry = { id: sh.entry.id, by: sh.entry.by };
+    var entry = { id: sh.entry.id, by: owner };
     var old = g.placed[slot] || null;
     if (item.slot === 'theme') {
       if (g.theme) g.inventory.push(g.theme);
       g.theme = entry;
     } else {
-      if (sh.fromInv !== undefined && g.inventory[sh.fromInv]) g.inventory.splice(sh.fromInv, 1);
-      if (sh.fromSlot && g.placed[sh.fromSlot]) delete g.placed[sh.fromSlot];
-      if (old) g.inventory.push(old);
+      if (sh.fromInv !== undefined && g.inventory[sh.fromInv]) {
+        // 보관함에서 꺼낼 때는 인덱스가 바뀌지 않도록 먼저 제거
+        g.inventory.splice(sh.fromInv, 1);
+      }
+      if (sh.fromSlot && g.placed[sh.fromSlot] && sh.fromSlot !== slot) delete g.placed[sh.fromSlot];
+      if (old && !(sh.fromSlot === slot)) g.inventory.push(old);
       g.placed[slot] = entry;
     }
-    APP.bumpGarden();
+    APP.bumpGarden(owner);
     APP.sheet = null;
     APP.afterChange();
     APP.toast(item.name + '을(를) ' + P.SLOT_LABEL[slot] + '에 놓았어요!');
   };
   APP.removeToInventory = function (slot) {
-    var g = APP.state.garden; var e = g.placed[slot]; if (!e) return;
+    var g = APP.activeGarden(); if (!g) return;
+    var e = g.placed[slot]; if (!e) return;
     delete g.placed[slot]; g.inventory.push(e);
-    APP.bumpGarden();
+    APP.bumpGarden(APP.gardenOwner());
     APP.sheet = null;
     APP.afterChange();
     APP.toast('보관함에 넣었어요');
   };
   APP.placeFromInventory = function (idx) {
-    var g = APP.state.garden; var e = g.inventory[idx]; if (!e) return;
+    var g = APP.activeGarden(); if (!g) return;
+    var owner = APP.gardenOwner();
+    var e = g.inventory[idx]; if (!e) return;
     var item = P.getGardenItem(e.id); if (!item) return;
     if (item.slot === 'theme') {
       if (g.theme) g.inventory.push(g.theme);
       g.inventory.splice(idx, 1);
-      g.theme = { id: e.id, by: e.by };
-      APP.bumpGarden(); APP.sheet = null; APP.afterChange();
+      g.theme = { id: e.id, by: owner };
+      APP.bumpGarden(owner); APP.sheet = null; APP.afterChange();
       APP.toast('정원 배경이 ‘' + item.name + '’(으)로 바뀌었어요!');
       return;
     }
-    var free = firstFreeSlot(item.slot);
+    var free = firstFreeSlot(item.slot, g);
     if (free) {
       g.inventory.splice(idx, 1);
-      g.placed[free] = { id: e.id, by: e.by };
-      APP.bumpGarden(); APP.sheet = null; APP.afterChange();
+      g.placed[free] = { id: e.id, by: owner };
+      APP.bumpGarden(owner); APP.sheet = null; APP.afterChange();
       APP.toast(item.name + '을(를) ' + P.SLOT_LABEL[free] + '에 놓았어요!');
     } else {
-      APP.openSpotPick({ id: e.id, by: e.by }, { fromInv: idx });
+      APP.openSpotPick({ id: e.id, by: owner }, { fromInv: idx });
     }
   };
 
@@ -694,13 +803,20 @@
     if (APP.renderSheet) APP.renderSheet();
     APP.toast('연결을 해제했어요 · 이 기기 기록은 그대로예요');
   };
+  APP.askRoleReset = function () {
+    APP.confirm = { title: '화면 다시 고르기', msg: '이 기기에서 볼 화면을 다시 고를까요?<br>지금 기록은 그대로 남아요.', yes: '다시 고르기', action: 'confirmRoleReset' };
+    APP.sheet = { type: 'confirm' };
+    if (APP.renderSheet) APP.renderSheet();
+  };
   APP.confirmYes = function () {
     var c = APP.confirm; if (!c) return;
     APP.confirm = null;
     if (c.action === 'confirmRoutineDelete') APP.deleteRoutineYes(c.payload);
+    else if (c.action === 'confirmRoleReset') APP.resetProfile();
   };
-  APP.closeSheet = function () {
-    APP.sheet = null; APP.confirm = null; APP.routineForm = null;
+  APP.confirmNo = function () {
+    APP.confirm = null;
+    APP.sheet = APP.isParent() ? { type: 'routines' } : { type: 'settings' };
     if (APP.renderSheet) APP.renderSheet();
   };
 })();

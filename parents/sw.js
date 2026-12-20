@@ -1,5 +1,5 @@
 /* 정원 산책 — 오프라인 캐시 (홈 화면 추가·비행기 모드 대비) */
-const CACHE = 'parents-english-v1';
+const CACHE = 'parents-english-v2';
 const ASSETS = [
   './', './index.html', './style.css', './manifest.json',
   './data.js', './curriculum-1.js', './curriculum-2.js', './curriculum-3.js', './curriculum-4.js',

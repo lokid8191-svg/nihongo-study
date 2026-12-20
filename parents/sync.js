@@ -1,4 +1,5 @@
-/* 정원 산책 — 비공개 GitHub 저장소 동기화 (task-private-data / parents/parents-data.json) */
+/* 정원 산책 v2 — 비공개 GitHub 저장소 동기화 (task-private-data / parents/parents-data.json)
+   파일 구조: { version, updatedAt, gardens: { mom, dad }, users: { mom, dad } } — 엄마·아빠 정원은 app-core.js mergeDoc 에서 각각 최신 updatedAt 기준으로 따로 병합 */
 window.Sync = (function () {
   var API = 'https://api.github.com';
   var DEFAULT_REPO = 'lokid8191-svg/task-private-data';

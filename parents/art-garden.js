@@ -2,7 +2,7 @@
 (function () {
   var P = window.PARENTS = window.PARENTS || {};
   var ART = P.ART = P.ART || {};
-  var BASE = { K: '#3B2F2A', W: '#FFFFFF', Y: '#FFE27A', G: '#8CC892', g: '#5E9A62' };
+  var BASE = { K: '#4A3428', W: '#FFFFFF', Y: '#FFE27A', G: '#8CC892', g: '#5E9A62' };
   function pal(extra) {
     var o = {}, k;
     for (k in BASE) o[k] = BASE[k];
