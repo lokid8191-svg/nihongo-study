@@ -39,6 +39,12 @@
     return Math.floor(h / 24) + '일 전';
   }
   APP.timeAgo = timeAgo;
+  function withObj(word) {
+    var t = String(word || ''), ch = t.charCodeAt(t.length - 1);
+    var batchim = (ch >= 0xAC00 && ch <= 0xD7A3) && ((ch - 0xAC00) % 28) !== 0;
+    return t + (batchim ? '을' : '를');
+  }
+  APP.withObj = withObj;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   APP.esc = esc;
   APP.ownerName = function (key) { return key === 'dad' ? '아빠' : '엄마'; };
@@ -75,14 +81,19 @@
     out.name = d.name;
     out.avatar = {};
     for (var k in d.avatar) out.avatar[k] = (u.avatar && typeof u.avatar[k] === 'string') ? u.avatar[k] : d.avatar[k];
-    // 예전 아바타 키가 남아 있으면 기본값으로 되돌림
-    if (!P.getAvatarItem(out.avatar.hair)) out.avatar.hair = d.avatar.hair;
+    // 예전(v4 이하) 아바타 ID는 역할별 기본 헤어·의상으로 정규화 (엄마 머리·옷 / 아빠 머리·옷 완전 분리)
+    ['hair', 'outfit'].forEach(function (cat) {
+      var v = out.avatar[cat];
+      var legacy = P.LEGACY_AVATAR_MAP ? P.LEGACY_AVATAR_MAP[v] : null;
+      if (legacy && P.avatarItemAllowed(key, legacy)) v = legacy;
+      if (!P.avatarItemAllowed(key, v)) v = d.avatar[cat];
+      out.avatar[cat] = v;
+    });
     if (!P.getAvatarItem(out.avatar.face)) out.avatar.face = d.avatar.face;
-    if (!P.getAvatarItem(out.avatar.outfit)) out.avatar.outfit = d.avatar.outfit;
-    if (out.avatar.hat && !P.getAvatarItem(out.avatar.hat)) out.avatar.hat = '';
-    if (out.avatar.glasses && !P.getAvatarItem(out.avatar.glasses)) out.avatar.glasses = '';
-    if (out.avatar.prop && !P.getAvatarItem(out.avatar.prop)) out.avatar.prop = '';
-    out.avatarOwned = Array.isArray(u.avatarOwned) ? u.avatarOwned.filter(function (x) { return typeof x === 'string'; }) : [];
+    if (out.avatar.hat && (!P.getAvatarItem(out.avatar.hat) || out.avatar.hat === 'hat_none')) out.avatar.hat = '';
+    if (out.avatar.glasses && (!P.getAvatarItem(out.avatar.glasses) || out.avatar.glasses === 'glasses_none')) out.avatar.glasses = '';
+    if (out.avatar.prop && (!P.getAvatarItem(out.avatar.prop) || out.avatar.prop === 'prop_none')) out.avatar.prop = '';
+    out.avatarOwned = Array.isArray(u.avatarOwned) ? u.avatarOwned.filter(function (x) { return typeof x === 'string' && P.avatarItemAllowed(key, x); }) : [];
     out.stars = Math.max(0, Number(u.stars) || 0);
     out.dailyStars = {};
     if (u.dailyStars && typeof u.dailyStars === 'object') for (var dk in u.dailyStars) out.dailyStars[dk] = Math.max(0, Number(u.dailyStars[dk]) || 0);
@@ -470,6 +481,7 @@
   /* ── 역할(프로필) — 한 번 정하면 그 화면에 고정 ── */
   function clearTransient() {
     APP.sheet = null; APP.confirm = null; APP.celebrate = null; APP.reviewDay = null; APP.routineForm = null;
+    APP.avCat = 'hair'; APP.shopCat = 'flower';
     APP.study = { day: null, profile: null, answers: [null, null], firstTry: [false, false] };
   }
   APP.setProfile = function (key) {
@@ -689,7 +701,7 @@
       APP.bumpGarden(owner);
       APP.sheet = null;
       APP.afterChange();
-      APP.toast(item.name + '을(를) ' + P.SLOT_LABEL[free] + '에 놓았어요!');
+      APP.toast(withObj(item.name) + ' ' + P.SLOT_LABEL[free] + '에 놓았어요!');
     } else {
       g.inventory.push(entry);
       APP.bumpGarden(owner);
@@ -727,7 +739,7 @@
     APP.bumpGarden(owner);
     APP.sheet = null;
     APP.afterChange();
-    APP.toast(item.name + '을(를) ' + P.SLOT_LABEL[slot] + '에 놓았어요!');
+    APP.toast(withObj(item.name) + ' ' + P.SLOT_LABEL[slot] + '에 놓았어요!');
   };
   APP.removeToInventory = function (slot) {
     var g = APP.activeGarden(); if (!g) return;
@@ -756,7 +768,7 @@
       g.inventory.splice(idx, 1);
       g.placed[free] = { id: e.id, by: owner };
       APP.bumpGarden(owner); APP.sheet = null; APP.afterChange();
-      APP.toast(item.name + '을(를) ' + P.SLOT_LABEL[free] + '에 놓았어요!');
+      APP.toast(withObj(item.name) + ' ' + P.SLOT_LABEL[free] + '에 놓았어요!');
     } else {
       APP.openSpotPick({ id: e.id, by: owner }, { fromInv: idx });
     }
@@ -766,6 +778,7 @@
   APP.avatarPick = function (itemId) {
     var u = APP.activeUser(); if (!u) return;
     var item = P.getAvatarItem(itemId); if (!item) return;
+    if (!P.avatarItemAllowed(APP.profile, item.id)) { APP.toast('이 꾸미기는 지금 화면 주인 것만 입을 수 있어요'); return; }
     var owned = APP.isAvatarOwned(u, item);
     var value = (item.id === 'hat_none' || item.id === 'glasses_none' || item.id === 'prop_none') ? '' : item.id;
     if (!owned) {

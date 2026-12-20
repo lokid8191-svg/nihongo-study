@@ -108,7 +108,7 @@
     '.....KK.....'
   ]);
 
-  S('flower_sunflower', 14, 22, { Y: '#F7CB3D', y: '#D9A62A', N: '#6B4B34', G: '#4E8C55', g: '#3A6E42' }, [
+  S('flower_sunflower', 14, 22, { Y: '#F7CB3D', y: '#D9A62A', N: '#6B4B34', n: '#8E6238', G: '#4E8C55', g: '#3A6E42' }, [
     '.....KYYYYK...',
     '....KYyyyyYK..',
     '..KK.KYYYYK.KK',
@@ -225,7 +225,7 @@
     '....KKKKKK....'
   ]);
 
-  S('prop_mailbox', 16, 22, { R: '#D9534F', r: '#B53A37', Y: '#F2C14E', P: '#8A6A4A', K: '#382117' }, [
+  S('prop_mailbox', 16, 22, { R: '#D9534F', r: '#B53A37', D: '#A8322E', Y: '#F2C14E', P: '#8A6A4A', K: '#382117' }, [
     '......KKKK......',
     '....KKRRRRKK....',
     '...KRRRRRRRRK...',

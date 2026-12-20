@@ -48,23 +48,35 @@
     return tg;
   }
 
-  /* ── 상단 게임 HUD ───────────────────────── */
-  function hudHTML() {
+  /* ── 상단 헤더 (미니멀 로고 + 현황·설정 + 아바타 뱃지) ── */
+  function todayLine(u) {
+    var h = new Date().getHours();
+    return h < 5 ? '늦은 밤이에요' : h < 11 ? '좋은 아침이에요' : h < 17 ? '좋은 오후예요' : h < 21 ? '좋은 저녁이에요' : '편안한 밤 되세요';
+  }
+  var CHEERS = [
+    '오늘도 천천히 한 걸음이면 충분해요 🌱',
+    '정원은 조급해하지 않아도 잘 자라요 🌷',
+    '어제보다 한 단어만 더 알면 오늘은 성공이에요 ✨',
+    '따뜻한 차 한 잔과 함께 가볍게 시작해 봐요 ☕',
+    '오늘 하루도 건강하고 평안하시길 바라요 🍀',
+    '루틴 하나만 해도 오늘이 반짝여요 🌟'
+  ];
+  function cheerLine() {
+    var d = new Date();
+    var n = Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 86400000);
+    return CHEERS[n % CHEERS.length];
+  }
+  function topbarHTML() {
     var key = APP.profile, u = APP.activeUser();
-    var mom = APP.state.users.mom, dad = APP.state.users.dad;
-    var m = APP.weekStudyDays(mom), d = APP.weekStudyDays(dad);
-    var streak = APP.streakNow(u);
-    return '<header class="hud">' +
-      '<div class="hud-row">' +
-        '<button class="hud-me" data-action="openCloset" aria-label="내 미니미 꾸미기">' +
-          '<span class="hud-av">' + ART.avatar(key, u.avatar) + '</span>' +
-          '<span class="hud-who"><b>' + esc(u.name) + '</b><small>' + esc(greetLine(key)) + '</small></span>' +
-        '</button>' +
-        '<div class="hud-stats">' +
-          '<span class="stat-pill star" aria-label="내 별"><i>⭐</i><b>' + u.stars + '</b></span>' +
-          '<span class="stat-pill streak" aria-label="연속 출석"><i>🔥</i><b>' + (streak ? streak + '일' : '–') + '</b></span>' +
-        '</div>' +
-        '<button class="hud-gear" data-action="openSettings" aria-label="설정"><span>⚙️</span></button>' +
+    return '<header class="topbar">' +
+      '<div class="brand">' +
+        '<span class="brand-mark">' + ART.logoMark() + '</span>' +
+        '<span class="brand-text"><b>정원 산책</b><small>GARDEN WALK</small></span>' +
+      '</div>' +
+      '<div class="topbar-right">' +
+        '<button class="top-icon" data-action="openCompete" aria-label="이번 주 현황"><span aria-hidden="true">🏆</span></button>' +
+        '<button class="top-icon hud-gear" data-action="openSettings" aria-label="설정"><span aria-hidden="true">⚙️</span></button>' +
+        '<button class="avatar-badge" data-action="openCloset" aria-label="내 미니미 꾸미기">' + ART.avatar(key, u.avatar) + '</button>' +
       '</div>' +
     '</header>';
   }
@@ -74,9 +86,8 @@
     var mom = APP.state.users.mom, dad = APP.state.users.dad;
     return '<div class="welcome">' +
       '<div class="welcome-card">' +
-        '<div class="welcome-art">' +
-          '<div class="wa-scene">' + ART.bg('bg_morning') + '</div>' +
-        '</div>' +
+        '<div class="w-brand"><span class="brand-mark">' + ART.logoMark() + '</span><span class="brand-text"><b>정원 산책</b><small>GARDEN WALK</small></span></div>' +
+        '<div class="welcome-art"><div class="wa-scene">' + ART.bg('bg_morning') + '</div></div>' +
         '<h1>정원 산책</h1>' +
         '<p class="w-sub">영어 한 모금, 루틴 한 조각<br>우리 가족 작은 정원</p>' +
         '<p class="w-q">누구세요?</p>' +
@@ -123,61 +134,90 @@
       html += petRoamerHTML(slot, item);
     });
     if (interactive && !Object.keys(g.placed).length) {
-      html += '<div class="garden-empty">🛍️ 상점에서 꽃과 친구들을 데려와 보세요</div>';
+      html += '<div class="garden-empty">🛍️ 상점에서 꽃과 친구를 데려와 보세요</div>';
     }
     html += '</div>';
     return html;
   }
 
-  /* ── 부모님 메인 화면 ────────────────────── */
-  function missionRowsHTML(u) {
+  /* ── 부모님 메인 화면 (땡스 앱 레퍼런스 레이아웃) ── */
+  function studyCardHTML(u, key) {
     var done = APP.studiedToday(u), all = APP.allDone(u);
     var day = done ? APP.todayStudyDay(u) : APP.currentDay(u);
     var entry = CUR[Math.min(day, CUR.length) - 1];
-    var rt = APP.todayRoutineStats(u);
-    var stLabel = done ? '✓ 오늘 완료!' : (all ? '복습하러 가기' : day + '일차 · 시작하기');
-    var stSub = done ? '내일 ' + Math.min(day + 1, CUR.length) + '일차가 기다려요' : ('오늘 주제 · ' + entry.topic + ' — ' + entry.title);
-    var rtAllDone = rt.total && rt.done >= rt.total;
-    var rtLabel = rt.total ? (rt.done + '/' + rt.total + ' 완료') : '오늘은 없음';
-    var rtSub = rtAllDone ? '오늘 루틴을 모두 했어요! 🎉' : '눌러서 오늘의 루틴 체크하기';
-    return '<section class="mission-row">' +
-      '<button class="mission study' + (done ? ' done' : '') + '" data-action="openStudy">' +
-        '<span class="m-ico" aria-hidden="true">📖</span>' +
-        '<span class="m-main"><small>오늘의 영어</small><b>' + esc(stLabel) + '</b><em>' + esc(stSub) + '</em></span>' +
-        '<span class="m-arrow" aria-hidden="true">›</span>' +
-      '</button>' +
-      '<button class="mission routine' + (rtAllDone ? ' done' : '') + '" data-action="openRoutines">' +
-        '<span class="m-ico" aria-hidden="true">✅</span>' +
-        '<span class="m-main"><small>오늘의 루틴 · ' + APP.WD_FULL[new Date().getDay()] + '</small><b>' + esc(rtLabel) + '</b><em>' + esc(rtSub) + '</em></span>' +
-        '<span class="m-arrow" aria-hidden="true">›</span>' +
-      '</button>' +
+    var title, sub;
+    if (done) {
+      title = '오늘의 영어 완료! · ' + day + '일차 ' + entry.title;
+      sub = all ? '모든 일차를 마쳤어요 · 복습하러 가기' : '내일 ' + Math.min(day + 1, CUR.length) + '일차가 기다려요';
+    } else if (all) {
+      title = '70일차 · ' + entry.title + ', 복습해 볼까요?';
+      sub = '오늘 주제 · ' + entry.topic + ' — ' + entry.title;
+    } else {
+      title = day + '일차 · ' + entry.title + ', 가볍게 해볼까요?';
+      sub = '오늘 주제 · ' + entry.topic + ' — ' + entry.title;
+    }
+    return '<button class="home-card study-card mission study' + (done ? ' done' : '') + '" data-action="openStudy">' +
+      '<span class="hc-top"><span class="hc-label">오늘의 영어</span><span class="hc-more">' + (done ? '복습하기' : '시작하기') + ' ›</span></span>' +
+      '<span class="study-row">' +
+        '<span class="sc-avatar" aria-hidden="true">' + ART.avatar(key, u.avatar) + '</span>' +
+        '<span class="sc-text"><b>' + esc(title) + '</b><em>' + esc(sub) + '</em></span>' +
+        '<span class="sc-go" aria-hidden="true">›</span>' +
+      '</span>' +
+    '</button>';
+  }
+  function routineCardHTML(u) {
+    var streak = APP.streakNow(u), rt = APP.todayRoutineStats(u);
+    var total = rt.total ? rt.total : 0, rdone = rt.done || 0;
+    var rtText = total ? (rdone + '/' + total) : '–';
+    return '<section class="home-card routine-card">' +
+      '<div class="hc-top"><span class="hc-label">오늘의 루틴 요약</span>' +
+        '<button class="hc-more" data-action="openRoutines">전체 보기 ›</button></div>' +
+      '<div class="rc-body">' +
+        '<div class="rc-tiles">' +
+          '<button class="rc-tile rose" data-action="openCompete" aria-label="연속 출석 ' + streak + '일"><i aria-hidden="true">🔥</i><span class="v">' + (streak ? streak + '일' : '–') + '</span><small>연속 출석</small></button>' +
+          '<button class="rc-tile amber" data-action="openCloset" aria-label="보유 별 ' + u.stars + '개"><i aria-hidden="true">⭐</i><span class="v">' + u.stars + '개</span><small>보유 별</small></button>' +
+          '<button class="rc-tile sage" data-action="openRoutines" aria-label="오늘 루틴 ' + rdone + '개 중 ' + total + '개 완료"><i aria-hidden="true">✅</i><span class="v">' + rtText + '</span><small>오늘 루틴</small></button>' +
+        '</div>' +
+        '<div class="rc-note"><span class="rc-note-label">오늘의 응원 한 마디</span><p>' + esc(cheerLine()) + '</p><span class="rc-heart" aria-hidden="true">♥</span></div>' +
+      '</div>' +
     '</section>';
   }
-  var DOCK = [
-    { action: 'openStudy', icon: '📖', label: '영어' },
+  var TABS = [
+    { action: 'goHomeTab', icon: '🏠', label: '홈' },
     { action: 'openRoutines', icon: '✅', label: '루틴' },
-    { action: 'openShop', icon: '🛍️', label: '상점' },
+    { action: 'openStudy', icon: '📖', label: '영어', center: true },
     { action: 'openCloset', icon: '👗', label: '꾸미기' },
     { action: 'openCompete', icon: '🏆', label: '현황' }
   ];
-  function dockHTML() {
-    return '<nav class="dock" aria-label="메뉴">' + DOCK.map(function (d) {
-      return '<button class="dock-btn" data-action="' + d.action + '"><span aria-hidden="true">' + d.icon + '</span>' + d.label + '</button>';
+  function tabbarHTML() {
+    return '<nav class="tabbar" aria-label="메뉴">' + TABS.map(function (t) {
+      if (t.center) {
+        return '<button class="tab-btn tab-center" data-action="' + t.action + '" aria-label="오늘의 영어"><span class="tc-circle"><span aria-hidden="true">' + t.icon + '</span><b>' + t.label + '</b></span></button>';
+      }
+      return '<button class="tab-btn dock-btn" data-action="' + t.action + '"><span class="tab-ico" aria-hidden="true">' + t.icon + '</span><span class="tab-label">' + t.label + '</span></button>';
     }).join('') + '</nav>';
   }
   function parentMainHTML() {
-    var key = APP.profile, u = APP.activeUser(), other = APP.otherKey(key);
-    return '<main id="main" class="game-main">' +
-      '<section class="stage-card">' +
-        '<div class="stage-head"><span class="stage-title">🌷 ' + esc(u.name) + '의 정원</span><span class="stage-theme">' + esc(APP.themeName(key)) + '</span></div>' +
+    var key = APP.profile, u = APP.activeUser();
+    var d = new Date();
+    var dateText = (d.getMonth() + 1) + '.' + d.getDate() + ' (' + APP.WD_LABEL[d.getDay()] + ')';
+    return '<main id="main" class="home-main">' +
+      '<section class="room-stage" aria-label="' + esc(u.name) + '의 정원">' +
+        '<div class="float-card today-card">' +
+          '<span class="tc-label">TODAY <i aria-hidden="true">✿</i></span>' +
+          '<b class="tc-date">' + dateText + '</b>' +
+          '<span class="tc-line">' + esc(todayLine(u)) + '</span>' +
+        '</div>' +
+        '<button class="float-add" data-action="openShop" aria-label="정원 꾸미기·상점 열기"><span aria-hidden="true">＋</span></button>' +
         '<div class="stage-frame">' + sceneHTML(key, true) + '</div>' +
-        '<div class="stage-foot">' +
-          '<button class="foot-chip peek" data-action="openPeek"><span aria-hidden="true">👀</span> ' + esc(APP.ownerName(other)) + ' 정원 구경</button>' +
-          '<button class="foot-chip" data-action="openInventory"><span aria-hidden="true">🧺</span> 보관함</button>' +
+        '<div class="room-chip-row">' +
+          '<button class="room-chip" data-action="openPeek"><span class="stage-title">' + esc(u.name) + '의 정원</span><span class="chip-caret" aria-hidden="true">▾</span></button>' +
+          '<button class="room-mini-btn" data-action="openInventory" aria-label="보관함"><span aria-hidden="true">🧺</span></button>' +
         '</div>' +
       '</section>' +
-      missionRowsHTML(u) +
-    '</main>' + dockHTML();
+      studyCardHTML(u, key) +
+      routineCardHTML(u) +
+    '</main>' + tabbarHTML();
   }
 
   /* ── 자녀 확인(관리) 화면 ────────────────── */
@@ -490,10 +530,11 @@
     return popHead('🧺 보관함') + '<div class="rt-manage">' + rows + '</div>' + footClose();
   }
 
-  /* ── 꾸미기(옷장) 팝업 ───────────────────── */
+  /* ── 꾸미기(옷장) 팝업 — 엄마 화면엔 엄마 헤어·옷만, 아빠 화면엔 아빠 헤어·옷만 ── */
   function sheetClosetHTML() {
     var u = APP.activeUser(), key = APP.profile, cat = APP.avCat;
-    var items = P.AVATAR_ITEMS.filter(function (it) { return it.cat === cat; });
+    var items = P.avatarItemsFor(key, cat);
+    if (!items.length) { cat = APP.avCat = 'hair'; items = P.avatarItemsFor(key, cat); }
     var cards = items.map(function (it) {
       var owned = APP.isAvatarOwned(u, it);
       var val = (it.id === 'hat_none' || it.id === 'glasses_none' || it.id === 'prop_none') ? '' : it.id;
@@ -513,9 +554,11 @@
     var tabs = P.AVATAR_CATS.map(function (c) {
       return '<button class="cat-tab' + (c.id === cat ? ' on' : '') + '" data-action="avCat" data-cat="' + c.id + '">' + c.icon + ' ' + c.label + '</button>';
     }).join('');
-    return popHead('👗 ' + esc(u.name) + '의 미니미 꾸미기') +
+    var isMom = key === 'mom';
+    return popHead('👗 ' + esc(u.name) + '의 미니미 꾸미기', isMom ? '엄마 헤어·의상' : '아빠 헤어·의상') +
       '<section class="av-stage"><div class="av-stage-art">' + ART.avatar(key, u.avatar) + '</div>' +
-        '<div class="av-stage-info"><h4>' + esc(u.name) + '의 미니미</h4><p>별 <b>⭐ ' + u.stars + '</b>개로 머리·표정·옷·모자·안경·소품을 바꿔 보세요.</p></div></section>' +
+        '<div class="av-stage-info"><h4>' + esc(u.name) + '의 미니미</h4><p>별 <b>⭐ ' + u.stars + '</b>개로 ' + (isMom ? '엄마 취향 헤어·옷' : '아빠 취향 헤어·옷') + '과 표정·모자·안경·소품을 바꿔 보세요.</p>' +
+        '<div class="av-stage-links"><button class="chip-btn" data-action="openShop">🛍️ 정원 상점</button><button class="chip-btn" data-action="openInventory">🧺 보관함</button></div></div></section>' +
       '<div class="cat-tabs">' + tabs + '</div>' +
       '<div class="av-grid">' + cards + '</div>' +
       '<p class="garden-tip">아이템을 사면 바로 입어 볼 수 있고, 언제든 다시 갈아입을 수 있어요.</p>';
@@ -595,9 +638,9 @@
   var roamRaf = 0, roamStore = {};
   /* 아이소메트릭 마름모 바닥 안쪽에서만 걷도록 — 장면 % 기준 마름모 중심·반폭·반높이 */
   var ZONES = {
-    avatar: { cx: 50, cy: 61.5, hw: 21, hh: 12.5 },
-    pet: { cx: 50, cy: 63.5, hw: 23, hh: 13.5 },
-    fly: { cx: 50, cy: 47, hw: 25, hh: 15 }
+    avatar: { cx: 50, cy: 69.5, hw: 25, hh: 11.5 },
+    pet: { cx: 50, cy: 71.5, hw: 27.5, hh: 12.5 },
+    fly: { cx: 50, cy: 50, hw: 28, hh: 15 }
   };
   var ROAM_PHRASES = {
     mom: ['♡', '🎵', '꽃이 참 예뻐~', '산책 좋아!', '오늘도 화이팅!', '🍀', '바람이 좋다~'],
@@ -740,7 +783,7 @@
       root.innerHTML = adminHeaderHTML() + adminHTML();
     } else {
       root.className = '';
-      root.innerHTML = hudHTML() + parentMainHTML();
+      root.innerHTML = topbarHTML() + parentMainHTML();
     }
     if (scrollY !== null) window.scrollTo(0, scrollY);
     startRoam();
@@ -769,6 +812,7 @@
       case 'openPeek': APP.openSheet('peek', { key: APP.otherKey(APP.profile) }); break;
       case 'goStudy': APP.openSheet('study'); break;
       case 'goHome': case 'goGarden': APP.closeSheet(); break;
+      case 'goHomeTab': APP.closeSheet(); window.scrollTo(0, 0); break;
       case 'speak': APP.speak(t.getAttribute('data-text'), parseFloat(t.getAttribute('data-rate')) || 0.95, t); break;
       case 'answer': APP.answerQuiz(Number(t.getAttribute('data-q')), Number(t.getAttribute('data-i'))); break;
       case 'finishStudy': APP.finishStudy(); break;
