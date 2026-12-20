@@ -637,7 +637,9 @@
     if (!st) {
       var side = key === 'dad' ? 0.28 : -0.28;
       var x = z.cx + side * z.hw, y = z.cy + (key === 'dad' ? -0.22 : 0.18) * z.hh;
-      st = roamStore[storeKey] = { sceneKey: sceneKey, key: key, petId: petId, kind: kind, x: x, y: y, tx: x, ty: y, dir: 1, pauseUntil: 0, bubbleUntil: 0 };
+      var p0 = diamondPoint(z);
+      if (Math.abs(p0.x - x) + Math.abs(p0.y - y) < 6) { p0.x = z.cx - side * z.hw * 0.5; p0.y = z.cy - (key === 'dad' ? -0.2 : 0.2) * z.hh; }
+      st = roamStore[storeKey] = { sceneKey: sceneKey, key: key, petId: petId, kind: kind, x: x, y: y, tx: p0.x, ty: p0.y, dir: 1, pauseUntil: 0, bubbleUntil: 0 };
     }
     st.zone = z; st.el = el; st.bubble = el.querySelector('.g-bubble');
     return st;
