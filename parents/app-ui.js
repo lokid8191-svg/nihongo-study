@@ -182,17 +182,18 @@
       '</div>' +
     '</section>';
   }
+  /* 하단 5탭 — 가운데 돌출 원형 버튼은 '홈'(정원 미니룸 메인): 영어 · 루틴 · [🏠 홈] · 꾸미기 · 현황 */
   var TABS = [
-    { action: 'goHomeTab', icon: '🏠', label: '홈' },
+    { action: 'openStudy', icon: '📖', label: '영어' },
     { action: 'openRoutines', icon: '✅', label: '루틴' },
-    { action: 'openStudy', icon: '📖', label: '영어', center: true },
+    { action: 'goHomeTab', icon: '🏠', label: '홈', center: true },
     { action: 'openCloset', icon: '👗', label: '꾸미기' },
     { action: 'openCompete', icon: '🏆', label: '현황' }
   ];
   function tabbarHTML() {
     return '<nav class="tabbar" aria-label="메뉴">' + TABS.map(function (t) {
       if (t.center) {
-        return '<button class="tab-btn tab-center" data-action="' + t.action + '" aria-label="오늘의 영어"><span class="tc-circle"><span aria-hidden="true">' + t.icon + '</span><b>' + t.label + '</b></span></button>';
+        return '<button class="tab-btn tab-center" data-action="' + t.action + '" aria-label="홈 · ' + esc(APP.ownerName(APP.profile)) + '의 정원"><span class="tc-circle"><span aria-hidden="true">' + t.icon + '</span><b>' + t.label + '</b></span></button>';
       }
       return '<button class="tab-btn dock-btn" data-action="' + t.action + '"><span class="tab-ico" aria-hidden="true">' + t.icon + '</span><span class="tab-label">' + t.label + '</span></button>';
     }).join('') + '</nav>';

@@ -1,4 +1,4 @@
-/* 정원 산책 — 벡터 아이소메트릭 미니룸 배경 5종 + 코지 펫 + 로고 (v5) */
+/* 정원 산책 — 도트(픽셀아트) 미니룸 배경 5종 + 코지 펫 + 도트 로고 (v6) */
 (function () {
   var P = window.PARENTS = window.PARENTS || {};
   var ART = P.ART = P.ART || {};
@@ -139,237 +139,464 @@
     return ART.pix(s.w, s.h, [{ rows: s.rows, x: 0, y: 0, pal: s.pal }], 'pet-svg pet-' + id);
   };
 
-  /* ── 벡터 아이소메트릭 미니룸 (250×200) ─────────────────────
-     바닥 마름모 좌(20,132) · 뒤(125,86) · 우(232,132) · 앞(125,180) + 두 벽(높이 62)
-     벽지·아치 창·커튼·액자·선반·나무결 바닥·러그까지 매끄러운 벡터로 그린다 */
+
+
+
+  /* ── 도트 아이소메트릭 미니룸 배경 5종 (125×100 픽셀 격자) ─────────
+     선명한 1px #382117 도트 아웃라인 + 2~3톤 픽셀 셀 셰이딩
+     · 왼쪽 벽: 세로 줄무늬 벽지 + 아치형 창문(커튼·창살·창밖 풍경·하얀 울타리) + 창턱
+     · 오른쪽 벽: 벽지 + 액자(보태니컬) + 책 선반 + 화분
+     · 바닥: 나무결 마름모 + 앞면 두께 + 가운데 러그 / 천장 가랜드 현수막 / 계절 반짝이 */
+  var RW = 125, RH = 100;
   var THEMES = {
-    bg_morning: {
-      wallL: '#FBF1DC', wallR: '#F3E4C9', stripe: 'rgba(255,255,255,.45)', baseboard: '#E2CCA5', baseLine: '#C9AF84',
-      floor: '#DBA96E', floor2: '#D29E62', seam: '#BC8751', floorEdge: '#B27C47', floorEdge2: '#9D6A3B', out: '#7E5636',
-      rug: '#FBF2E2', rugAlt: '#EAD8BA', rugAccent: '#9BBE9A', rugDot: '#E7B6A6',
-      sky1: '#BEE4F4', sky2: '#F2FAFA', hill: '#A6D29E', hill2: '#8CC088', cloud: '#FFFFFF',
-      frame: '#BC9362', canvas: '#FFF9EB', curtain: '#FFFBF2', curtainShade: '#EFE3CF', leaf: '#6FA173', leaf2: '#8FBF8C', pot: '#D0876B',
-      particles: 'none'
-    },
-    bg_spring: {
-      wallL: '#FEF5F2', wallR: '#F8E8E6', stripe: 'rgba(255,255,255,.5)', baseboard: '#EFD8D4', baseLine: '#D9B8B4',
-      floor: '#E2BC92', floor2: '#D9B186', seam: '#C4996E', floorEdge: '#BB8F64', floorEdge2: '#A67B52', out: '#86603F',
-      rug: '#FFF7F3', rugAlt: '#F7DEE4', rugAccent: '#F0A5B5', rugDot: '#F7C6D0',
-      sky1: '#CDEBF6', sky2: '#F7FBF7', hill: '#B4DDA6', hill2: '#9AD091', cloud: '#FFFFFF',
-      frame: '#C49A6C', canvas: '#FFFBEF', curtain: '#FFFFFF', curtainShade: '#F2E4EA', leaf: '#77A87A', leaf2: '#98C894', pot: '#DA8E8E',
-      particles: 'petal'
-    },
-    bg_sunset: {
-      wallL: '#FADFC4', wallR: '#F1CAA6', stripe: 'rgba(255,255,255,.28)', baseboard: '#DEAD86', baseLine: '#C08F67',
-      floor: '#CB9063', floor2: '#C08559', seam: '#A76D45', floorEdge: '#A16B44', floorEdge2: '#865736', out: '#6F452B',
-      rug: '#FAE4CC', rugAlt: '#F0CDAA', rugAccent: '#DE8F6B', rugDot: '#E7B58E',
-      sky1: '#F5A963', sky2: '#FDE4BC', hill: '#C99868', hill2: '#B07F54', cloud: '#FFE2C0',
-      frame: '#A9774C', canvas: '#FFF4E2', curtain: '#FFF3E2', curtainShade: '#EDD2B4', leaf: '#8B7A4C', leaf2: '#A8925C', pot: '#C47A58',
-      particles: 'bird'
-    },
-    bg_autumn: {
-      wallL: '#F6E7CB', wallR: '#EBD4B0', stripe: 'rgba(255,255,255,.34)', baseboard: '#D4B486', baseLine: '#B8956A',
-      floor: '#CB9C65', floor2: '#BF8F5A', seam: '#A17244', floorEdge: '#9B6C41', floorEdge2: '#805331', out: '#6B4428',
-      rug: '#F6E5C8', rugAlt: '#E7CEA2', rugAccent: '#D08B4A', rugDot: '#DDA877',
-      sky1: '#E9D5AC', sky2: '#F8EFD9', hill: '#B69C60', hill2: '#9E8550', cloud: '#FFF3DC',
-      frame: '#9C6C42', canvas: '#FFF6E6', curtain: '#FBF0DC', curtainShade: '#E6D1AE', leaf: '#B5713C', leaf2: '#D19650', pot: '#B96F4E',
-      particles: 'leaves'
-    },
-    bg_night: {
-      wallL: '#3A4462', wallR: '#2F3854', stripe: 'rgba(255,255,255,.05)', baseboard: '#262E46', baseLine: '#1E2438',
-      floor: '#434862', floor2: '#3B4058', seam: '#2D3146', floorEdge: '#2A2E42', floorEdge2: '#202333', out: '#14111E',
-      rug: '#4C5674', rugAlt: '#3E4866', rugAccent: '#8E96C8', rugDot: '#69739A',
-      sky1: '#1C2848', sky2: '#3C4F84', hill: '#2C3B58', hill2: '#243149', cloud: '#5C6C9E',
-      frame: '#7A654E', canvas: '#3E4A6C', curtain: '#5D6A92', curtainShade: '#45517A', leaf: '#4F7C70', leaf2: '#6B9C8C', pot: '#7A5A6E',
-      particles: 'stars'
+ "bg_morning": {
+  "out": "#382117",
+  "wallL": "#FBF1DC",
+  "wallL2": "#F2E2C6",
+  "wallR": "#F7E8CE",
+  "wallR2": "#EDD9B8",
+  "base": "#FFFDF7",
+  "baseD": "#DCC49C",
+  "floor": "#D9A56C",
+  "floor2": "#CF9A60",
+  "seam": "#B9834F",
+  "edge": "#A87346",
+  "edgeD": "#8A5B35",
+  "rug": "#FBF2E2",
+  "rug2": "#EAD8BA",
+  "rugA": "#E7A6A0",
+  "rugB": "#9BBE9A",
+  "rugD": "#D7C3A2",
+  "sky1": "#B4E2F6",
+  "sky2": "#F0FAFF",
+  "hill": "#A6D29E",
+  "hill2": "#8CC088",
+  "cloud": "#FFFFFF",
+  "sun": "#FFE9A8",
+  "frame": "#BC9362",
+  "frameD": "#9A7448",
+  "canvas": "#FFF9EB",
+  "leaf": "#6FA173",
+  "leaf2": "#8FBF8C",
+  "pot": "#D0876B",
+  "curt": "#FFFDF6",
+  "curtD": "#E7D8BE",
+  "fence": "#F9F5EC",
+  "fenceD": "#CDBFa8",
+  "flag1": "#E88C96",
+  "flag2": "#9DC2A3",
+  "flag3": "#F3CE72",
+  "flag4": "#FFF8EC",
+  "accent": null,
+  "outline2": "#6B4A33",
+  "moon": null
+ },
+ "bg_spring": {
+  "out": "#382117",
+  "wallL": "#FEF3EF",
+  "wallL2": "#F6DEDD",
+  "wallR": "#FBE9E7",
+  "wallR2": "#EFD2D2",
+  "base": "#FFF9F7",
+  "baseD": "#E0BFC0",
+  "floor": "#E2BC92",
+  "floor2": "#D9B186",
+  "seam": "#C4996E",
+  "edge": "#B58A5F",
+  "edgeD": "#97704A",
+  "rug": "#FFF7F3",
+  "rug2": "#F7DEE4",
+  "rugA": "#F0A5B5",
+  "rugB": "#F7C6D0",
+  "rugD": "#EAC7CF",
+  "sky1": "#C6E9F7",
+  "sky2": "#F7FBF7",
+  "hill": "#B4DDA6",
+  "hill2": "#9AD091",
+  "cloud": "#FFFFFF",
+  "sun": "#FFE9A8",
+  "frame": "#C49A6C",
+  "frameD": "#A27A50",
+  "canvas": "#FFFBEF",
+  "leaf": "#77A87A",
+  "leaf2": "#98C894",
+  "pot": "#DA8E8E",
+  "curt": "#FFFFFF",
+  "curtD": "#F2E0E6",
+  "fence": "#FFFDF9",
+  "fenceD": "#D8C4C4",
+  "flag1": "#F29FB0",
+  "flag2": "#B4D8B6",
+  "flag3": "#F8D98A",
+  "flag4": "#FFFBF4",
+  "accent": "petal",
+  "outline2": "#6B4A33",
+  "moon": null
+ },
+ "bg_sunset": {
+  "out": "#382117",
+  "wallL": "#FADFC4",
+  "wallL2": "#F0C8A2",
+  "wallR": "#F3D0AF",
+  "wallR2": "#E6BB95",
+  "base": "#FFF3E4",
+  "baseD": "#D9A980",
+  "floor": "#CB9063",
+  "floor2": "#C08559",
+  "seam": "#A76D45",
+  "edge": "#9E6841",
+  "edgeD": "#825433",
+  "rug": "#FAE4CC",
+  "rug2": "#F0CDAA",
+  "rugA": "#DE8F6B",
+  "rugB": "#E7B58E",
+  "rugD": "#DDB68F",
+  "sky1": "#F3A15C",
+  "sky2": "#FDE4BC",
+  "hill": "#C99868",
+  "hill2": "#B07F54",
+  "cloud": "#FFE2C0",
+  "sun": "#FFD27A",
+  "frame": "#A9774C",
+  "frameD": "#875C38",
+  "canvas": "#FFF4E2",
+  "leaf": "#8B7A4C",
+  "leaf2": "#A8925C",
+  "pot": "#C47A58",
+  "curt": "#FFF3E2",
+  "curtD": "#E9CFB0",
+  "fence": "#FFF6EA",
+  "fenceD": "#CDA98C",
+  "flag1": "#E58F6A",
+  "flag2": "#C9B77A",
+  "flag3": "#F5C869",
+  "flag4": "#FFF1DC",
+  "accent": "bird",
+  "outline2": "#6B4A33",
+  "moon": null
+ },
+ "bg_autumn": {
+  "out": "#382117",
+  "wallL": "#F6E7CB",
+  "wallL2": "#E9D1AA",
+  "wallR": "#EFDBBB",
+  "wallR2": "#DFC6A0",
+  "base": "#FFF6E7",
+  "baseD": "#D3B488",
+  "floor": "#CB9C65",
+  "floor2": "#BF8F5A",
+  "seam": "#A17244",
+  "edge": "#996B41",
+  "edgeD": "#7E5332",
+  "rug": "#F6E5C8",
+  "rug2": "#E7CEA2",
+  "rugA": "#D08B4A",
+  "rugB": "#DDA877",
+  "rugD": "#D9BD93",
+  "sky1": "#EAD6AE",
+  "sky2": "#F8EFD9",
+  "hill": "#B69C60",
+  "hill2": "#9E8550",
+  "cloud": "#FFF3DC",
+  "sun": "#FFE0A0",
+  "frame": "#9C6C42",
+  "frameD": "#7D5330",
+  "canvas": "#FFF6E6",
+  "leaf": "#B5713C",
+  "leaf2": "#D19650",
+  "pot": "#B96F4E",
+  "curt": "#FBF0DC",
+  "curtD": "#E4CFAC",
+  "fence": "#FDF4E6",
+  "fenceD": "#C6AE8C",
+  "flag1": "#D6854E",
+  "flag2": "#A7A867",
+  "flag3": "#E6BA55",
+  "flag4": "#FFF3E0",
+  "accent": "leaves",
+  "outline2": "#6B4A33",
+  "moon": null
+ },
+ "bg_night": {
+  "out": "#221723",
+  "wallL": "#3A4462",
+  "wallL2": "#333C58",
+  "wallR": "#313A57",
+  "wallR2": "#2B334E",
+  "base": "#3C486C",
+  "baseD": "#252C46",
+  "floor": "#434862",
+  "floor2": "#3B4058",
+  "seam": "#2D3146",
+  "edge": "#2A2E42",
+  "edgeD": "#1E2233",
+  "rug": "#4C5674",
+  "rug2": "#3E4866",
+  "rugA": "#8E96C8",
+  "rugB": "#69739A",
+  "rugD": "#5C6688",
+  "sky1": "#16213F",
+  "sky2": "#3C4F84",
+  "hill": "#2C3B58",
+  "hill2": "#243149",
+  "cloud": "#5C6C9E",
+  "sun": "#FFF0BE",
+  "frame": "#7A654E",
+  "frameD": "#5C4A38",
+  "canvas": "#3E4A6C",
+  "leaf": "#4F7C70",
+  "leaf2": "#6B9C8C",
+  "pot": "#7A5A6E",
+  "curt": "#5D6A92",
+  "curtD": "#45517A",
+  "fence": "#7C88AC",
+  "fenceD": "#4A567A",
+  "flag1": "#9A6E86",
+  "flag2": "#5E8C84",
+  "flag3": "#B9A46E",
+  "flag4": "#AAB4D6",
+  "accent": "stars",
+  "outline2": "#14111E",
+  "moon": "#FFF0BE"
+ }
+};
+
+  function buildRoom(theme) {
+    var T = THEMES[theme] || THEMES.bg_morning;
+    var g = [], y, x, i;
+    for (y = 0; y < RH; y++) { g.push(new Array(RW)); for (x = 0; x < RW; x++) g[y][x] = null; }
+    function px(x, y, c) { if (x >= 0 && x < RW && y >= 0 && y < RH) g[y][x] = c; }
+    function fl(n) { return Math.floor(n); }
+
+    var LX = 12, BX = 62, RXc = 112;
+    var BY = 42, LY = 67, RY = 67, FY = 92, WH = 31;
+    function wallBottom(x) {
+      if (x <= BX) return LY - fl((x - LX) / 2);
+      return BY + fl((x - BX) / 2);
     }
-  };
 
-  var R = {
-    A: [20, 132], B: [125, 86], C: [232, 132], D: [125, 180],
-    AT: [20, 70], BT: [125, 24], CT: [232, 70],
-    mL: [1, -0.4381, 0, -1, 20, 132],
-    mR: [-1, -0.4299, 0, -1, 232, 132],
-    mF: [0.525, -0.23, 0.525, 0.24, 20, 132]
-  };
-  function mat(m) { return 'matrix(' + m.join(',') + ')'; }
+    /* 1. 벽 (줄무늬 벽지 + 걸레받이 + 윗선 외곽선) */
+    for (x = LX; x <= RXc; x++) {
+      var wb = wallBottom(x), wt = wb - WH;
+      var u = x <= BX ? x - LX : x - BX;
+      for (y = wt; y < wb; y++) {
+        var v = wb - 1 - y, c;
+        if (v < 3) c = v < 2 ? T.base : T.baseD;
+        else {
+          var stripe = (fl(u / 3) % 2) === 0;
+          c = x <= BX ? (stripe ? T.wallL : T.wallL2) : (stripe ? T.wallR : T.wallR2);
+          if (x <= BX && x > 56) c = T.wallL2;
+          if (x > BX && x < 68) c = T.wallR2;
+        }
+        px(x, y, c);
+      }
+      px(x, wt, T.out);
+    }
+    for (y = LY - WH; y <= LY; y++) px(LX, y, T.out);
+    for (y = RY - WH; y <= RY; y++) px(RXc, y, T.out);
+    for (y = BY - WH; y <= BY; y++) px(BX, y, theme === 'bg_night' ? T.out : T.outline2);
 
-  function stripes(T, w, step) {
-    var out = '';
-    for (var u = step * 0.5; u < w; u += step) out += '<rect x="' + u.toFixed(1) + '" y="0" width="4" height="62" fill="' + T.stripe + '"/>';
-    return out;
-  }
+    /* 2. 바닥 마름모 (나무결 플랭크) */
+    for (y = BY; y <= FY; y++) {
+      var half = y <= LY ? (y - BY) * 2 : (FY - y) * 2;
+      for (x = BX - half; x <= BX + half; x++) {
+        var k = x + 2 * y;
+        var band = fl(k / 6) % 2;
+        var fc = band === 0 ? T.floor : T.floor2;
+        if (k % 6 === 0) fc = T.seam;
+        if (y < BY + 5) fc = band === 0 ? T.floor2 : T.seam;
+        px(x, y, fc);
+      }
+    }
 
-  function windowSVG(id, T) {
-    var o = [];
-    o.push('<g transform="' + mat(R.mL) + '">');
-    /* 창틀 */
-    o.push('<path d="M29,13 L29,42 Q29,57 52,57 Q75,57 75,42 L75,13 Z" fill="' + T.curtain + '" stroke="' + T.out + '" stroke-width="1.3" stroke-linejoin="round"/>');
-    o.push('<path d="M32.5,15.5 L32.5,42 Q32.5,53.5 52,53.5 Q71.5,53.5 71.5,42 L71.5,15.5 Z" fill="url(#sky_' + id + ')"/>');
-    /* 창밖 풍경 (클립) */
-    o.push('<g clip-path="url(#wc_' + id + ')">');
-    if (T.particles === 'stars') {
-      o.push('<circle cx="59" cy="40" r="6.5" fill="#FFF0BE"/><circle cx="56.4" cy="38.6" r="6.2" fill="url(#sky_' + id + ')"/>');
-      [[40, 24], [44, 34], [62, 22], [67, 32], [47, 46], [58, 30], [38, 42], [66, 46]].forEach(function (p) { o.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="0.9" fill="#FFFFFF" opacity=".85"/>'); });
+    /* 3. 바닥 단면(앞쪽 두께) + 아랫선 외곽선 */
+    for (x = LX; x <= BX; x++) {
+      var yfL = LY + fl((x - LX) / 2);
+      for (i = 1; i <= 4; i++) px(x, yfL + i, i < 3 ? T.edge : T.edgeD);
+      px(x, yfL + 5, T.out);
+    }
+    for (x = BX; x <= RXc; x++) {
+      var yfR = RY + fl((RXc - x) / 2);
+      for (i = 1; i <= 4; i++) px(x, yfR + i, i < 3 ? T.edge : T.edgeD);
+      px(x, yfR + 5, T.out);
+    }
+
+    /* 4. 창문 (왼쪽 벽 · 벽면 좌표 u,v) */
+    function wallPx(side, uu, vv, c) {
+      var xx = side === 'L' ? LX + uu : BX + uu;
+      var wbb = side === 'L' ? LY - fl(uu / 2) : BY + fl(uu / 2);
+      px(xx, wbb - 1 - vv, c);
+    }
+    var wu0 = 7, wu1 = 30, wv0 = 5, wv1 = 25, uu, vv;
+    for (uu = wu0 - 4; uu < wu1 + 4; uu++) wallPx('L', uu, wv1 + 2, T.frameD);   /* 커튼봉 */
+    for (uu = wu0 - 4; uu <= wu1 + 4; uu++) {
+      for (vv = wv0 - 1; vv <= wv1 + 2; vv++) {
+        if (uu < wu0 + 3 || uu > wu1 - 3) wallPx('L', uu, vv, ((uu + vv) % 4 === 0) ? T.curtD : T.curt);
+      }
+    }
+    for (uu = wu0; uu <= wu1; uu++) {
+      for (vv = wv0; vv <= wv1; vv++) {
+        var edge = (uu <= wu0 + 1 || uu >= wu1 - 1 || vv <= wv0 + 1 || vv >= wv1 - 1);
+        var gc;
+        if (edge) gc = T.curt;
+        else {
+          var tt = (vv - wv0 - 2) / Math.max(1, (wv1 - wv0 - 4));
+          if (vv < wv0 + 7) gc = (vv > wv0 + 4) ? T.hill : T.hill2;
+          else gc = tt > 0.55 ? T.sky1 : T.sky2;
+        }
+        wallPx('L', uu, vv, gc);
+      }
+    }
+    var midU = fl((wu0 + wu1) / 2);
+    for (vv = wv0 + 2; vv <= wv1 - 2; vv++) wallPx('L', midU, vv, T.curt);
+    for (uu = wu0 + 2; uu <= wu1 - 2; uu++) wallPx('L', uu, wv0 + 11, T.curt);
+    for (uu = wu0 + 4; uu < wu0 + 10; uu++) wallPx('L', uu, wv1 - 6, T.cloud);
+    for (uu = wu0 + 5; uu < wu0 + 8; uu++) wallPx('L', uu, wv1 - 7, T.cloud);
+    if (T.moon) {
+      for (uu = wu1 - 10; uu <= wu1 - 7; uu++) for (vv = wv1 - 11; vv <= wv1 - 8; vv++) wallPx('L', uu, vv, T.moon);
+      wallPx('L', wu1 - 11, wv1 - 10, T.moon); wallPx('L', wu1 - 7, wv1 - 6, T.sky1); wallPx('L', wu1 - 8, wv1 - 6, T.sky1);
     } else {
-      o.push('<ellipse cx="45" cy="25" rx="9" ry="3.4" fill="' + T.cloud + '" opacity=".9"/><ellipse cx="52" cy="23" rx="6" ry="2.8" fill="' + T.cloud + '" opacity=".9"/>');
-      o.push('<ellipse cx="64" cy="31" rx="7" ry="2.6" fill="' + T.cloud + '" opacity=".75"/>');
-      if (T.particles === 'bird' || T.particles === 'leaves') o.push('<circle cx="58" cy="38" r="6" fill="#FFE6B0" opacity=".9"/>');
+      var cu = wu1 - 9, cv = wv1 - 10;
+      for (uu = cu - 2; uu <= cu + 2; uu++) for (vv = cv - 1; vv <= cv + 2; vv++) {
+        if ((uu - cu) * (uu - cu) + (vv - cv) * (vv - cv) <= 5) wallPx('L', uu, vv, T.sun);
+      }
     }
-    o.push('<ellipse cx="52" cy="60" rx="30" ry="13" fill="' + T.hill + '"/>');
-    o.push('<ellipse cx="38" cy="58" rx="14" ry="9" fill="' + T.hill2 + '"/>');
-    o.push('<circle cx="68" cy="54" r="6" fill="' + T.hill2 + '"/><rect x="66.6" y="55" width="2.8" height="7" fill="' + T.hill + '"/>');
-    o.push('</g>');
-    /* 창살 */
-    o.push('<path d="M52,15.5 L52,53.5 M32.5,30 L71.5,30 M32.5,42 L47,42 M57,42 L71.5,42" fill="none" stroke="' + T.curtain + '" stroke-width="2.2"/>');
-    o.push('<path d="M32.5,15.5 L32.5,42 Q32.5,53.5 52,53.5 Q71.5,53.5 71.5,42 L71.5,15.5" fill="none" stroke="' + T.out + '" stroke-width="1.1" opacity=".55"/>');
-    /* 커튼 */
-    o.push('<path d="M25,61 C23,48 25,32 29,19 C30,15 37,14 40,18 C36,29 34,44 36,59 Z" fill="' + T.curtain + '" stroke="' + T.out + '" stroke-width="1" stroke-linejoin="round"/>');
-    o.push('<path d="M79,61 C81,48 79,32 75,19 C74,15 67,14 64,18 C68,29 70,44 68,59 Z" fill="' + T.curtain + '" stroke="' + T.out + '" stroke-width="1" stroke-linejoin="round"/>');
-    o.push('<path d="M29,22 C27,34 27,48 29,58 M31,24 C29,36 29,48 31,58 M75,22 C77,34 77,48 75,58 M73,24 C75,36 75,48 73,58" fill="none" stroke="' + T.curtainShade + '" stroke-width="1.2" stroke-linecap="round"/>');
-    o.push('<path d="M22,60.5 L82,60.5" stroke="' + T.out + '" stroke-width="2.2" stroke-linecap="round"/>');
-    o.push('<circle cx="22" cy="60.5" r="2" fill="' + T.out + '"/><circle cx="82" cy="60.5" r="2" fill="' + T.out + '"/>');
+    /* 창밖 정원의 하얀 삐죽 울타리 */
+    for (uu = wu0 + 3; uu <= wu1 - 3; uu++) {
+      if (uu % 3 !== 0) { wallPx('L', uu, wv0 + 4, T.fence); wallPx('L', uu, wv0 + 5, T.fence); wallPx('L', uu, wv0 + 7, T.fence); }
+      else wallPx('L', uu, wv0 + 5, T.fenceD);
+      wallPx('L', uu, wv0 + 6, T.fenceD);
+    }
     /* 창턱 */
-    o.push('<rect x="26" y="9" width="52" height="4.6" rx="1.6" fill="' + T.curtain + '" stroke="' + T.out + '" stroke-width="1.1"/>');
-    o.push('<rect x="36" y="13.6" width="6" height="5" rx="1.5" fill="' + T.curtain + '" opacity="0"/>');
-    o.push('</g>');
-    return o.join('');
-  }
+    for (uu = wu0 - 2; uu <= wu1 + 2; uu++) { wallPx('L', uu, wv0 - 2, T.curt); wallPx('L', uu, wv0 - 1, T.curtD); }
 
-  function rightWallDecor(id, T) {
-    var o = [];
-    o.push('<g transform="' + mat(R.mR) + '">');
-    /* 액자 */
-    o.push('<rect x="24" y="24" width="40" height="28" rx="2.4" fill="rgba(0,0,0,.10)"/>');
-    o.push('<rect x="22" y="26" width="40" height="28" rx="2.4" fill="' + T.frame + '" stroke="' + T.out + '" stroke-width="1.3"/>');
-    o.push('<rect x="25.5" y="29.5" width="33" height="21" rx="1.2" fill="' + T.canvas + '"/>');
-    /* 액자 속 보태니컬 그림 */
-    o.push('<path d="M42,48 C41,42 41,38 42,33" fill="none" stroke="' + T.leaf + '" stroke-width="1.6" stroke-linecap="round"/>');
-    o.push('<path d="M42,42 C38,41 35,39 34,36 C38,36 41,38 42,42 Z" fill="' + T.leaf2 + '"/>');
-    o.push('<path d="M42,40 C46,39 49,37 50,34 C46,34 43,36 42,40 Z" fill="' + T.leaf + '"/>');
-    o.push('<path d="M42,36 C39,34 38,31 38,29 C41,30 43,32 42,36 Z" fill="' + T.leaf + '"/>');
-    o.push('<circle cx="45" cy="33" r="3" fill="#EFA7B2"/><circle cx="45" cy="33" r="1.2" fill="#F7D26B"/>');
-    o.push('<circle cx="37" cy="34" r="1.6" fill="#F7D26B"/>');
-    /* 작은 선반 + 화분 */
-    o.push('<rect x="70" y="30" width="28" height="3.6" rx="1.2" fill="' + T.frame + '" stroke="' + T.out + '" stroke-width="1.1"/>');
-    o.push('<path d="M77,33.5 L89,33.5 L87.4,42.5 Q83,44 78.6,42.5 Z" fill="' + T.pot + '" stroke="' + T.out + '" stroke-width="1.1" stroke-linejoin="round"/>');
-    o.push('<path d="M83,33.5 C83,28 79,25 76,24 C77,28 79,32 83,33.5 Z" fill="' + T.leaf + '"/>');
-    o.push('<path d="M83,33.5 C84,27 88,24 92,23 C90,28 87,32 83,33.5 Z" fill="' + T.leaf2 + '"/>');
-    o.push('<path d="M83,33.5 L83,25" stroke="' + T.leaf + '" stroke-width="1.4" stroke-linecap="round"/>');
-    o.push('</g>');
-    return o.join('');
-  }
-
-  function floorSVG(T) {
-    var o = [];
-    o.push('<g transform="' + mat(R.mF) + '">');
-    o.push('<rect x="0" y="0" width="200" height="200" fill="' + T.floor + '"/>');
-    for (var y = 0; y < 200; y += 16) {
-      if ((y / 16) % 2 === 1) o.push('<rect x="0" y="' + y + '" width="200" height="16" fill="' + T.floor2 + '" opacity=".85"/>');
-      o.push('<path d="M0,' + y + ' L200,' + y + '" stroke="' + T.seam + '" stroke-width="1" opacity=".75"/>');
-      for (var x = ((y / 16) % 2 ? 30 : 70); x < 200; x += 80) o.push('<path d="M' + x + ',' + y + ' L' + x + ',' + (y + 16) + '" stroke="' + T.seam + '" stroke-width="1" opacity=".6"/>');
+    /* 5. 오른쪽 벽: 액자 + 책 선반 + 화분 */
+    var fu0 = 12, fu1 = 28, fv0 = 12, fv1 = 26;
+    for (uu = fu0; uu <= fu1; uu++) for (vv = fv0; vv <= fv1; vv++) {
+      if (uu <= fu0 + 1 || uu >= fu1 - 1 || vv <= fv0 + 1 || vv >= fv1 - 1) wallPx('R', uu, vv, T.frame);
+      else wallPx('R', uu, vv, T.canvas);
     }
-    /* 벽그늘 */
-    o.push('<path d="M0,0 L200,0 L200,14 L0,14 Z" fill="rgba(70,45,25,.10)"/>');
-    /* 러그 */
-    o.push('<ellipse cx="100" cy="116" rx="61" ry="48" fill="rgba(60,40,25,.13)"/>');
-    o.push('<ellipse cx="100" cy="110" rx="58" ry="46" fill="' + T.rug + '" stroke="' + T.rugAlt + '" stroke-width="2"/>');
-    o.push('<ellipse cx="100" cy="110" rx="50" ry="39.5" fill="none" stroke="' + T.rugAlt + '" stroke-width="3.2"/>');
-    o.push('<ellipse cx="100" cy="110" rx="39" ry="30" fill="none" stroke="' + T.rugAccent + '" stroke-width="2" stroke-dasharray="4 6" opacity=".8"/>');
-    /* 작은 꽃 문양 */
-    [[100, 110], [74, 96], [126, 96], [74, 124], [126, 124], [100, 84], [100, 136]].forEach(function (p) {
-      o.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + T.rugDot + '" opacity=".85"/>');
-      o.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.2" fill="' + T.rugAccent + '"/>');
-    });
-    o.push('</g>');
-    return o.join('');
-  }
+    var fmU = fl((fu0 + fu1) / 2);
+    for (vv = fv0 + 5; vv <= fv1 - 3; vv++) wallPx('R', fmU, vv, T.leaf);
+    var leaves = [[-4, 0], [-5, 1], [-3, 1], [4, 2], [5, 3], [3, 3], [-3, 4], [-4, 5], [4, 5], [3, 6]];
+    for (i = 0; i < leaves.length; i++) wallPx('R', fmU + leaves[i][0], fv1 - 7 + leaves[i][1], T.leaf2);
+    wallPx('R', fmU + 2, fv1 - 5, T.flag1); wallPx('R', fmU - 2, fv1 - 6, T.flag3);
+    for (uu = 32; uu <= 50; uu++) { wallPx('R', uu, 13, T.frame); wallPx('R', uu, 12, T.frameD); }
+    for (uu = 36; uu <= 46; uu++) { wallPx('R', uu, 10, '#C96A6A'); wallPx('R', uu, 11, '#C96A6A'); }
+    for (uu = 41; uu <= 43; uu++) { wallPx('R', uu, 7, '#8C9C74'); wallPx('R', uu, 8, '#8C9C74'); wallPx('R', uu, 9, '#8C9C74'); }
+    for (uu = 47; uu <= 49; uu++) { wallPx('R', uu, 9, T.pot); wallPx('R', uu, 10, T.pot); wallPx('R', uu, 11, T.pot); }
 
-  function particlesSVG(T) {
-    var o = '';
-    var kind = T.particles;
-    if (kind === 'petal') {
-      var pts = [[34, 22], [58, 12], [92, 30], [126, 12], [160, 24], [196, 14], [218, 40], [44, 96], [210, 104], [26, 120], [196, 150], [70, 8]];
-      pts.forEach(function (p, i) {
-        o += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="3.4" ry="2" fill="#F7B3C4" opacity="' + (i % 2 ? '.85' : '.65') + '" transform="rotate(' + (i * 37 % 90 - 45) + ' ' + p[0] + ' ' + p[1] + ')"/>';
-      });
-    } else if (kind === 'leaves') {
-      var lv = [[38, 26], [76, 12], [118, 26], [168, 14], [206, 34], [30, 104], [214, 116], [58, 6]];
-      lv.forEach(function (p, i) {
-        var c = i % 2 ? '#D9944C' : '#C9763A';
-        o += '<path d="M' + p[0] + ',' + p[1] + ' q4,-4 8,0 q-4,4 -8,0 Z" fill="' + c + '" opacity=".85" transform="rotate(' + (i * 43 % 120 - 60) + ' ' + p[0] + ' ' + p[1] + ')"/>';
-      });
-    } else if (kind === 'stars') {
-      var st = [[30, 22], [52, 10], [88, 16], [112, 6], [150, 12], [182, 8], [212, 24], [236, 44], [14, 50], [64, 38], [198, 52], [12, 90], [238, 98]];
-      st.forEach(function (p, i) {
-        o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 === 0 ? 1.5 : 1) + '" fill="#FFF6D8" opacity=".9"/>';
-      });
-      [[36, 160], [88, 168], [170, 162], [214, 148]].forEach(function (p) {
-        o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.2" fill="#FFE792" opacity=".22"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.6" fill="#FFF2A8"/>';
-      });
-    } else if (kind === 'bird') {
-      o += '<path d="M40,28 q4,-4 8,0 q4,-4 8,0" fill="none" stroke="#8A5C40" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>';
-      o += '<path d="M70,16 q3,-3 6,0 q3,-3 6,0" fill="none" stroke="#8A5C40" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>';
-      o += '<path d="M190,30 q3,-3 6,0 q3,-3 6,0" fill="none" stroke="#8A5C40" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>';
+    /* 6. 러그 (가운데 타원 · 로즈/세이지 픽셀 문양) */
+    var cx = 62, cy = 66;
+    for (y = cy - 14; y <= cy + 14; y++) {
+      for (x = cx - 30; x <= cx + 30; x++) {
+        var e = ((x - cx) / 28.0) * ((x - cx) / 28.0) + ((y - cy) / 11.5) * ((y - cy) / 11.5);
+        if (e <= 1.0) {
+          var rc = ((x + 2 * y) % 7 === 0 && e > 0.80) ? T.rug2 : T.rug;
+          if (e > 0.55 && e <= 0.66) rc = T.rug2;
+          if (e > 0.38 && e <= 0.46) rc = T.rug2;
+          if (Math.abs(x - cx) + Math.abs(y - cy) * 2.4 <= 10) rc = T.rugA;
+          if (Math.abs(x - cx) + Math.abs(y - cy) * 2.4 <= 4) rc = T.rug;
+          rc = pxRugDots(x, y, cx, cy, rc, T);
+          px(x, y, rc);
+        }
+      }
     }
-    return o;
+    function pxRugDots(x, y, cx, cy, rc, T) {
+      var dots = [[-16, 0], [16, 0], [0, -6], [0, 6]];
+      for (var d = 0; d < dots.length; d++) {
+        var dx = x - cx - dots[d][0], dy = y - cy - dots[d][1];
+        if (dx * dx + dy * dy * 4.84 <= 4) return T.rugB;
+      }
+      return rc;
+    }
+
+    /* 7. 가랜드 (벽 위쪽 현수막) */
+    var flagcols = [T.flag1, T.flag2, T.flag3, T.flag4];
+    function garland(side, u0, u1, baseV, sag, amp) {
+      var fi = 0;
+      for (var uu2 = u0; uu2 <= u1; uu2++) {
+        var v2 = baseV - Math.round(amp * Math.sin(Math.PI * (((uu2 - u0) % sag) / sag)));
+        wallPx(side, uu2, v2, theme === 'bg_night' ? T.flag4 : T.outline2);
+        if ((uu2 - u0) % 6 === 0) {
+          var colF = flagcols[fi % 4];
+          for (var dd = 1; dd <= 3; dd++) for (var du = 0; du < 4 - dd; du++) wallPx(side, uu2 + du, v2 - dd, colF);
+          fi++;
+        }
+      }
+    }
+    garland('L', 6, 54, 26, 22, 2);
+    garland('R', 6, 56, 26, 24, 2);
+
+    /* 8. 반짝이·꽃잎·낙엽·별 (방 바깥 여백) */
+    var ac = T.accent, pts, j;
+    function putPts(list, c) { for (j = 0; j < list.length; j++) px(list[j][0], list[j][1], c); }
+    if (ac === 'stars') {
+      putPts([[6, 14], [20, 8], [40, 6], [84, 8], [100, 14], [118, 30], [4, 42], [120, 52], [6, 78], [118, 82]], '#FFF6D8');
+      putPts([[10, 22], [30, 12], [96, 20], [114, 40], [116, 72], [4, 58]], '#C9D4F2');
+    } else if (ac === 'petal') {
+      pts = [[4, 22, '#F7B3C4'], [22, 6, '#F9C6D2'], [44, 4, '#F7B3C4'], [78, 5, '#F9C6D2'], [98, 10, '#F7B3C4'], [118, 24, '#F9C6D2'], [4, 46, '#F9C6D2'], [120, 44, '#F7B3C4'], [4, 88, '#F7B3C4'], [120, 90, '#F9C6D2']];
+      for (j = 0; j < pts.length; j++) { px(pts[j][0], pts[j][1], pts[j][2]); px(pts[j][0] + 1, pts[j][1], pts[j][2]); }
+    } else if (ac === 'leaves') {
+      pts = [[6, 20, '#D9944C'], [24, 8, '#C9763A'], [46, 5, '#D9944C'], [80, 6, '#C9763A'], [100, 12, '#D9944C'], [119, 26, '#C9763A'], [4, 48, '#C9763A'], [120, 48, '#D9944C'], [5, 88, '#D9944C'], [119, 88, '#C9763A']];
+      for (j = 0; j < pts.length; j++) { px(pts[j][0], pts[j][1], pts[j][2]); px(pts[j][0] + 2, pts[j][1], pts[j][2]); }
+    } else if (ac === 'bird') {
+      var birds = [[14, 16], [34, 8], [88, 10], [114, 22], [6, 40], [118, 40]];
+      for (j = 0; j < birds.length; j++) {
+        for (var bd = -2; bd <= 2; bd++) px(birds[j][0] + bd, birds[j][1] + (Math.abs(bd) > 0 ? Math.abs(bd) - 1 : 0), '#8A5C40');
+        px(birds[j][0], birds[j][1] + 1, '#8A5C40');
+      }
+    }
+
+    /* 9. 그리디 사각형 병합 → SVG rect (crispEdges) */
+    var used = [], out = [];
+    for (y = 0; y < RH; y++) { used.push(new Array(RW)); for (x = 0; x < RW; x++) used[y][x] = false; }
+    for (y = 0; y < RH; y++) {
+      x = 0;
+      while (x < RW) {
+        if (used[y][x] || !g[y][x]) { x++; continue; }
+        var c0 = g[y][x], st = x;
+        while (x < RW && g[y][x] === c0 && !used[y][x]) x++;
+        var ww = x - st, hh = 1, okk;
+        while (y + hh < RH) {
+          okk = true;
+          for (var xx = st; xx < x; xx++) { if (used[y + hh][xx] || g[y + hh][xx] !== c0) { okk = false; break; } }
+          if (!okk) break;
+          hh++;
+        }
+        for (var yy = y; yy < y + hh; yy++) for (var x2 = st; x2 < x; x2++) used[yy][x2] = true;
+        out.push('<rect x="' + st + '" y="' + y + '" width="' + ww + '" height="' + hh + '" fill="' + c0 + '"/>');
+      }
+    }
+    return '<svg class="pix room-svg room-' + theme + '" viewBox="0 0 ' + RW + ' ' + RH + '" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' + out.join('') + '</svg>';
   }
 
-  var BGC = {};
-  function buildRoom(id) {
-    var T = THEMES[id] || THEMES.bg_morning;
-    var o = [];
-    o.push('<svg class="room-svg room-' + id + '" viewBox="0 0 250 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">');
-    o.push('<defs>' +
-      '<linearGradient id="sky_' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + T.sky1 + '"/><stop offset="1" stop-color="' + T.sky2 + '"/></linearGradient>' +
-      '<clipPath id="wc_' + id + '"><path d="M32.5,15.5 L32.5,42 Q32.5,53.5 52,53.5 Q71.5,53.5 71.5,42 L71.5,15.5 Z"/></clipPath>' +
-      '<linearGradient id="lgL_' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(40,25,15,.10)"/></linearGradient>' +
-      '<linearGradient id="lgR_' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(40,25,15,.10)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></linearGradient>' +
-      '</defs>');
-    /* 벽 */
-    o.push('<path d="M20,132 L125,86 L125,24 L20,70 Z" fill="' + T.wallL + '"/>');
-    o.push('<path d="M232,132 L125,86 L125,24 L232,70 Z" fill="' + T.wallR + '"/>');
-    o.push('<g transform="' + mat(R.mL) + '">' + stripes(T, 105, 11) + '<rect x="0" y="0" width="105" height="6.4" fill="' + T.baseboard + '"/><path d="M0,6.4 L105,6.4" stroke="' + T.baseLine + '" stroke-width="1.1"/></g>');
-    o.push('<g transform="' + mat(R.mR) + '">' + stripes(T, 107, 11) + '<rect x="0" y="0" width="107" height="6.4" fill="' + T.baseboard + '"/><path d="M0,6.4 L107,6.4" stroke="' + T.baseLine + '" stroke-width="1.1"/></g>');
-    /* 바닥 */
-    o.push(floorSVG(T));
-    /* 벽 모서리 그늘 */
-    o.push('<path d="M125,86 L125,24 L232,70 L232,132 Z" fill="url(#lgR_' + id + ')" opacity=".55"/>');
-    o.push('<path d="M20,70 L125,24 L125,86 L20,132 Z" fill="url(#lgL_' + id + ')" opacity=".55"/>');
-    /* 바닥 단면 */
-    o.push('<path d="M20,132 L125,180 L125,190 L20,142 Z" fill="' + T.floorEdge + '"/>');
-    o.push('<path d="M232,132 L125,180 L125,190 L232,142 Z" fill="' + T.floorEdge2 + '"/>');
-    o.push('<path d="M20,132 L125,180 L232,132" fill="none" stroke="' + T.out + '" stroke-width="1.4" stroke-linejoin="round" opacity=".55"/>');
-    o.push('<path d="M20,132 L125,86 L232,132 L125,180 Z" fill="none" stroke="' + T.out + '" stroke-width="1.2" stroke-linejoin="round" opacity=".28"/>');
-    o.push('<path d="M20,132 L20,70 M232,132 L232,70 M125,86 L125,24 M20,70 L125,24 L232,70" fill="none" stroke="' + T.out + '" stroke-width="1.4" stroke-linejoin="round" opacity=".45"/>');
-    /* 창 · 액자 */
-    o.push(windowSVG(id, T));
-    o.push(rightWallDecor(id, T));
-    /* 반짝이·꽃잎·별 */
-    o.push(particlesSVG(T));
-    o.push('</svg>');
-    return o.join('');
-  }
-
+  var bgCache = {};
   ART.bg = function (themeId) {
     var id = THEMES[themeId] ? themeId : 'bg_morning';
-    if (!BGC[id]) BGC[id] = buildRoom(id);
-    return BGC[id];
+    if (!bgCache[id]) bgCache[id] = buildRoom(id);
+    return bgCache[id];
   };
 
-  /* 헤더 로고 — 작은 꽃+새싹 마크 (벡터) */
+  /* 헤더 로고 — 작은 도트 새싹 마크 */
   ART.logoMark = function () {
-    return '<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
-      '<rect x="1" y="1" width="38" height="38" rx="13" fill="#FBE6E4"/>' +
-      '<path d="M20,33 C20,26 20,22 20,18" fill="none" stroke="#5F9170" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M20,25 C14,24 10,20 10,14 C16,15 20,19 20,25 Z" fill="#7FB08C"/>' +
-      '<path d="M20,23 C26,22 30,18 30,12 C24,13 20,17 20,23 Z" fill="#9CC79F"/>' +
-      '<circle cx="20" cy="12" r="5.2" fill="#E27D84"/>' +
-      '<circle cx="20" cy="12" r="2" fill="#FBE6C4"/>' +
-      '</svg>';
+    var rows = [
+      '.....KK.....',
+      '...KKGGKK...',
+      '..KGGGGGGK..',
+      '..KGGgGGGK..',
+      '...KKgGKK...',
+      '.....KgK....',
+      '..KK.KgK.KK.',
+      '.KGGKKgKKGGK',
+      '.KGGGGgGGGGK',
+      '..KKKYYKKK..',
+      '....KKKK....'
+    ];
+    return ART.pix(12, 11, [{ rows: rows, x: 0, y: 0, pal: pal({ G: '#7FA77E', g: '#4E7C5A', Y: '#E7B54C' }) }], 'logo-svg');
   };
 
-  /* 모든 스프라이트 줄 길이 검증 */
+  /* 모든 스프라이트·배경 검증 */
   ART.__validateGarden = function () {
     var errs = [];
     for (var id in SPR) {
@@ -388,6 +615,9 @@
     P.GARDEN_ITEMS.forEach(function (it) {
       if (it.slot === 'theme') { if (!THEMES[it.id]) errs.push('theme art missing ' + it.id); }
       else if (!SPR[it.id]) errs.push('garden art missing ' + it.id);
+    });
+    Object.keys(THEMES).forEach(function (tid) {
+      try { if (!bgCache[tid]) bgCache[tid] = buildRoom(tid); } catch (e) { errs.push('room build ' + tid + ' :: ' + e.message); }
     });
     return errs.slice(0, 20);
   };
