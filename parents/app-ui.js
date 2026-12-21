@@ -209,11 +209,11 @@
           '<b class="tc-date">' + dateText + '</b>' +
           '<span class="tc-line">' + esc(todayLine(u)) + '</span>' +
         '</div>' +
-        '<button class="float-add" data-action="openShop" aria-label="정원 꾸미기·상점 열기"><span aria-hidden="true">＋</span></button>' +
+        '<button class="float-add" data-action="openShop" aria-label="정원 상점 열기"><span class="fa-ico" aria-hidden="true">🧺</span><span class="fa-label">상점</span></button>' +
         '<div class="stage-frame">' + sceneHTML(key, true) + '</div>' +
         '<div class="room-chip-row">' +
           '<button class="room-chip" data-action="openPeek"><span class="stage-title">' + esc(u.name) + '의 정원</span><span class="chip-caret" aria-hidden="true">▾</span></button>' +
-          '<button class="room-mini-btn" data-action="openInventory" aria-label="보관함"><span aria-hidden="true">🧺</span></button>' +
+          '<button class="room-mini-btn" data-action="openInventory" aria-label="보관함"><span class="rmb-ico" aria-hidden="true">📦</span><span class="rmb-label">보관함</span></button>' +
         '</div>' +
       '</section>' +
       studyCardHTML(u, key) +
@@ -473,7 +473,7 @@
       var status = '';
       if (st.where === 'theme') status = '<div class="owned-tag cur">✓ 지금 배경이에요</div>';
       else if (st.where === 'placed') status = '<div class="owned-tag">✓ 내 정원에 ' + st.count + '개</div>';
-      else if (st.where === 'inventory') status = '<div class="owned-tag">🧺 보관함에 ' + st.count + '개</div>';
+      else if (st.where === 'inventory') status = '<div class="owned-tag">📦 보관함에 ' + st.count + '개</div>';
       var btn;
       if (it.price === 0) btn = '<button class="btn btn-ghost btn-sm shop-buy" disabled>기본 아이템</button>';
       else if (can) btn = '<button class="btn btn-amber btn-sm shop-buy" data-action="buyItem" data-id="' + it.id + '">⭐ ' + it.price + ' · 사기</button>';
@@ -517,19 +517,19 @@
       '<p class="detail-desc">' + esc(item.desc) + '</p>' +
       '<p class="detail-by">' + esc(P.SLOT_LABEL[slot]) + ' · ' + esc(APP.ownerName(e.by)) + '의 정원</p>' +
       '<div class="form-foot"><button class="btn btn-ghost btn-sm" data-action="moveItem" data-slot="' + slot + '">↔ 다른 자리로</button>' +
-      '<button class="btn btn-ghost btn-sm" data-action="removeItem" data-slot="' + slot + '">🧺 보관함에 넣기</button></div>' +
+      '<button class="btn btn-ghost btn-sm" data-action="removeItem" data-slot="' + slot + '">📦 보관함에 넣기</button></div>' +
       footClose();
   }
   function sheetInventoryHTML() {
     var g = APP.activeGarden();
-    if (!g.inventory.length) return popHead('🧺 보관함') + '<p class="rt-empty">보관함이 비어 있어요. 정원에 놓지 않은 아이템이 여기에 모여요.</p>' + footClose();
+    if (!g.inventory.length) return popHead('📦 보관함') + '<p class="rt-empty">보관함이 비어 있어요. 정원에 놓지 않은 아이템이 여기에 모여요.</p>' + footClose();
     var rows = g.inventory.map(function (e, i) {
       var item = P.getGardenItem(e.id);
       return '<div class="rt-manage-row"><span class="sp-art" style="width:44px;flex:none">' + (item.slot === 'theme' ? '' : ART.item(item.id)) + '</span>' +
         '<div class="rm-main"><div class="rm-name">' + esc(item.name) + '</div><div class="rm-days">' + esc(APP.ownerName(APP.gardenOwner())) + '의 정원 보관함</div></div>' +
         '<div class="rm-btns"><button class="btn btn-soft btn-sm" style="width:auto" data-action="invPlace" data-idx="' + i + '">놓기</button></div></div>';
     }).join('');
-    return popHead('🧺 보관함') + '<div class="rt-manage">' + rows + '</div>' + footClose();
+    return popHead('📦 보관함') + '<div class="rt-manage">' + rows + '</div>' + footClose();
   }
 
   /* ── 꾸미기(옷장) 팝업 — 미미 화면엔 미미 헤어·옷만, 두두 화면엔 두두 헤어·옷만 ── */
@@ -560,7 +560,7 @@
     return popHead('👗 ' + esc(u.name) + '의 미니미 꾸미기', isMom ? '미미 헤어·의상' : '두두 헤어·의상') +
       '<section class="av-stage"><div class="av-stage-art">' + ART.avatar(key, u.avatar) + '</div>' +
         '<div class="av-stage-info"><h4>' + esc(u.name) + '의 미니미</h4><p>별 <b>⭐ ' + u.stars + '</b>개로 ' + (isMom ? '미미 취향 헤어·옷' : '두두 취향 헤어·옷') + '과 표정·모자·안경·소품을 바꿔 보세요.</p>' +
-        '<div class="av-stage-links"><button class="chip-btn" data-action="openShop">🛍️ 정원 상점</button><button class="chip-btn" data-action="openInventory">🧺 보관함</button></div></div></section>' +
+        '<div class="av-stage-links"><button class="chip-btn" data-action="openShop">🧺 정원 상점</button><button class="chip-btn" data-action="openInventory">📦 보관함</button></div></div></section>' +
       '<div class="cat-tabs">' + tabs + '</div>' +
       '<div class="av-grid">' + cards + '</div>' +
       '<p class="garden-tip">아이템을 사면 바로 입어 볼 수 있고, 언제든 다시 갈아입을 수 있어요.</p>';
