@@ -221,6 +221,12 @@
   };
   APP.routinesToday = function (u) { var wd = new Date().getDay(); return u.routines.filter(function (r) { return r.days.indexOf(wd) >= 0; }); };
   APP.routineDoneIds = function (u, dk) { return Array.isArray(u.routineLog[dk]) ? u.routineLog[dk] : []; };
+  /* 그날 루틴 체크 수로 지급되는 별 (하루 최대 P.ROUTINE_DAILY_CAP 개) */
+  APP.routineDayStars = function (doneCount) {
+    var n = Math.max(0, Number(doneCount) || 0);
+    return Math.min(n * P.ROUTINE_REWARD, P.ROUTINE_DAILY_CAP);
+  };
+  APP.routineStarsToday = function (u) { return APP.routineDayStars(APP.routineDoneIds(u, todayKey()).length); };
   APP.todayRoutineStats = function (u) {
     var rts = APP.routinesToday(u), done = APP.routineDoneIds(u, todayKey());
     var n = rts.filter(function (r) { return done.indexOf(r.id) >= 0; }).length;
@@ -540,18 +546,30 @@
     if (!rt || rt.days.indexOf(wd) < 0) return;
     var log = APP.routineDoneIds(u, dk).slice();
     var idx = log.indexOf(id);
+    /* 일일 상한 기준으로 전후 지급 별을 비교해 차이만 반영 (4개째 체크는 별 0, 3개 이상 남기고 해제해도 차감 없음) */
+    var was = APP.routineDayStars(log.length);
     if (idx >= 0) {
       log.splice(idx, 1);
-      u.stars = Math.max(0, u.stars - P.ROUTINE_REWARD);
-      u.dailyStars[dk] = Math.max(0, (Number(u.dailyStars[dk]) || 0) - P.ROUTINE_REWARD);
       if (log.length) u.routineLog[dk] = log; else delete u.routineLog[dk];
-      APP.toast('체크를 풀었어요 · 별 1개를 돌려놓았어요');
+      var lost = was - APP.routineDayStars(log.length);
+      if (lost > 0) {
+        u.stars = Math.max(0, u.stars - lost);
+        u.dailyStars[dk] = Math.max(0, (Number(u.dailyStars[dk]) || 0) - lost);
+        APP.toast('체크를 풀었어요 · 별 ' + lost + '개를 돌려놓았어요');
+      } else {
+        APP.toast('체크를 풀었어요 · 오늘 루틴 별은 ' + P.ROUTINE_DAILY_CAP + '개까지라 그대로예요');
+      }
     } else {
       log.push(id); u.routineLog[dk] = log;
-      u.stars += P.ROUTINE_REWARD;
-      u.dailyStars[dk] = (Number(u.dailyStars[dk]) || 0) + P.ROUTINE_REWARD;
+      var gain = APP.routineDayStars(log.length) - was;
+      if (gain > 0) {
+        u.stars += gain;
+        u.dailyStars[dk] = (Number(u.dailyStars[dk]) || 0) + gain;
+        APP.toast('⭐ 별 +' + gain + ' · ' + rt.name + ' 완료!');
+      } else {
+        APP.toast(rt.name + ' 완료! · 오늘 루틴 별은 ' + P.ROUTINE_DAILY_CAP + '개까지라 그대로예요');
+      }
       touchActivity(u);
-      APP.toast('⭐ 별 +1 · ' + rt.name + ' 완료!');
     }
     APP.bumpUser(APP.profile);
     APP.afterChange();
@@ -654,7 +672,7 @@
     u.stars += stars;
     u.dailyStars[t] = (Number(u.dailyStars[t]) || 0) + stars;
     touchActivity(u);
-    APP.celebrate = { day: day, stars: P.STUDY_REWARD, bonus: bonus, title: entry.title };
+    APP.celebrate = { day: day, stars: P.STUDY_REWARD, bonus: bonus, total: stars, title: entry.title };
     APP.reviewDay = null;
     APP.bumpUser(APP.profile);
     APP.afterChange();

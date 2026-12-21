@@ -172,9 +172,10 @@ PARENTS.avatarItemAllowed = function (key, id) {
   return !!(it && (!it.role || it.role === role));
 };
 
-PARENTS.STUDY_REWARD = 3;      /* 오늘 공부 완료 기본 별 */
-PARENTS.QUIZ_PERFECT_BONUS = 2; /* 퀴즈 만점 보너스 별 */
+PARENTS.STUDY_REWARD = 2;      /* 오늘 공부 완료 기본 별 */
+PARENTS.QUIZ_PERFECT_BONUS = 1; /* 퀴즈 만점 보너스 별 (영어 합계 최대 3개) */
 PARENTS.ROUTINE_REWARD = 1;     /* 루틴 하나 완료 별 */
+PARENTS.ROUTINE_DAILY_CAP = 3;  /* 하루 루틴으로 받는 별 최대 (영어 3 + 루틴 3 = 하루 최대 6개) */
 PARENTS.STREAK_BONUS = { 3: 2, 7: 5, 14: 10, 30: 20 };
 
 PARENTS.getAvatarItem = function (id) {

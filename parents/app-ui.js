@@ -373,12 +373,12 @@
         '<button class="btn btn-primary" data-action="closeSheet">🏡 정원으로 돌아가기</button></div>';
     }
     return '<div class="finish-wrap"><button class="btn btn-primary" data-action="finishStudy">오늘 공부 마치기 · ⭐+' + P.STUDY_REWARD + '</button>' +
-      '<p class="tiny-note">퀴즈 두 문제를 다 맞히면 보너스 별 ⭐+' + P.QUIZ_PERFECT_BONUS + '도 받아요</p></div>';
+      '<p class="tiny-note">퀴즈 두 문제를 다 맞히면 보너스 별 ⭐+' + P.QUIZ_PERFECT_BONUS + '을 더 받아요 · 영어는 최대 ⭐' + (P.STUDY_REWARD + P.QUIZ_PERFECT_BONUS) + ' (루틴 별까지 하루 최대 ⭐' + ((P.STUDY_REWARD + P.QUIZ_PERFECT_BONUS) + P.ROUTINE_DAILY_CAP) + ')</p></div>';
   }
   function celebrateHTML() {
     var c = APP.celebrate; if (!c) return '';
     return '<section class="celebrate" role="status"><div class="c-stars">⭐✨⭐</div><h2>' + c.day + '일차 완료! ' + esc(c.title) + '</h2>' +
-      '<p>별 ' + c.stars + '개' + (c.bonus ? ' + 만점 보너스 ' + c.bonus + '개' : '') + '를 모았어요. 내일도 가볍게 와요!</p></section>';
+      '<p>' + (c.bonus ? ('별 ' + c.stars + '개 + 만점 보너스 ' + c.bonus + '개, 총 ' + ((Number(c.stars) || 0) + (Number(c.bonus) || 0)) + '개를 모았어요.') : ('별 ' + c.stars + '개를 모았어요.')) + ' 내일도 가볍게 와요!</p></section>';
   }
   function sheetStudyHTML() {
     var u = APP.activeUser(); if (!u) return '';
@@ -391,7 +391,7 @@
     var html = popHead('📖 ' + (reviewing ? '복습' : '오늘의 영어'), day + '일차');
     if (APP.celebrate && day === APP.celebrate.day) html += celebrateHTML();
     html += '<div class="study-banner"><div class="sb-top">📖 ' + (reviewing ? '복습' : '오늘의 영어') + ' · ' + day + '일차</div>' +
-      '<h3>' + esc(entry.title) + '</h3><p>' + esc(entry.topic) + ' · ' + (reviewing ? '들은 내용을 다시 확인해 보세요' : (locked ? '오늘 몫을 마쳤어요' : '오늘 완료하면 ⭐ ' + P.STUDY_REWARD + '개')) + '</p></div>';
+      '<h3>' + esc(entry.title) + '</h3><p>' + esc(entry.topic) + ' · ' + (reviewing ? '들은 내용을 다시 확인해 보세요' : (locked ? '오늘 몫을 마쳤어요' : '오늘 완료하면 ⭐ ' + P.STUDY_REWARD + '개 (만점이면 +' + P.QUIZ_PERFECT_BONUS + '개)')) + '</p></div>';
     var doneNums = Object.keys(u.study.done).map(Number).sort(function (a, b) { return b - a; });
     var opts = '';
     if (!allDone) opts += '<option value="' + todayDay + '"' + (day === todayDay ? ' selected' : '') + '>오늘의 영어 · ' + todayDay + '일차</option>';
@@ -419,6 +419,7 @@
   function sheetRoutinesHTML() {
     var u = APP.activeUser(); if (!u) return '';
     var rts = APP.routinesToday(u), doneIds = APP.routineDoneIds(u, APP.todayKey());
+    var routineStars = APP.routineStarsToday(u);
     var wd = new Date().getDay();
     var todayRows = rts.map(function (r) {
       var done = doneIds.indexOf(r.id) >= 0;
@@ -433,7 +434,7 @@
         '<button class="icon-btn danger" data-action="rtDelete" data-id="' + esc(r.id) + '" aria-label="' + esc(r.name) + ' 지우기">🗑️</button></div></div>';
     }).join('');
     return popHead('✅ ' + esc(u.name) + '의 루틴', APP.WD_FULL[wd]) +
-      '<p class="sheet-note">오늘 할 일을 누르면 체크돼요. 하나 마칠 때마다 ⭐ 별 1개!</p>' +
+      '<p class="sheet-note">오늘 할 일을 누르면 체크돼요. 하나 마칠 때마다 ⭐ 별 ' + P.ROUTINE_REWARD + '개, 하루 최대 ' + P.ROUTINE_DAILY_CAP + '개까지 받아요! (오늘 루틴 별 ⭐ ' + routineStars + '/' + P.ROUTINE_DAILY_CAP + (routineStars >= P.ROUTINE_DAILY_CAP ? ' · 오늘 몫을 다 받았어요' : '') + ')</p>' +
       '<div class="mini-title">오늘의 루틴</div>' +
       (rts.length ? '<div class="rt-list">' + todayRows + '</div>' : '<p class="rt-empty">오늘은 예정된 루틴이 없어요. 아래에서 루틴을 추가해 보세요.</p>') +
       '<div class="mini-title">내 루틴 목록</div>' +
