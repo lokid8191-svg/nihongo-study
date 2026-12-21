@@ -1,9 +1,9 @@
 
-/* 정원 산책 — 콤팩트 쿼터뷰 도트(픽셀아트) 아바타 렌더러 v7 (26×30)
+/* 정원 산책 — 콤팩트 쿼터뷰 도트(픽셀아트) 아바타 렌더러 v9 (26×30)
    · 3/4 쿼터뷰 2등신: 둥근 머리 + 아담한 몸통, 왼팔 뒤·오른팔 앞으로 뻗은 포즈
    · 1×2px 세로 눈 + 은은한 살구핑크 홍조 + 아주 옅은 2×1px 입(빨간 점 입 없음)
    · 따뜻한 다크 브라운(#382117) 1px 도트 아웃라인 · 밝은 머리/소품은 셀렉티브 아웃라인
-   · 미미 전용 헤어 5·의상 6 / 두두 전용 헤어 5·의상 6 · 표정 4 · 모자 5 · 안경 4 · 소품 6 */
+   · 엄마 전용 헤어 5·의상 6 / 아빠 전용 헤어 5·의상 6 · 표정 4 · 모자 5 · 안경 4 · 소품 6 */
 (function () {
   var P = window.PARENTS = window.PARENTS || {};
   var ART = P.ART = {};
@@ -423,34 +423,31 @@
 "hair_d_part": {
 "role": "dad",
 "back": {
-"y": 6,
+"y": 8,
 "rows": [
-"....HHH............HHH....",
-"....HHH............HHH....",
-"....HHH............HHH....",
-"....HHH............HHH...."
+".....HH............HH.....",
+".....HH............HH....."
 ]
 },
 "front": {
 "y": 2,
 "rows": [
 ".........HHHHHHHH.........",
-".......HHHhhhdHHHHH.......",
-".....HHHhhhHHdHHHHHHH.....",
-"....HHHhhhHHHdHHHHHHHH....",
-"....HHHHHHHHHdhhHHHHHH....",
-"....HHHHHHHHHdhhhhHHHH....",
-"....ddddHHHHHdHHHHHddd....",
-"....ddddHHHHHdHHHHHddd....",
-".....dddH..........ddd....",
-".....ddd...........ddd....",
-".....ddH...........dd....."
+".......HHhhhHdHhhHH.......",
+"......HHhhhHHdHhhhHH......",
+".....dHhhhHHHdHHhhhHd.....",
+".....ddhhhHHHdHHHHHdd.....",
+".....ddHHHHHHdHHHHHdd.....",
+".....ddHHHHHd..dHHHdd.....",
+".....ddHHHd......dHdd.....",
+".....ddHH..........dd.....",
+".....dd............dd....."
 ]
 },
 "pal": {
-"H": "#5C4437",
-"h": "#7F6251",
-"d": "#402E25"
+"H": "#63452F",
+"h": "#8C6648",
+"d": "#422C1E"
 },
 "soft": {}
 },
@@ -459,83 +456,62 @@
 "back": {
 "y": 8,
 "rows": [
-".....HH............HH.....",
-".....HH............HH....."
+".....HHH...........HH.....",
+".....HHH...........HH....."
 ]
 },
 "front": {
 "y": 1,
 "rows": [
 "..........HHHHHH..........",
-"........HHhhhHHHHH........",
-"......HHhhhHHHHHHHHH......",
-".....HhhhHHHHHhhhHHHH.....",
-".....HHHHHHHHHHhhhhHH.....",
-".....HddHHHHHHHHhhhhH.....",
-".....HddHHHHddHHHHHHH.....",
-".....dddHHHHdddHHHddd.....",
-".....dddHHHHHdddHHddd.....",
+"........HHhhhhhHdd........",
+"......HHhhhhhHHhhddd......",
+".....ddhhhhHHHhhhdddH.....",
+".....ddhhhHHHHhhdddHH.....",
+".....ddHHHHHHHHddddHH.....",
+".....ddddHHHHHddddddH.....",
+".....ddH..........Hdd.....",
 ".....dd............dd.....",
-".....HH............dd....."
+".....dd............dd....."
 ]
 },
 "pal": {
-"H": "#47342C",
-"h": "#665046",
-"d": "#2F211B"
+"H": "#41302A",
+"h": "#6C5245",
+"d": "#2C201C"
 },
 "soft": {}
 },
 "hair_d_silver": {
 "role": "dad",
 "back": {
-"y": 2,
+"y": 8,
 "rows": [
-"..........HHHHHH..........",
-"........HHHHHHHHHH........",
-"......HHHHHHHHHHHHHH......",
-".....HHHHHHHHHHHHHHHH.....",
-"....HHHHHHHHHHHHHHHHHH....",
-"....HHHHHHHHHHHHHHHHHH....",
-"....HHHHHHHHHHHHHHHHHH....",
-"....HHHHHHHHHHHHHHHHHH....",
-"....HHHHHHHHHHHHHHHHHH....",
-"....ddHHHHHHHHHHHHHHdd....",
-"....ddHHHHHHHHHHHHHHdd....",
-".....ddHHHHHHHHHHHHdd.....",
-"......HHHHHHHHHHHHdd......",
-"........HHHHHHHHdd........"
+".....HHH...........HH.....",
+".....HHH...........HH....."
 ]
 },
 "front": {
-"y": 2,
+"y": 1,
 "rows": [
-"..........HHHHHH..........",
-"........HHhhHHHHHH........",
-"......HHhhhHHHHHHHHH......",
-".....HHhhhHHHHHHHHHHH.....",
-"....hhhhhHHHHHHHHHHHHH....",
-"....hhHHHHHHHHHHHHHHHH....",
-"....hhdHHHHHHHHHHHdddd....",
-"....dddHHHHHHHHHHHdddd....",
-"....dddHH..........dd.....",
-"....dddHH..........HHH....",
-"....dddH...........dhh....",
-"....HHHH...........dhh....",
-".....HHH...........dd.....",
-".....HHH..........ddd....."
+"...........HHHhhhH........",
+".........ddHhhhHHHHH......",
+".......ddhhhHHHHHHddd.....",
+".....ddhhHHHHHHHHdddd.....",
+".....ddHHHhhhHHHddddH.....",
+".....HHHhhhHHHHdddddH.....",
+".....HHHHHHHHdddddddH.....",
+".....ddH.........HHdd.....",
+".....dd............dd.....",
+".....dd............dd....."
 ]
 },
 "pal": {
-"H": "#B9B3AD",
-"h": "#DED8D2",
-"d": "#8A837E"
+"H": "#58342C",
+"h": "#87594B",
+"d": "#3A221D"
 },
-"soft": {
-"H": "o",
-"h": "o",
-"d": "o"
-}
+"soft": {}
 },
 "hair_d_short": {
 "role": "dad",
@@ -544,24 +520,22 @@
 "rows": []
 },
 "front": {
-"y": 2,
+"y": 3,
 "rows": [
 "..........HHHHHH..........",
-"........HHhhhHHHHH........",
-"......HHhhhHHHhhhHHH......",
-".....HHhhhHHHHHhhhHHH.....",
-".....HHHHHHHHHHHHHHHH.....",
-".....dddHHHHHHHHHHHHH.....",
-".....dddHHHHHHHHHHddd.....",
-".....dddH..HH..HH.ddd.....",
+"........HhhHHHhhHH........",
+"......HhhHHHHHhhHHHH......",
+".....ddHHHHhhHHHddHdd.....",
+".....ddHHHHHHHHHHHHdd.....",
+".....ddHHHHHHHHdddddd.....",
 ".....dd............dd.....",
-".....HH............dd....."
+".....dd............dd....."
 ]
 },
 "pal": {
-"H": "#3E322C",
-"h": "#5C4B41",
-"d": "#29201C"
+"H": "#4B3C33",
+"h": "#725F51",
+"d": "#33271F"
 },
 "soft": {}
 }

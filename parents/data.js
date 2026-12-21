@@ -19,10 +19,10 @@ PARENTS.AVATAR_ITEMS = [
   { id: 'hair_m_perm', cat: 'hair', role: 'mom', name: '부드러운 펌 단발', price: 40, desc: '잔잔한 웨이브가 둥글게 도는 펌 단발' },
   /* ── 머리 — 두두 전용 5종 ── */
   { id: 'hair_d_dandy', cat: 'hair', role: 'dad', name: '깔끔한 댄디 컷', price: 0, desc: '두두의 기본 머리 · 깔끔한 옆가르마' },
-  { id: 'hair_d_part', cat: 'hair', role: 'dad', name: '부드러운 가르마 펌', price: 35, desc: '볼륨을 살린 6:4 가르마 펌' },
-  { id: 'hair_d_regent', cat: 'hair', role: 'dad', name: '젠틀 리젠트 컷', price: 40, desc: '앞머리를 단정하게 올린 리젠트 컷' },
-  { id: 'hair_d_silver', cat: 'hair', role: 'dad', name: '포근한 실버 웨이브', price: 40, desc: '은은한 실버빛의 포근한 웨이브' },
-  { id: 'hair_d_short', cat: 'hair', role: 'dad', name: '단정한 스포츠 쇼트', price: 35, desc: '산뜻하고 시원한 스포츠 쇼트컷' },
+  { id: 'hair_d_part', cat: 'hair', role: 'dad', name: '오픈 가르마 컷', price: 35, desc: '6:4 가르마 트임으로 이마를 시원하게 연 오픈 가르마' },
+  { id: 'hair_d_regent', cat: 'hair', role: 'dad', name: '올백 리젠트 포마드', price: 40, desc: '앞머리를 위로 세워 올린 시원한 올백 포마드' },
+  { id: 'hair_d_silver', cat: 'hair', role: 'dad', name: '클래식 포마드 컷', price: 40, desc: '짙은 밤색 윗머리를 옆으로 말아 넘긴 클래식 포마드' },
+  { id: 'hair_d_short', cat: 'hair', role: 'dad', name: '크롭 투블럭 쇼트', price: 35, desc: '짧고 산뜻하게 이마를 드러낸 크롭 쇼트' },
   /* ── 표정 (공용) ── */
   { id: 'face_smile', cat: 'face', name: '다정한 미소', price: 0, desc: '기본 표정 · 잔잔한 미소' },
   { id: 'face_happy', cat: 'face', name: '환한 웃음', price: 25, desc: '눈이 접혀지는 활짝 웃음' },
