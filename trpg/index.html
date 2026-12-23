@@ -7664,7 +7664,19 @@ function vHub(){
   if(!t)return `<div class="card hubcard off" aria-disabled="true"><div class="cardhead"><span>${String(i+1).padStart(2,'0')} · ${m.en}</span><span class="hubtag off">SOON</span></div><div class="ko hubname">${m.name}</div><p class="ko hint" style="margin:0">${m.desc}</p><div class="hint ko" style="margin-top:auto">준비 중 · 다음 업데이트에서 추가</div></div>`;
   const st=themeStats(t);
   return `<button class="card hubcard" data-act="theme" data-v="${t.id}"><div class="cardhead"><span>${String(i+1).padStart(2,'0')} · ${m.en}</span><span class="hubtag">${st.best?'BEST '+st.best.grade:'NEW'}</span></div><div class="ko hubname">${m.name}</div><p class="ko hint" style="margin:0">${m.desc}</p><div class="hubstat"><span>상황 ${st.sit}</span><span>도감 ${st.items}/${st.itemsN}</span><span>엔딩 ${st.ends}/${st.endsN}</span></div></button>`}).join('')}</div>
- <button class="pill" data-act="furi" style="background:transparent;text-align:left;justify-content:space-between" aria-pressed="${S.furi}"><span class="ko" style="font-size:14px">후리가나 <span class="jp"><ruby>日本語<rt>にほんご</rt></ruby></span></span><span class="tg ${S.furi?'on':''}">${S.furi?'ON':'OFF'}</span></button>`;
+ <button class="pill" data-act="furi" style="background:transparent;text-align:left;justify-content:space-between" aria-pressed="${S.furi}"><span class="ko" style="font-size:14px">후리가나 <span class="jp"><ruby>日本語<rt>にほんご</rt></ruby></span></span><span class="tg ${S.furi?'on':''}">${S.furi?'ON':'OFF'}</span></button>
+ <button class="pill" data-act="resetview" style="background:transparent;text-align:left;justify-content:space-between"><span class="ko" style="font-size:14px">저장 데이터 초기화</span><span class="muted">→</span></button>`;
+}
+let resetPending=null;
+function vReset(){
+ const btn=(id,label,sub)=>{const on=resetPending===id;return `<button class="pill" data-act="reset" data-v="${id}" style="background:${on?'#22241F':'transparent'};color:${on?'#F1F4EC':'inherit'};text-align:left;justify-content:space-between"><span class="ko" style="font-size:14px">${on?'한 번 더 누르면 지워져요':label}</span><span class="${on?'':'muted'}" style="font-size:12px">${on?'삭제':sub}</span></button>`};
+ const rows=THEME_META.filter(m=>THEMES.some(t=>t.id===m.id)).map(m=>{const t=THEMES.find(x=>x.id===m.id);const st=themeStats(t);const empty=!S.th[m.id];return btn(m.id,m.name+' 기록 지우기',empty?'기록 없음':'도감 '+st.items+' · 엔딩 '+st.ends)}).join('');
+ return `<div class="top"><h1>초기화</h1><button class="pill" data-act="hub" style="background:transparent">← 전체 테마</button></div>
+ <p class="ko hint" style="margin:0;line-height:1.6">지운 기록은 되돌릴 수 없어요. 각 버튼을 두 번 눌러야 지워져요.<br>테마 기록에는 도감·엔딩·최고 기록·플레이 횟수가 들어 있어요.</p>
+ <div class="list"><div class="listhead"><span>테마별</span><span>코인은 남아요</span></div></div>
+ ${rows}
+ <div class="list"><div class="listhead"><span>전체</span><span>코인 ◎${S.coins} 포함</span></div></div>
+ ${btn('all','모든 기록 + 코인 지우기','처음 상태로')}`;
 }
 function vStart(){
  const T=TYPES,D=DIFF;const h=P.history||[];const mx=Math.max(1,...h);
@@ -7945,7 +7957,7 @@ function vDex(){
  <div class="bottom"><button class="btn" data-act="go-gacha"><span>가챠 하러 가기</span><span>◎${S.coins}</span></button></div>`;
 }
 function render(){
- const v={hub:vHub,start:vStart,brief:vBrief,play:vPlay,roll:vRoll,night:vNight,rescue:vRescue,ending:vEnding,gacha:vGacha,dex:vDex}[view];
+ const v={hub:vHub,reset:vReset,start:vStart,brief:vBrief,play:vPlay,roll:vRoll,night:vNight,rescue:vRescue,ending:vEnding,gacha:vGacha,dex:vDex}[view];
  app.innerHTML=v();
  document.title=(view==='play'?node().title+' · ':run&&view!=='start'?'Day '+run.day+' · ':'')+(TH?TH.title:'Nihongo Life TRPG');
  flashStats=false;
@@ -7987,6 +7999,13 @@ app.addEventListener('click',e=>{
   case 'quit':if(confirm(W.trip+'을 포기하고 처음 화면으로 갈까요? 이번 기록은 남지 않아요.')){run=null;view='start';render()}else render();break;
   case 'home':run=null;view='start';render();window.scrollTo(0,0);break;
   case 'hub':run=null;view='hub';menuOpen=false;render();window.scrollTo(0,0);break;
+  case 'resetview':resetPending=null;run=null;view='reset';render();window.scrollTo(0,0);break;
+  case 'reset':
+   if(resetPending!==v){resetPending=v;render();break}
+   resetPending=null;
+   if(v==='all'){const f=S.furi,d=S.diff,t=S.type;S=Object.assign({},def,{furi:f,diff:d,type:t,th:{}});S.theme=null;TH=null;P=null}
+   else{delete S.th[v];if(TH&&TH.id===v)P=prog(v)}
+   save();if(v==='all'){view='hub'}render();live.textContent='초기화했어요';break;
   case 'theme':applyTheme(v);run=null;view='start';render();window.scrollTo(0,0);break;
  }
 });

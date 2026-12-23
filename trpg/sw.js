@@ -1,6 +1,6 @@
 /* Nihongo Life TRPG — 오프라인 캐시 (홈 화면 추가·비행기 모드 대비)
    게임 파일을 고쳐 올릴 때는 아래 버전 숫자를 하나 올려 주세요. */
-const CACHE = 'nihongo-life-trpg-v1';
+const CACHE = 'nihongo-life-trpg-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
